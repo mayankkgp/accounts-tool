@@ -376,7 +376,6 @@
           "date": "12/06/2026",
           "user": "Amit Patel",
           "eventType": "Bucket Distribution",
-          "debitIssuedQuantity": 30,
           "toDebitQuantity": 50,
           "wasteageQuantity": 10,
           "revisedQuantity": 1200

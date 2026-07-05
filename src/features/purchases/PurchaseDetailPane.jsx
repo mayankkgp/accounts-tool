@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from "react";
-import { X } from "lucide-react";
+import { X, Copy, Download, Check } from "lucide-react";
 import { fetchPurchaseById, calculatePurchaseTaxesSync } from "../../services/purchaseService";
 import PurchaseDetailTable from "./PurchaseDetailTable";
 import PurchaseDetailTotals from "./PurchaseDetailTotals";
+import PurchaseDetailStep1Block from "./PurchaseDetailStep1Block";
+import PurchaseDetailStep2Block from "./PurchaseDetailStep2Block";
 
 /**
  * PurchaseDetailPane Component
@@ -17,6 +19,7 @@ export default function PurchaseDetailPane({
 }) {
   const [purchase, setPurchase] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (!activePurchaseId) {
@@ -89,6 +92,34 @@ export default function PurchaseDetailPane({
   const totalTax = taxDetail?.totalTax || 0;
   const grandTotal = subtotal + totalTax + freight;
 
+  const handleCopy = (e) => {
+    e.stopPropagation();
+    if (purchase?.invoiceNumber) {
+      navigator.clipboard.writeText(purchase.invoiceNumber);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
+  const handleDownload = (e) => {
+    e.stopPropagation();
+    if (!purchase) return;
+    try {
+      const payloadString = JSON.stringify(purchase, null, 2);
+      const blob = new Blob([payloadString], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `purchase_invoice_${purchase.invoiceNumber || purchase.id || "export"}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error("Failed to generate download", err);
+    }
+  };
+
   return (
     <div
       className="h-full flex flex-col bg-white animate-in slide-in-from-right-4 duration-200 font-sans select-none overflow-hidden"
@@ -146,10 +177,42 @@ export default function PurchaseDetailPane({
                 </h2>
               </div>
               
-              <div className="flex items-center gap-2 text-[10px] text-slate-500 font-medium font-mono">
-                <span>INV: <span className="text-slate-800 font-semibold">{purchase.invoiceNumber || "—"}</span></span>
+              <div className="flex items-center gap-2 text-[10px] text-slate-500 font-medium font-mono flex-wrap">
+                <span className="flex items-center gap-1">
+                  INV: <span className="text-slate-800 font-semibold" id="detail-invoice-number">{purchase.invoiceNumber || "—"}</span>
+                  <button
+                    onClick={handleCopy}
+                    className="p-1 text-slate-400 hover:text-indigo-600 hover:bg-slate-100 rounded-sm transition-colors border-none bg-transparent cursor-pointer inline-flex items-center"
+                    title="Copy Invoice Number"
+                    type="button"
+                    id="copy-invoice-btn"
+                  >
+                    {copied ? <Check size={10} className="text-green-600 stroke-[2.5]" /> : <Copy size={10} />}
+                  </button>
+                  <button
+                    onClick={handleDownload}
+                    className="p-1 text-slate-400 hover:text-indigo-600 hover:bg-slate-100 rounded-sm transition-colors border-none bg-transparent cursor-pointer inline-flex items-center"
+                    title="Download Metadata"
+                    type="button"
+                    id="download-invoice-btn"
+                  >
+                    <Download size={10} />
+                  </button>
+                </span>
                 <span className="text-[10px] text-slate-300">|</span>
                 <span>Date: <span className="text-slate-800 font-semibold">{purchase.purchaseDate || "—"}</span></span>
+                {purchase.label && (
+                  <>
+                    <span className="text-[10px] text-slate-300">|</span>
+                    <span>Label: <span className="text-slate-800 font-semibold">{purchase.label}</span></span>
+                  </>
+                )}
+                {purchase.lValue !== undefined && purchase.lValue !== null && purchase.lValue !== "" && (
+                  <>
+                    <span className="text-[10px] text-slate-300">|</span>
+                    <span>L-Value: <span className="text-slate-800 font-mono font-semibold">{purchase.lValue}</span></span>
+                  </>
+                )}
               </div>
             </div>
 
@@ -177,43 +240,55 @@ export default function PurchaseDetailPane({
             </div>
           </div>
 
-          {/* Body content with side padding */}
-          <div className="flex-1 flex flex-col gap-2 px-3 pb-2.5 pt-1.5 overflow-hidden min-h-0" id="detail-pane-content">
-            {/* Context subheader (L-Value, Relocated PO No, and TRANS_REF) */}
-            <div className="flex items-center justify-between border-b border-slate-100 pb-1.5 px-0.5 shrink-0" id="detail-subheader-meta">
-              <div className="flex items-center gap-4 text-xs font-sans">
-                {purchase.lValue !== undefined && purchase.lValue !== "" && (
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-[10px] uppercase tracking-wide text-slate-500 font-medium font-sans">L-Value:</span>
-                    <span className="text-xs text-slate-900 font-mono font-semibold">{purchase.lValue}</span>
-                  </div>
-                )}
-                {purchase.poNumber && (
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-[10px] uppercase tracking-wide text-slate-500 font-medium font-sans">Ref PO No:</span>
-                    <span className="text-xs text-slate-900 font-mono font-semibold">{purchase.poNumber}</span>
-                  </div>
-                )}
-              </div>
-              <span className="text-[9px] font-mono text-slate-400">
-                TRANS_REF: {purchase.id}
-              </span>
-            </div>
+          {/* Body content with side padding - scrollable vertically for stacked cards */}
+          <div className="flex-1 flex flex-col gap-2 px-3 pb-3 pt-1.5 overflow-y-auto min-h-0" id="detail-pane-content">
+            {purchase.status === "finalized" ? (
+              <>
+                {/* Block 1: Step 1 Purchase Grid Block (Read-Only) */}
+                <PurchaseDetailStep1Block purchase={purchase} taxDetail={taxDetail} isIntrastate={isIntrastate} />
 
-            {/* Line Items Inventory Table Section */}
-            <PurchaseDetailTable taxDetail={taxDetail} isIntrastate={isIntrastate} />
+                {/* Block 2: Step 2 Purchase Cards Block (Read-Only) */}
+                <PurchaseDetailStep2Block purchase={purchase} />
+              </>
+            ) : (
+              <>
+                {/* Context subheader (L-Value, Relocated PO No, and TRANS_REF) */}
+                <div className="flex items-center justify-between border-b border-slate-100 pb-1.5 px-0.5 shrink-0" id="detail-subheader-meta">
+                  <div className="flex items-center gap-4 text-xs font-sans">
+                    {purchase.lValue !== undefined && purchase.lValue !== "" && (
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-[10px] uppercase tracking-wide text-slate-500 font-medium font-sans">L-Value:</span>
+                        <span className="text-xs text-slate-900 font-mono font-semibold">{purchase.lValue}</span>
+                      </div>
+                    )}
+                    {purchase.poNumber && (
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-[10px] uppercase tracking-wide text-slate-500 font-medium font-sans">Ref PO No:</span>
+                        <span className="text-xs text-slate-900 font-mono font-semibold">{purchase.poNumber}</span>
+                      </div>
+                    )}
+                  </div>
+                  <span className="text-[9px] font-mono text-slate-400">
+                    TRANS_REF: {purchase.id}
+                  </span>
+                </div>
 
-            {/* totals and State tax mapping summaries */}
-            <PurchaseDetailTotals
-              subtotal={subtotal}
-              freight={freight}
-              netCgst={netCgst}
-              netSgst={netSgst}
-              netIgst={netIgst}
-              totalTax={totalTax}
-              grandTotal={grandTotal}
-              isIntrastate={isIntrastate}
-            />
+                {/* Line Items Inventory Table Section */}
+                <PurchaseDetailTable taxDetail={taxDetail} isIntrastate={isIntrastate} />
+
+                {/* totals and State tax mapping summaries */}
+                <PurchaseDetailTotals
+                  subtotal={subtotal}
+                  freight={freight}
+                  netCgst={netCgst}
+                  netSgst={netSgst}
+                  netIgst={netIgst}
+                  totalTax={totalTax}
+                  grandTotal={grandTotal}
+                  isIntrastate={isIntrastate}
+                />
+              </>
+            )}
           </div>
         </>
       )}

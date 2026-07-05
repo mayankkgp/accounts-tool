@@ -9,7 +9,6 @@ import LocationDropdown from "./LocationDropdown";
 
 export default function InventoryReviewedAction({ item, onUpdateSuccess }) {
   const [location, setLocation] = useState(item.location || "");
-  const [debitIssued, setDebitIssued] = useState(item.buckets?.debitIssued || 0);
   const [toDebit, setToDebit] = useState(item.buckets?.toDebit || 0);
   const [wasteage, setWasteage] = useState(item.buckets?.wasteage || 0);
   const [isEditingLocation, setIsEditingLocation] = useState(false);
@@ -22,7 +21,6 @@ export default function InventoryReviewedAction({ item, onUpdateSuccess }) {
 
   useEffect(() => {
     setLocation(item.location || "");
-    setDebitIssued(item.buckets?.debitIssued || 0);
     setToDebit(item.buckets?.toDebit || 0);
     setWasteage(item.buckets?.wasteage || 0);
     setTempLocation(item.location || "");
@@ -36,12 +34,12 @@ export default function InventoryReviewedAction({ item, onUpdateSuccess }) {
   const saveDistribution = async (e) => {
     e.preventDefault();
     setErrorMsg("");
-    const di = Number(debitIssued) || 0, td = Number(toDebit) || 0, w = Number(wasteage) || 0;
-    if (di < 0 || td < 0 || w < 0) return setErrorMsg("Quantities cannot be negative");
-    if (di + td + w > item.qty) return setErrorMsg(`Sum (${di + td + w}${item.uom || 'm'}) exceeds available stock (${item.qty}${item.uom || 'm'})`);
+    const td = Number(toDebit) || 0, w = Number(wasteage) || 0;
+    if (td < 0 || w < 0) return setErrorMsg("Quantities cannot be negative");
+    if (td + w > item.qty) return setErrorMsg(`Sum (${td + w}${item.uom || 'm'}) exceeds available stock (${item.qty}${item.uom || 'm'})`);
     setIsSubmitting(true);
     try {
-      const u = await updateReviewedItemBuckets(item.id, { buckets: { debitIssued: di, toDebit: td, wasteage: w } });
+      const u = await updateReviewedItemBuckets(item.id, { buckets: { debitIssued: 0, toDebit: td, wasteage: w } });
       if (onUpdateSuccess) onUpdateSuccess(u);
     } catch (err) { setErrorMsg(err.message || "Failed to update distribution"); }
     setIsSubmitting(false);
@@ -116,10 +114,14 @@ export default function InventoryReviewedAction({ item, onUpdateSuccess }) {
       {/* Distribution Form */}
       <form onSubmit={saveDistribution} className="flex flex-col gap-2 pt-2 border-t border-slate-200/60">
         <div className="flex items-center gap-3 flex-wrap">
-          <div className="flex flex-col min-w-[40px]"><span className="text-[9px] uppercase tracking-wider text-slate-400 font-semibold font-sans">QTY</span><span className="text-xs text-slate-800 font-bold font-mono mt-0.5">{item.qty} {item.uom || 'm'}</span></div>
+          <div className="flex flex-col items-start gap-0.5 min-w-[40px]">
+            <span className="text-[9px] uppercase tracking-wider text-slate-400 font-semibold font-sans">INVENTORY</span>
+            <div className="h-6 flex items-center">
+              <span className="text-xs text-slate-800 font-bold font-mono">{item.qty} {item.uom || 'm'}</span>
+            </div>
+          </div>
           {[
-            { label: "Debit Issued", val: debitIssued, setVal: setDebitIssued, id: "debit-issued-bucket-input" },
-            { label: "Debit Pending", val: toDebit, setVal: setToDebit, id: "to-debit-bucket-input" },
+            { label: "to debit", val: toDebit, setVal: setToDebit, id: "to-debit-bucket-input" },
             { label: "Wasteage", val: wasteage, setVal: setWasteage, id: "wasteage-bucket-input" }
           ].map((f) => (
             <div key={f.label} className="flex flex-col items-start gap-0.5">

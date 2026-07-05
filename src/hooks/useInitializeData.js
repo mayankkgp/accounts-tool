@@ -47,6 +47,27 @@ export function useInitializeData() {
     if (!localStorage.getItem(purchaseKey)) {
       console.log("Seeding local storage with initial Fabrito purchases...");
       localStorage.setItem("fabrito_purchases", JSON.stringify(purchases));
+    } else {
+      try {
+        const stored = localStorage.getItem(purchaseKey);
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          const labels = ["Finished", "Greige", "RFD", "Jobwork", "Yarn"];
+          let updated = false;
+          const sanitized = parsed.map((item, index) => {
+            if (!item.label) {
+              updated = true;
+              return { ...item, label: labels[index % labels.length] };
+            }
+            return item;
+          });
+          if (updated) {
+            localStorage.setItem(purchaseKey, JSON.stringify(sanitized));
+          }
+        }
+      } catch (e) {
+        console.error("Error sanitizing purchases:", e);
+      }
     }
 
     const salesKey = "fabrito_sales_requests";

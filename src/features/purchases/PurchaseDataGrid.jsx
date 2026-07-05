@@ -67,7 +67,7 @@ export default function PurchaseDataGrid({
   const isCompressed = !!activePurchaseId;
   const gridLayoutClass = isCompressed
     ? "grid-cols-[1.2fr_0.8fr]" // Compressed View displaying only Vendor name and Grand Total
-    : "grid-cols-[1.1fr_2fr_1.5fr_1.4fr]"; // Full View displaying Date, Vendor name, Invoice number, Total Amount
+    : "grid-cols-[1.1fr_2fr_1.5fr_1.2fr_1.4fr]"; // Full View displaying Date, Vendor name, Invoice number, Label, Total Amount
 
   return (
     <div className="flex-1 flex flex-col overflow-hidden h-full" id="purchases-directory-container">
@@ -110,6 +110,18 @@ export default function PurchaseDataGrid({
           </button>
         )}
 
+        {!isCompressed && (
+          <button
+            type="button"
+            onClick={() => handleHeaderClick("label")}
+            className="flex items-center gap-0.5 hover:text-slate-800 transition-colors cursor-pointer text-slate-500 text-left font-semibold outline-none border-none p-0 bg-transparent self-center text-[9px] uppercase tracking-wider font-sans"
+            id="label-header-sort-btn"
+          >
+            <span>Label</span>
+            {renderSortIndicator("label")}
+          </button>
+        )}
+
         <button
           type="button"
           onClick={() => handleHeaderClick("totalAmount")}
@@ -131,6 +143,7 @@ export default function PurchaseDataGrid({
                   {!isCompressed && <div className="h-2 bg-slate-200 rounded-xs w-2/3" />}
                   <div className="h-2 bg-slate-200 rounded-xs w-4/5" />
                   {!isCompressed && <div className="h-2 bg-slate-200 rounded-xs w-3/4" />}
+                  {!isCompressed && <div className="h-2 bg-slate-200 rounded-xs w-2/3" />}
                   <div className="h-2 bg-slate-200 rounded-xs w-1/2 justify-self-end text-right" />
                 </div>
               </div>
@@ -198,6 +211,11 @@ export default function PurchaseDataGrid({
                     {/* Invoice Number Column */}
                     <span className="font-mono text-slate-500 truncate text-[10px]" title={p.invoiceNumber}>
                       {p.invoiceNumber || "—"}
+                    </span>
+
+                    {/* Label Column */}
+                    <span className="font-sans text-slate-500 truncate text-[10px]" title={p.label}>
+                      {p.label || "—"}
                     </span>
 
                     {/* Total Amount Column */}

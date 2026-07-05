@@ -204,9 +204,7 @@ export default function InventoryHistoryNode({ event, isLast }) {
 
           {event.eventType === "Bucket Distribution" && (
             <div className="font-mono text-[10px] text-slate-700 flex flex-wrap items-center gap-x-2">
-              <span>Debit Issued: <strong className="text-slate-900 font-bold">{formatNumber(event.debitIssuedQuantity)}m</strong></span>
-              <span className="text-slate-300">|</span>
-              <span>Debit Pending: <strong className="text-slate-900 font-bold">{formatNumber(event.toDebitQuantity)}m</strong></span>
+              <span>to debit: <strong className="text-slate-900 font-bold">{formatNumber(event.toDebitQuantity)}m</strong></span>
               <span className="text-slate-300">|</span>
               <span>Wasteage: <strong className="text-slate-900 font-bold">{formatNumber(event.wasteageQuantity)}m</strong></span>
               <span className="text-slate-300">|</span>

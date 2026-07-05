@@ -11,7 +11,14 @@ export default function App() {
   // Seed local storage with B2B mock dataset if not present
   useInitializeData();
 
-  const [activeModule, setActiveModule] = useState("Entities");
+  const [activeModule, setActiveModule] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    const mod = params.get("module");
+    if (mod && ["Entities", "Purchases", "Sales", "Inventory", "Ledger"].includes(mod)) {
+      return mod;
+    }
+    return "Entities";
+  });
   const [userRole, setUserRole] = useState("SM"); // "SM" or "Finance"
 
   // Render the appropriate layout for the active module

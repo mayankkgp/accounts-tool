@@ -51,7 +51,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_002",
@@ -115,7 +116,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_003",
@@ -189,7 +191,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_004",
@@ -253,7 +256,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_005",
@@ -327,7 +331,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_006",
@@ -371,7 +376,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_007",
@@ -445,7 +451,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "draft_001",
@@ -499,7 +506,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "draft_002",
@@ -573,7 +581,8 @@
         "uom": "m",
         "itemDiscount": 300
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "draft_003",
@@ -617,7 +626,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_008",
@@ -671,7 +681,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_009",
@@ -745,7 +756,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_010",
@@ -809,7 +821,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_011",
@@ -883,7 +896,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_012",
@@ -957,7 +971,8 @@
         "uom": "kg",
         "itemDiscount": 600
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_013",
@@ -1021,7 +1036,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_014",
@@ -1065,7 +1081,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_015",
@@ -1139,7 +1156,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_016",
@@ -1193,7 +1211,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_017",
@@ -1237,7 +1256,8 @@
         "uom": "m",
         "itemDiscount": 600
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_018",
@@ -1291,7 +1311,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_019",
@@ -1365,7 +1386,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_020",
@@ -1439,7 +1461,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_021",
@@ -1503,7 +1526,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_022",
@@ -1567,7 +1591,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "draft_004",
@@ -1641,7 +1666,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "draft_005",
@@ -1705,7 +1731,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_023",
@@ -1769,7 +1796,8 @@
         "uom": "m",
         "itemDiscount": 600
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_024",
@@ -1843,7 +1871,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_025",
@@ -1917,7 +1946,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_026",
@@ -1991,7 +2021,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_027",
@@ -2055,7 +2086,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_028",
@@ -2119,7 +2151,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_029",
@@ -2183,7 +2216,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_030",
@@ -2247,7 +2281,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_031",
@@ -2291,7 +2326,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_032",
@@ -2335,7 +2371,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_033",
@@ -2409,7 +2446,8 @@
         "uom": "m",
         "itemDiscount": 750
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_034",
@@ -2463,7 +2501,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_035",
@@ -2517,7 +2556,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_036",
@@ -2591,7 +2631,8 @@
         "uom": "m",
         "itemDiscount": 300
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_037",
@@ -2645,7 +2686,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_038",
@@ -2699,7 +2741,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_039",
@@ -2763,7 +2806,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_040",
@@ -2817,7 +2861,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "draft_006",
@@ -2861,7 +2906,8 @@
         "uom": "kg",
         "itemDiscount": 300
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_041",
@@ -2905,7 +2951,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_042",
@@ -2969,7 +3016,8 @@
         "uom": "kg",
         "itemDiscount": 150
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_043",
@@ -3033,7 +3081,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_044",
@@ -3087,7 +3136,8 @@
         "uom": "m",
         "itemDiscount": 300
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_045",
@@ -3161,7 +3211,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_046",
@@ -3225,7 +3276,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_047",
@@ -3279,7 +3331,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_048",
@@ -3353,7 +3406,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_049",
@@ -3417,7 +3471,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_050",
@@ -3461,7 +3516,8 @@
         "uom": "m",
         "itemDiscount": 750
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_051",
@@ -3525,7 +3581,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_052",
@@ -3569,7 +3626,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_053",
@@ -3623,7 +3681,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_054",
@@ -3697,7 +3756,8 @@
         "uom": "m",
         "itemDiscount": 300
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_055",
@@ -3741,7 +3801,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_056",
@@ -3785,7 +3846,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_057",
@@ -3849,7 +3911,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_058",
@@ -3893,7 +3956,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_059",
@@ -3947,7 +4011,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_060",
@@ -3991,7 +4056,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_061",
@@ -4035,7 +4101,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_062",
@@ -4099,7 +4166,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_063",
@@ -4173,7 +4241,8 @@
         "uom": "m",
         "itemDiscount": 750
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_064",
@@ -4237,7 +4306,8 @@
         "uom": "kg",
         "itemDiscount": 600
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_065",
@@ -4291,7 +4361,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "draft_007",
@@ -4365,7 +4436,8 @@
         "uom": "m",
         "itemDiscount": 150
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_066",
@@ -4409,7 +4481,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_067",
@@ -4483,7 +4556,8 @@
         "uom": "kg",
         "itemDiscount": 300
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_068",
@@ -4537,7 +4611,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_069",
@@ -4591,7 +4666,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_070",
@@ -4655,7 +4731,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_071",
@@ -4709,7 +4786,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_072",
@@ -4773,7 +4851,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_073",
@@ -4837,7 +4916,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_074",
@@ -4881,7 +4961,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "draft_008",
@@ -4945,7 +5026,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "draft_009",
@@ -5019,7 +5101,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_075",
@@ -5073,7 +5156,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_076",
@@ -5137,7 +5221,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_077",
@@ -5191,7 +5276,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_078",
@@ -5245,7 +5331,8 @@
         "uom": "m",
         "itemDiscount": 300
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_079",
@@ -5309,7 +5396,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_080",
@@ -5373,7 +5461,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_081",
@@ -5427,7 +5516,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_082",
@@ -5471,7 +5561,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_083",
@@ -5545,7 +5636,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_084",
@@ -5619,7 +5711,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_085",
@@ -5663,7 +5756,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_086",
@@ -5707,7 +5801,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_087",
@@ -5781,7 +5876,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_088",
@@ -5825,7 +5921,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_089",
@@ -5889,7 +5986,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_090",
@@ -5943,7 +6041,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_091",
@@ -5997,7 +6096,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_092",
@@ -6071,7 +6171,8 @@
         "uom": "kg",
         "itemDiscount": 600
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_093",
@@ -6135,7 +6236,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_094",
@@ -6179,7 +6281,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "draft_010",
@@ -6243,7 +6346,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_095",
@@ -6297,7 +6401,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_096",
@@ -6351,7 +6456,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_097",
@@ -6415,7 +6521,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_098",
@@ -6479,7 +6586,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_099",
@@ -6553,7 +6661,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_100",
@@ -6607,7 +6716,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_101",
@@ -6651,7 +6761,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_102",
@@ -6695,7 +6806,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "draft_011",
@@ -6769,7 +6881,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "draft_012",
@@ -6843,7 +6956,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "draft_013",
@@ -6917,7 +7031,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_103",
@@ -6991,7 +7106,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_104",
@@ -7065,7 +7181,8 @@
         "uom": "m",
         "itemDiscount": 300
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_105",
@@ -7139,7 +7256,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_106",
@@ -7213,7 +7331,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_107",
@@ -7267,7 +7386,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_108",
@@ -7321,7 +7441,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_109",
@@ -7385,7 +7506,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_110",
@@ -7439,7 +7561,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_111",
@@ -7503,7 +7626,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "draft_014",
@@ -7577,7 +7701,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "draft_015",
@@ -7651,7 +7776,8 @@
         "uom": "kg",
         "itemDiscount": 750
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_112",
@@ -7705,7 +7831,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_113",
@@ -7779,7 +7906,8 @@
         "uom": "m",
         "itemDiscount": 150
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_114",
@@ -7823,7 +7951,8 @@
         "uom": "m",
         "itemDiscount": 450
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_115",
@@ -7877,7 +8006,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_116",
@@ -7941,7 +8071,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_117",
@@ -7995,7 +8126,8 @@
         "uom": "kg",
         "itemDiscount": 300
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_118",
@@ -8059,7 +8191,8 @@
         "uom": "kg",
         "itemDiscount": 300
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_119",
@@ -8103,7 +8236,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_120",
@@ -8157,7 +8291,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_121",
@@ -8221,7 +8356,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_122",
@@ -8275,7 +8411,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_123",
@@ -8319,7 +8456,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_124",
@@ -8383,7 +8521,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_125",
@@ -8457,7 +8596,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_126",
@@ -8531,7 +8671,8 @@
         "uom": "m",
         "itemDiscount": 600
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_127",
@@ -8575,7 +8716,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_128",
@@ -8629,7 +8771,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_129",
@@ -8703,7 +8846,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_130",
@@ -8747,7 +8891,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_131",
@@ -8821,7 +8966,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_132",
@@ -8875,7 +9021,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "draft_016",
@@ -8929,7 +9076,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_133",
@@ -8993,7 +9141,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_134",
@@ -9057,7 +9206,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_135",
@@ -9101,7 +9251,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_136",
@@ -9155,7 +9306,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_137",
@@ -9199,7 +9351,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_138",
@@ -9243,7 +9396,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_139",
@@ -9287,7 +9441,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_140",
@@ -9361,7 +9516,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_141",
@@ -9435,7 +9591,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_142",
@@ -9479,7 +9636,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_143",
@@ -9533,7 +9691,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_144",
@@ -9607,7 +9766,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "draft_017",
@@ -9671,7 +9831,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "draft_018",
@@ -9745,7 +9906,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_145",
@@ -9799,7 +9961,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_146",
@@ -9843,7 +10006,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_147",
@@ -9907,7 +10071,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_148",
@@ -9951,7 +10116,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_149",
@@ -10025,7 +10191,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_150",
@@ -10069,7 +10236,8 @@
         "uom": "m",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_151",
@@ -10113,7 +10281,8 @@
         "uom": "m",
         "itemDiscount": 150
       }
-    ]
+    ],
+    "label": "Jobwork"
   },
   {
     "id": "pur_152",
@@ -10187,7 +10356,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Yarn"
   },
   {
     "id": "pur_153",
@@ -10261,7 +10431,8 @@
         "uom": "m",
         "itemDiscount": 150
       }
-    ]
+    ],
+    "label": "Finished"
   },
   {
     "id": "pur_154",
@@ -10325,7 +10496,8 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Greige"
   },
   {
     "id": "pur_155",
@@ -10399,7 +10571,8 @@
         "uom": "m",
         "itemDiscount": 150
       }
-    ]
+    ],
+    "label": "RFD"
   },
   {
     "id": "pur_156",
@@ -10463,6 +10636,7 @@
         "uom": "kg",
         "itemDiscount": 0
       }
-    ]
+    ],
+    "label": "Jobwork"
   }
 ]

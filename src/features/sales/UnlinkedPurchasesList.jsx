@@ -7,19 +7,26 @@ import { AlertTriangle } from "lucide-react";
  */
 export default function UnlinkedPurchasesList({
   unlinkedPurchases,
-  handleUpdateUnlinkedBucket
+  handleUpdateUnlinkedBucket,
+  hideHeader = false,
+  hideBorder = false,
+  isStep2 = false
 }) {
   if (unlinkedPurchases.length === 0) return null;
 
   return (
-    <div className="border-t-2 border-slate-200 pt-3 mt-2 flex flex-col gap-2 shrink-0" id="unlinked-purchases-container">
-      <div className="flex items-center justify-between border-b border-slate-200 pb-1 mr-1">
-        <span className="text-[9px] uppercase font-bold text-slate-500 tracking-wide">Unlinked Staged Purchases</span>
-        <span className="text-[8px] font-mono text-slate-400 uppercase font-bold">{unlinkedPurchases.length} items to distribute</span>
-      </div>
+    <div className={`${hideBorder ? "" : "border-t-2 border-slate-200 pt-3 mt-2"} flex flex-col gap-2 shrink-0`} id="unlinked-purchases-container">
+      {!hideHeader && (
+        <div className="flex items-center justify-between border-b border-slate-200 pb-1 mr-1">
+          <span className="text-[9px] uppercase font-bold text-slate-500 tracking-wide">Unlinked Staged Purchases</span>
+          <span className="text-[8px] font-mono text-slate-400 uppercase font-bold">{unlinkedPurchases.length} items to distribute</span>
+        </div>
+      )}
       <div className="flex flex-col gap-0">
         {unlinkedPurchases.map((u, index) => {
-          const unlinkedTotal = (Number(u.toInventory) || 0) + (Number(u.toDebit) || 0) + (Number(u.wasteage) || 0);
+          const unlinkedTotal = isStep2
+            ? (Number(u.toInventory) || 0) + (Number(u.debitPending) || 0) + (Number(u.wasteage) || 0)
+            : (Number(u.toInventory) || 0) + (Number(u.toDebit) || 0) + (Number(u.wasteage) || 0);
           const uError = unlinkedTotal !== u.availableQty;
           return (
             <div key={u.id} className={`bg-white border-t border-b border-r border-slate-200 border-l-[4px] ${index % 2 === 0 ? 'border-l-indigo-500 hover:border-l-indigo-500' : 'border-l-slate-300 hover:border-l-slate-300'} p-2 relative shadow-xs hover:border-slate-300 transition-colors flex flex-col gap-1.5`}>
@@ -61,15 +68,29 @@ export default function UnlinkedPurchasesList({
                     />
                     {uError && <AlertTriangle size={11} className="absolute right-1.5 top-5 text-rose-500 pointer-events-none animate-pulse" />}
                   </div>
-                  <div className="flex flex-col gap-0.5">
-                    <span className="text-[9px] uppercase font-bold text-slate-500 mb-0.5">To Debit</span>
-                    <input
-                      type="number"
-                      value={u.toDebit || ""}
-                      onChange={e => handleUpdateUnlinkedBucket(u.id, "toDebit", e.target.value)}
-                      className="h-6 w-[84px] border border-slate-200 text-left px-1.5 font-mono rounded-xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
-                    />
-                  </div>
+
+                  {isStep2 ? (
+                    <div className="flex flex-col gap-0.5">
+                      <span className="text-[9px] uppercase font-bold text-slate-500 mb-0.5">to debit</span>
+                      <input
+                        type="number"
+                        value={u.debitPending || ""}
+                        onChange={e => handleUpdateUnlinkedBucket(u.id, "debitPending", e.target.value)}
+                        className="h-6 w-[84px] border border-slate-200 text-left px-1.5 font-mono rounded-xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                      />
+                    </div>
+                  ) : (
+                    <div className="flex flex-col gap-0.5">
+                      <span className="text-[9px] uppercase font-bold text-slate-500 mb-0.5">To Debit</span>
+                      <input
+                        type="number"
+                        value={u.toDebit || ""}
+                        onChange={e => handleUpdateUnlinkedBucket(u.id, "toDebit", e.target.value)}
+                        className="h-6 w-[84px] border border-slate-200 text-left px-1.5 font-mono rounded-xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                      />
+                    </div>
+                  )}
+
                   <div className="flex flex-col gap-0.5">
                     <span className="text-[9px] uppercase font-bold text-slate-500 mb-0.5">Wasteage</span>
                     <input

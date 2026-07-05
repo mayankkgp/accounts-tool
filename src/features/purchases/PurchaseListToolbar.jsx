@@ -26,12 +26,26 @@ export default function PurchaseListToolbar({
     { value: "draft", label: "Drafts" },
   ];
 
+  // Format YYYY-MM-DD date strictly to DD/MM/YY notation
+  const formatDateDDMMYY = (dateStr) => {
+    if (!dateStr) return "";
+    const parts = dateStr.split("-");
+    if (parts.length === 3) {
+      const yy = parts[0].substring(2);
+      const mm = parts[1];
+      const dd = parts[2];
+      return `${dd}/${mm}/${yy}`;
+    }
+    return dateStr;
+  };
+
   // Calculate active filters categories count
   const activeFilterCount = [
     filters.fromDate,
     filters.toDate,
     filters.financialYear,
     filters.vendorIds && filters.vendorIds.length > 0,
+    filters.labels && filters.labels.length > 0,
     filters.minAmount,
     filters.maxAmount,
   ].filter(Boolean).length;
@@ -42,11 +56,11 @@ export default function PurchaseListToolbar({
   if (filters.fromDate || filters.toDate) {
     let label = "Date: ";
     if (filters.fromDate && filters.toDate) {
-      label += `${filters.fromDate} to ${filters.toDate}`;
+      label += `${formatDateDDMMYY(filters.fromDate)} - ${formatDateDDMMYY(filters.toDate)}`;
     } else if (filters.fromDate) {
-      label += `From ${filters.fromDate}`;
+      label += `From ${formatDateDDMMYY(filters.fromDate)}`;
     } else {
-      label += `To ${filters.toDate}`;
+      label += `To ${formatDateDDMMYY(filters.toDate)}`;
     }
     chips.push({
       id: "date",
@@ -73,6 +87,20 @@ export default function PurchaseListToolbar({
           setFilters((p) => ({
             ...p,
             vendorIds: p.vendorIds.filter((id) => id !== vendorId),
+          })),
+      });
+    });
+  }
+
+  if (filters.labels && filters.labels.length > 0) {
+    filters.labels.forEach((lbl) => {
+      chips.push({
+        id: `label-${lbl}`,
+        label: `Label: ${lbl}`,
+        onRemove: () =>
+          setFilters((p) => ({
+            ...p,
+            labels: p.labels.filter((l) => l !== lbl),
           })),
       });
     });
@@ -263,6 +291,7 @@ export default function PurchaseListToolbar({
                   vendorIds: [],
                   minAmount: "",
                   maxAmount: "",
+                  labels: [],
                 })
               }
               className="text-[9px] uppercase tracking-wider font-bold text-indigo-600 hover:text-indigo-500 cursor-pointer ml-1.5"

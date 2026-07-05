@@ -52,7 +52,8 @@ export async function fetchPurchases({
   financialYear = "",
   vendorIds = [],
   minAmount = "",
-  maxAmount = ""
+  maxAmount = "",
+  labels = []
 } = {}) {
   const purchases = JSON.parse(localStorage.getItem("fabrito_purchases") || "[]");
   const entities = JSON.parse(localStorage.getItem("fabrito_entities") || "[]");
@@ -104,6 +105,11 @@ export async function fetchPurchases({
 
     // 5. Multi-Select Vendor Filter Checklist
     if (vendorIds && vendorIds.length > 0 && !vendorIds.includes(item.vendorId)) {
+      return false;
+    }
+
+    // 5.b Multi-Select Label Filter Checklist
+    if (labels && labels.length > 0 && !labels.includes(item.label)) {
       return false;
     }
 
@@ -228,9 +234,9 @@ export function calculatePurchaseTaxesSync(lineItems, vendorId, overallDiscount 
     const newTaxableValue = Math.max(0, parseFloat((baseTaxableValue - proratedDiscount).toFixed(4)));
     totalTaxableValue += newTaxableValue;
 
-    const cgstRate = isIntrastate ? 0.09 : 0;
-    const sgstRate = isIntrastate ? 0.09 : 0;
-    const igstRate = !isIntrastate ? 0.18 : 0;
+    const cgstRate = isIntrastate ? (item.cgst !== undefined ? Number(item.cgst) / 100 : 0.09) : 0;
+    const sgstRate = isIntrastate ? (item.sgst !== undefined ? Number(item.sgst) / 100 : 0.09) : 0;
+    const igstRate = !isIntrastate ? (item.igst !== undefined ? Number(item.igst) / 100 : 0.18) : 0;
 
     const cgstAmount = parseFloat((newTaxableValue * cgstRate).toFixed(2));
     const sgstAmount = parseFloat((newTaxableValue * sgstRate).toFixed(2));

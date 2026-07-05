@@ -2,11 +2,12 @@ import React, { useState, useEffect } from "react";
 import PurchaseListToolbar from "./PurchaseListToolbar";
 import PurchaseDataGrid from "./PurchaseDataGrid";
 import PurchaseDetailPane from "./PurchaseDetailPane";
-import PurchaseCreateForm from "./PurchaseCreateForm";
+import PurchaseManualWorkspace from "./PurchaseManualWorkspace";
 import PurchaseDraftingWorkspace from "./PurchaseDraftingWorkspace";
 import { fetchPurchases } from "../../services/purchaseService";
 import { getVendorLookupMap } from "../../services/entityService";
 import useDebounce from "../../hooks/useDebounce";
+import { fileCache } from "./purchaseHelpers";
 
 // Helper parsers for robust date boundary checks
 const parseDateDDMMYYYY = (dateStr) => {
@@ -81,6 +82,7 @@ export default function PurchasesLayout() {
     vendorIds: [], // Selected vendor ids Array helper
     minAmount: "",
     maxAmount: "",
+    labels: [],
   });
 
   // Sort Config state tracking
@@ -115,6 +117,7 @@ export default function PurchasesLayout() {
           vendorIds: filters.vendorIds,
           minAmount: filters.minAmount,
           maxAmount: filters.maxAmount,
+          labels: filters.labels,
         });
         if (isCurrentFetch) {
           setPurchases(results);
@@ -173,17 +176,57 @@ export default function PurchasesLayout() {
 
   const isPaneSelected = !!activePurchaseId;
 
+  const handleRowClick = (id) => {
+    if (activeTab === "draft") {
+      const draft = purchases.find((p) => p.id === id);
+      if (draft) {
+        setEditingPurchase(draft);
+        if (draft.origin === "ai") {
+          const cachedFile = fileCache.get(draft.id);
+          const fileToUse = cachedFile || new File(["dummy content"], draft.fileName || "invoice_resumed.pdf", { type: "application/pdf" });
+          setAiFile(fileToUse);
+          setIsAiOpen(true);
+        } else {
+          setIsCreateOpen(true);
+        }
+        return;
+      }
+    }
+    setActivePurchaseId(id);
+  };
+
   if (isAiOpen && aiFile) {
     return (
       <PurchaseDraftingWorkspace
         file={aiFile}
+        editingPurchase={editingPurchase}
         onClose={() => {
           setIsAiOpen(false);
           setAiFile(null);
+          setEditingPurchase(null);
         }}
         onSaveSuccess={() => {
           setIsAiOpen(false);
           setAiFile(null);
+          setEditingPurchase(null);
+          setRefreshTrigger((prev) => prev + 1);
+          setActivePurchaseId(null);
+        }}
+      />
+    );
+  }
+
+  if (isCreateOpen) {
+    return (
+      <PurchaseManualWorkspace
+        editingPurchase={editingPurchase}
+        onClose={() => {
+          setIsCreateOpen(false);
+          setEditingPurchase(null);
+        }}
+        onSaveSuccess={() => {
+          setIsCreateOpen(false);
+          setEditingPurchase(null);
           setRefreshTrigger((prev) => prev + 1);
           setActivePurchaseId(null);
         }}
@@ -228,7 +271,7 @@ export default function PurchasesLayout() {
             purchases={sortedPurchases}
             isLoading={isLoading}
             activePurchaseId={activePurchaseId}
-            setActivePurchaseId={setActivePurchaseId}
+            setActivePurchaseId={handleRowClick}
             vendorLookup={vendorLookup}
             sortConfig={sortConfig}
             setSortConfig={setSortConfig}
@@ -249,29 +292,20 @@ export default function PurchasesLayout() {
             vendorLookup={vendorLookup}
             onEditDraft={(draft) => {
               setEditingPurchase(draft);
-              setInitialAiFile(null);
-              setIsCreateOpen(true);
+              if (draft.origin === "ai") {
+                const cachedFile = fileCache.get(draft.id);
+                const fileToUse = cachedFile || new File(["dummy content"], draft.fileName || "invoice_resumed.pdf", { type: "application/pdf" });
+                setAiFile(fileToUse);
+                setIsAiOpen(true);
+              } else {
+                setIsCreateOpen(true);
+              }
             }}
           />
         </div>
       </div>
 
-      {isCreateOpen && (
-        <PurchaseCreateForm
-          isOpen={isCreateOpen}
-          onClose={() => {
-            setIsCreateOpen(false);
-            setEditingPurchase(null);
-            setInitialAiFile(null);
-          }}
-          editingPurchase={editingPurchase}
-          initialAiFile={initialAiFile}
-          onSaveSuccess={() => {
-            setRefreshTrigger((prev) => prev + 1);
-            setActivePurchaseId(null);
-          }}
-        />
-      )}
+
 
     </div>
   );
