@@ -4,6 +4,7 @@ import EntitiesLayout from "./features/entities/EntitiesLayout";
 import PurchasesLayout from "./features/purchases/PurchasesLayout";
 import SalesLayout from "./features/sales/SalesLayout";
 import InventoryLayout from "./features/inventory/InventoryLayout";
+import ToDebitLayout from "./features/todebit/ToDebitLayout";
 import LedgerLayout from "./features/ledger/LedgerLayout";
 import { useInitializeData } from "./hooks/useInitializeData";
 
@@ -14,7 +15,7 @@ export default function App() {
   const [activeModule, setActiveModule] = useState(() => {
     const params = new URLSearchParams(window.location.search);
     const mod = params.get("module");
-    if (mod && ["Entities", "Purchases", "Sales", "Inventory", "Ledger"].includes(mod)) {
+    if (mod && ["Entities", "Purchases", "Sales", "Inventory", "To Debit", "Ledger"].includes(mod)) {
       return mod;
     }
     return "Entities";
@@ -32,6 +33,8 @@ export default function App() {
         return <SalesLayout userRole={userRole} />;
       case "Inventory":
         return <InventoryLayout />;
+      case "To Debit":
+        return <ToDebitLayout />;
       case "Ledger":
         return <LedgerLayout />;
       default:

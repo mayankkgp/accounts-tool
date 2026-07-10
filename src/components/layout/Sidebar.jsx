@@ -1,5 +1,5 @@
 import React from "react";
-import { Users, ShoppingBag, DollarSign, Package, BookOpen } from "lucide-react";
+import { Users, ShoppingBag, DollarSign, Package, BookOpen, FileMinus } from "lucide-react";
 
 export default function Sidebar({ activeModule, setActiveModule }) {
   const modules = [
@@ -7,6 +7,7 @@ export default function Sidebar({ activeModule, setActiveModule }) {
     { name: "Purchases", icon: ShoppingBag },
     { name: "Sales", icon: DollarSign },
     { name: "Inventory", icon: Package },
+    { name: "To Debit", icon: FileMinus },
     { name: "Ledger", icon: BookOpen }
   ];
 
