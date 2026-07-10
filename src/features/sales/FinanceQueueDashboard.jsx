@@ -6,12 +6,14 @@ import SalesCard from "./SalesCard";
 import FinanceTriageWorkspace from "./FinanceTriageWorkspace";
 import FinanceMappingWorkspace from "./FinanceMappingWorkspace";
 import CostInwardingWorkspace from "./CostInwardingWorkspace";
+import FinanceFulfilledViewWorkspace from "./FinanceFulfilledViewWorkspace";
 
 export default function FinanceQueueDashboard() {
   const [requests, setRequests] = useState([]);
   const [triageRequest, setTriageRequest] = useState(null);
   const [mappingRequest, setMappingRequest] = useState(null);
   const [inwardingRequest, setInwardingRequest] = useState(null);
+  const [viewFulfilledRequest, setViewFulfilledRequest] = useState(null);
   const [loading, setLoading] = useState(false);
   const [activeTab, setActiveTab] = useState("Invoice Pending"); // Default tab
   const [searchQuery, setSearchQuery] = useState("");
@@ -22,6 +24,8 @@ export default function FinanceQueueDashboard() {
   const [expandedAccordion, setExpandedAccordion] = useState("Customer");
   const [customerSearch, setCustomerSearch] = useState("");
   const [amSearch, setAmSearch] = useState("");
+  const [minGM, setMinGM] = useState("");
+  const [maxGM, setMaxGM] = useState("");
 
   const filterContainerRef = useRef(null);
 
@@ -37,10 +41,57 @@ export default function FinanceQueueDashboard() {
     };
   }, []);
 
+  const getGrossMarginPercentage = (req) => {
+    if (req?.status !== "Fulfilled") return null;
+    if (req.mappedSalesItems && req.mappedSalesItems.length > 0) {
+      let totalRevenue = 0;
+      let totalCost = 0;
+      req.mappedSalesItems.forEach(item => {
+        const qty = Number(item.quantity) || 0;
+        const rate = Number(item.rate) || 0;
+        totalRevenue += qty * rate;
+
+        if (item.linkedCosts) {
+          item.linkedCosts.forEach(cost => {
+            const consumed = Number(cost.consumed) || 0;
+            const costRate = Number(cost.rate) || 0;
+            totalCost += consumed * costRate;
+          });
+        }
+      });
+
+      if (totalRevenue > 0) {
+        return ((totalRevenue - totalCost) / totalRevenue) * 100;
+      }
+      return 0;
+    } else {
+      const seededMargins = {
+        "REQ-1016": 24.5,
+        "REQ-1017": 31.2,
+        "REQ-1018": 18.6,
+        "REQ-1019": 22.8,
+        "REQ-1020": 16.4
+      };
+      return seededMargins[req.id] !== undefined ? seededMargins[req.id] : 0;
+    }
+  };
+
   const filteredRequests = requests.filter((r) => {
     const matchesCustomer = selectedCustomers.length === 0 || selectedCustomers.includes(r.customer);
     const matchesAM = selectedAMs.length === 0 || selectedAMs.includes(r.smName);
-    return matchesCustomer && matchesAM;
+
+    let matchesGM = true;
+    if (activeTab === "Fulfilled") {
+      const gm = getGrossMarginPercentage(r);
+      if (gm !== null) {
+        if (minGM && gm < Number(minGM)) matchesGM = false;
+        if (maxGM && gm > Number(maxGM)) matchesGM = false;
+      } else {
+        if (minGM || maxGM) matchesGM = false;
+      }
+    }
+
+    return matchesCustomer && matchesAM && matchesGM;
   });
 
   const uniqueCustomers = Array.from(
@@ -81,6 +132,17 @@ export default function FinanceQueueDashboard() {
   const handleFinalizeSettlement = (req) => {
     setMappingRequest(req);
   };
+
+  // If a request is active in read-only view, render the fulfilled view workspace
+  if (viewFulfilledRequest) {
+    return (
+      <FinanceFulfilledViewWorkspace
+        req={viewFulfilledRequest}
+        onClose={() => setViewFulfilledRequest(null)}
+        onRefresh={loadRequests}
+      />
+    );
+  }
 
   // If a request is active in mapping, render mapping workspace
   if (mappingRequest) {
@@ -181,17 +243,17 @@ export default function FinanceQueueDashboard() {
                 type="button"
                 onClick={() => setIsFilterOpen(!isFilterOpen)}
                 className={`h-6 border rounded-sm px-2 text-[11px] outline-none cursor-pointer font-sans flex items-center justify-center gap-1 transition-all shrink-0 ${
-                  (selectedCustomers.length + selectedAMs.length) > 0
+                  (selectedCustomers.length + selectedAMs.length + (minGM || maxGM ? 1 : 0)) > 0
                     ? "bg-indigo-50 border-indigo-300 text-indigo-700 font-semibold"
                     : "bg-white border-slate-300 text-slate-700 hover:bg-slate-50"
                 }`}
                 id="finance-filter-btn"
               >
-                <SlidersHorizontal size={10} className={`${(selectedCustomers.length + selectedAMs.length) > 0 ? "text-indigo-600" : "text-slate-500"} shrink-0`} />
+                <SlidersHorizontal size={10} className={`${(selectedCustomers.length + selectedAMs.length + (minGM || maxGM ? 1 : 0)) > 0 ? "text-indigo-600" : "text-slate-500"} shrink-0`} />
                 <span>Filter</span>
-                {(selectedCustomers.length + selectedAMs.length) > 0 && (
+                {(selectedCustomers.length + selectedAMs.length + (minGM || maxGM ? 1 : 0)) > 0 && (
                   <span className="ml-1 bg-indigo-600 text-white text-[9px] rounded-full px-1.5 py-0.5 font-bold leading-none">
-                    {selectedCustomers.length + selectedAMs.length}
+                    {selectedCustomers.length + selectedAMs.length + (minGM || maxGM ? 1 : 0)}
                   </span>
                 )}
               </button>
@@ -202,12 +264,14 @@ export default function FinanceQueueDashboard() {
                     {/* Header */}
                     <div className="flex items-center justify-between border-b border-slate-100 pb-1.5">
                       <span className="text-[10px] uppercase font-bold text-slate-700 tracking-wider">Filters</span>
-                      {(selectedCustomers.length + selectedAMs.length) > 0 && (
+                      {(selectedCustomers.length + selectedAMs.length + (minGM || maxGM ? 1 : 0)) > 0 && (
                         <button
                           type="button"
                           onClick={() => {
                             setSelectedCustomers([]);
                             setSelectedAMs([]);
+                            setMinGM("");
+                            setMaxGM("");
                             setIsFilterOpen(false);
                           }}
                           className="text-[9px] text-indigo-600 hover:underline cursor-pointer border-none bg-transparent font-semibold"
@@ -340,6 +404,45 @@ export default function FinanceQueueDashboard() {
                         </div>
                       )}
                     </div>
+
+                    {/* Gross Margin Accordion (only for Fulfilled tab) */}
+                    {activeTab === "Fulfilled" && (
+                      <div className="flex flex-col border border-slate-100 rounded-sm">
+                        <button
+                          type="button"
+                          onClick={() => setExpandedAccordion(expandedAccordion === "Gross Margin" ? null : "Gross Margin")}
+                          className="w-full flex items-center justify-between px-2 py-1.5 bg-slate-50 hover:bg-slate-100 transition-colors text-[10px] font-bold text-slate-600 uppercase tracking-wide cursor-pointer border-none outline-none"
+                        >
+                          <span>Gross Margin</span>
+                          {expandedAccordion === "Gross Margin" ? <ChevronUp size={11} /> : <ChevronDown size={11} />}
+                        </button>
+
+                        {expandedAccordion === "Gross Margin" && (
+                          <div className="p-1.5 grid grid-cols-2 gap-1.5 bg-white text-[9px]">
+                            <div className="flex flex-col gap-0.5">
+                              <span className="text-slate-400 font-medium">Min (%)</span>
+                              <input
+                                type="text"
+                                placeholder="Min"
+                                value={minGM}
+                                onChange={(e) => setMinGM(e.target.value.replace(/[^0-9.]/g, ""))}
+                                className="h-6 bg-slate-50 border border-slate-200 rounded-xs px-1.5 text-[10px] font-mono outline-none focus:border-indigo-500 w-full text-slate-800 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                              />
+                            </div>
+                            <div className="flex flex-col gap-0.5">
+                              <span className="text-slate-400 font-medium">Max (%)</span>
+                              <input
+                                type="text"
+                                placeholder="Max"
+                                value={maxGM}
+                                onChange={(e) => setMaxGM(e.target.value.replace(/[^0-9.]/g, ""))}
+                                className="h-6 bg-slate-50 border border-slate-200 rounded-xs px-1.5 text-[10px] font-mono outline-none focus:border-indigo-500 w-full text-slate-800 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                              />
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
               )}
@@ -350,7 +453,7 @@ export default function FinanceQueueDashboard() {
       </div>
 
       {/* Active Filter Pills Row */}
-      {(selectedCustomers.length > 0 || selectedAMs.length > 0) && (
+      {(selectedCustomers.length > 0 || selectedAMs.length > 0 || (activeTab === "Fulfilled" && (minGM || maxGM))) && (
         <div className="bg-slate-100 border-b border-slate-200 px-3 py-1 flex flex-wrap gap-1.5 items-center select-none font-sans shrink-0" id="finance-active-pills-row">
           <span className="text-[9px] uppercase font-bold text-slate-500 tracking-wider mr-1">Active Filters:</span>
           {selectedCustomers.map((cust) => (
@@ -383,11 +486,30 @@ export default function FinanceQueueDashboard() {
               </button>
             </div>
           ))}
+          {activeTab === "Fulfilled" && (minGM || maxGM) && (
+            <div
+              className="inline-flex items-center gap-1 bg-white border border-slate-200 text-slate-700 px-1.5 py-0.5 rounded-sm text-[10px] font-medium animate-fade-in"
+            >
+              <span>GM %: {minGM || "0"}% - {maxGM || "100"}%</span>
+              <button
+                type="button"
+                onClick={() => {
+                  setMinGM("");
+                  setMaxGM("");
+                }}
+                className="text-slate-400 hover:text-slate-600 focus:outline-none cursor-pointer border-none bg-transparent flex items-center justify-center"
+              >
+                <X size={10} className="stroke-[2.5]" />
+              </button>
+            </div>
+          )}
           <button
             type="button"
             onClick={() => {
               setSelectedCustomers([]);
               setSelectedAMs([]);
+              setMinGM("");
+              setMaxGM("");
             }}
             className="text-[9px] text-rose-600 hover:text-rose-700 font-bold uppercase tracking-wider ml-auto cursor-pointer border-none bg-transparent"
           >
@@ -424,6 +546,7 @@ export default function FinanceQueueDashboard() {
                 role="Finance" 
                 onProcess={handleProcessSales}
                 onFinalize={handleFinalizeSettlement}
+                onView={(req) => setViewFulfilledRequest(req)}
               />
             ))}
           </div>
@@ -438,13 +561,15 @@ export default function FinanceQueueDashboard() {
                 Tab: "{activeTab}" {selectedCustomers.length > 0 ? `• Customer: "${selectedCustomers.join(", ")}"` : ""} {selectedAMs.length > 0 ? `• AM: "${selectedAMs.join(", ")}"` : ""}
               </p>
             </div>
-            {(searchQuery || selectedCustomers.length > 0 || selectedAMs.length > 0) && (
+            {(searchQuery || selectedCustomers.length > 0 || selectedAMs.length > 0 || minGM || maxGM) && (
               <button
                 type="button"
                 onClick={() => {
                   setSearchQuery("");
                   setSelectedCustomers([]);
                   setSelectedAMs([]);
+                  setMinGM("");
+                  setMaxGM("");
                 }}
                 className="text-[10px] font-mono text-indigo-600 hover:underline mt-1 bg-transparent border-none cursor-pointer font-bold"
               >

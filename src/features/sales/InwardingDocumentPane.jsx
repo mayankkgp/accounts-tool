@@ -7,7 +7,7 @@ import DocumentViewerToolbar from "./DocumentViewerToolbar";
  * Left-pane document viewer component for Cost Inwarding.
  * Shows horizontal tabs for matching invoices only.
  */
-export default function InwardingDocumentPane({ req, defaultActiveFile, activeIdx, setActiveIdx, onCollapse }) {
+export default function InwardingDocumentPane({ req, defaultActiveFile, activeIdx, setActiveIdx, onCollapse, isReadOnly = false }) {
   const [files, setFiles] = useState([]);
   const [activeTab, setActiveTab] = useState(null);
   const [zoom, setZoom] = useState(1);
@@ -85,6 +85,7 @@ export default function InwardingDocumentPane({ req, defaultActiveFile, activeId
         resolvedUrl={resolvedUrl}
         onUploadFile={handleUploadFile}
         onCollapse={onCollapse}
+        isReadOnly={isReadOnly}
       />
 
       {/* 2. PDF iframe viewer container */}

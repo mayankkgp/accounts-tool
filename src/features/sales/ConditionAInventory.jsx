@@ -10,12 +10,13 @@ export default function ConditionAInventory({
   selectedRowIds = [],
   onToggleSelectRow,
   onToggleSelectAll,
-  isLocked
+  isLocked,
+  isReadOnly = false
 }) {
   const allSelected = items.length > 0 && selectedRowIds.length === items.length;
 
   return (
-    <div className="flex-1 flex flex-col min-h-[160px] border border-slate-200/80 rounded-sm bg-white overflow-hidden shadow-xs" id="condition-a-table-container">
+    <div className={`flex-1 flex flex-col min-h-[160px] border border-slate-200/80 rounded-sm bg-white overflow-hidden shadow-xs ${isReadOnly ? "pointer-events-none" : ""}`} id="condition-a-table-container">
       <div className="h-6 bg-slate-900 px-3 flex items-center justify-between shrink-0 font-sans border-b border-slate-950">
         <span className="text-[9px] uppercase tracking-wide font-bold text-slate-400">
           Associated Inventory Items
@@ -34,7 +35,7 @@ export default function ConditionAInventory({
                   type="checkbox"
                   checked={allSelected}
                   onChange={onToggleSelectAll}
-                  disabled={isLocked}
+                  disabled={isReadOnly ? false : isLocked}
                   className="rounded-xs cursor-pointer text-indigo-600 focus:ring-0 focus:ring-offset-0"
                 />
               </th>
@@ -61,7 +62,7 @@ export default function ConditionAInventory({
                     <input
                       type="checkbox"
                       checked={isSelected}
-                      disabled={isLocked}
+                      disabled={isReadOnly ? false : isLocked}
                       onChange={() => onToggleSelectRow(item.itemId)}
                       className="rounded-xs cursor-pointer text-indigo-600 focus:ring-0 focus:ring-offset-0"
                     />

@@ -14,7 +14,7 @@ import { saveSalesRequest } from "../../services/salesService";
  * Restructured with enhanced UI/UX consistency, dynamic taxes,
  * and unified headers/footers.
  */
-export default function CostInwardingWorkspace({ req, onClose, onRefresh, onProceedToMapping }) {
+export default function CostInwardingWorkspace({ req, onClose, onRefresh, onProceedToMapping, isReadOnly = false }) {
   // 1. Initial State Syncing across each invoice tab
   const [invoiceQueue, setInvoiceQueue] = useState([]);
   const [activeIdx, setActiveIdx] = useState(0);
@@ -219,16 +219,18 @@ export default function CostInwardingWorkspace({ req, onClose, onRefresh, onProc
   if (!req || !activeInvoice) return null;
 
   return (
-    <div className="flex-1 flex flex-col min-h-0 bg-slate-100 relative font-sans text-xs select-none p-2 h-full gap-2" id="cost-inwarding-root">
+    <div className={`flex-1 flex flex-col min-h-0 bg-slate-100 relative font-sans text-xs select-none h-full gap-2 ${isReadOnly ? "p-0" : "p-2"}`} id="cost-inwarding-root">
       {/* Top-Level Master Header */}
-      <CostInwardingHeader
-        req={req}
-        onClose={onClose}
-        isSubmittingAll={isSubmittingAll}
-        isProceedActive={isProceedActive}
-        handleSaveAndFulfilled={handleSaveAndFulfilled}
-        onSaveProgress={handleSaveProgress}
-      />
+      {!isReadOnly && (
+        <CostInwardingHeader
+          req={req}
+          onClose={onClose}
+          isSubmittingAll={isSubmittingAll}
+          isProceedActive={isProceedActive}
+          handleSaveAndFulfilled={handleSaveAndFulfilled}
+          onSaveProgress={handleSaveProgress}
+        />
+      )}
 
       {/* Dynamic Split Screen Body */}
       <div className="flex-1 flex overflow-hidden min-h-0 bg-transparent items-stretch" id="inwarding-workspace-pane-layout">
@@ -242,6 +244,7 @@ export default function CostInwardingWorkspace({ req, onClose, onRefresh, onProc
                 activeIdx={activeIdx}
                 setActiveIdx={setActiveIdx}
                 onCollapse={() => setIsLeftPaneOpen(false)}
+                isReadOnly={isReadOnly}
               />
             </div>
 
@@ -270,11 +273,12 @@ export default function CostInwardingWorkspace({ req, onClose, onRefresh, onProc
             setLabel={l => updateActiveInvoice({ label: l })}
             purchaseDate={activeInvoice.purchaseDate || ""}
             setPurchaseDate={d => updateActiveInvoice({ purchaseDate: d })}
-            isLocked={activeInvoice.stageStatus !== "Pending"}
+            isLocked={activeInvoice.stageStatus !== "Pending" || isReadOnly}
             onSearch={handleSearchLedger}
             isSearching={activeInvoice.isStagingLoading}
             isLeftPaneOpen={isLeftPaneOpen}
             onToggleLeftPane={() => setIsLeftPaneOpen(true)}
+            isReadOnly={isReadOnly}
           />
 
           {/* Split Condition check block */}
@@ -293,7 +297,8 @@ export default function CostInwardingWorkspace({ req, onClose, onRefresh, onProc
                   const isAll = activeInvoice.selectedRowIds.length === allIds.length;
                   updateActiveInvoice({ selectedRowIds: isAll ? [] : allIds });
                 }}
-                isLocked={activeInvoice.stageStatus !== "Pending"}
+                isLocked={activeInvoice.stageStatus !== "Pending" || isReadOnly}
+                isReadOnly={isReadOnly}
               />
             ) : (
               <ConditionBDrafting
@@ -304,18 +309,21 @@ export default function CostInwardingWorkspace({ req, onClose, onRefresh, onProc
                 setFreight={f => updateActiveInvoice({ freight: Number(f) })}
                 discount={activeInvoice.discount}
                 setDiscount={d => updateActiveInvoice({ discount: Number(d) })}
-                isLocked={activeInvoice.stageStatus !== "Pending"}
+                isLocked={activeInvoice.stageStatus !== "Pending" || isReadOnly}
+                isReadOnly={isReadOnly}
               />
             )}
           </div>
 
           {/* Sticky Footer */}
-          <CostInwardingFooter
-            activeInvoice={activeInvoice}
-            handleSkipInvoice={handleSkipInvoice}
-            handleStageInvoice={handleStageInvoice}
-            handleUnstageEdit={handleUnstageEdit}
-          />
+          {!isReadOnly && (
+            <CostInwardingFooter
+              activeInvoice={activeInvoice}
+              handleSkipInvoice={handleSkipInvoice}
+              handleStageInvoice={handleStageInvoice}
+              handleUnstageEdit={handleUnstageEdit}
+            />
+          )}
         </div>
       </div>
     </div>

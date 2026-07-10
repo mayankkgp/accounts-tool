@@ -26,7 +26,8 @@ export default function SalesContextHeader({
   handleTransporterChange,
   handleFreightChange,
   handleBillToChange,
-  handleShipToChange
+  handleShipToChange,
+  isReadOnly = false
 }) {
   return (
     <div 
@@ -60,7 +61,8 @@ export default function SalesContextHeader({
             <select
               value={customer}
               onChange={(e) => handleCustomerChange(e.target.value)}
-              className="h-6 text-[11px] border border-slate-300 rounded-xs px-1 bg-white focus:border-indigo-500 focus:outline-none cursor-pointer w-full text-slate-800"
+              disabled={isReadOnly ? false : false}
+              className={`h-6 text-[11px] border border-slate-300 rounded-xs px-1 bg-white focus:border-indigo-500 focus:outline-none w-full text-slate-800 ${isReadOnly ? "pointer-events-none appearance-none cursor-default" : "cursor-pointer disabled:bg-slate-100 disabled:text-slate-500 disabled:cursor-not-allowed"}`}
             >
               <option value="Standard Customer">Standard Customer</option>
               <option value="Apex Textiles">Apex Textiles</option>
@@ -76,7 +78,8 @@ export default function SalesContextHeader({
               type="text"
               value={paymentTerms}
               onChange={(e) => handlePaymentTermsChange(e.target.value)}
-              className="h-6 text-[11px] border border-slate-300 rounded-xs px-1.5 focus:border-indigo-500 focus:outline-none w-full text-slate-800"
+              disabled={isReadOnly ? false : false}
+              className={`h-6 text-[11px] border border-slate-300 rounded-xs px-1.5 focus:border-indigo-500 focus:outline-none w-full text-slate-800 bg-white ${isReadOnly ? "pointer-events-none cursor-default" : "disabled:bg-slate-100 disabled:text-slate-500 disabled:cursor-not-allowed"}`}
             />
           </div>
 
@@ -87,7 +90,8 @@ export default function SalesContextHeader({
               type="text"
               value={transporter}
               onChange={(e) => handleTransporterChange(e.target.value)}
-              className="h-6 text-[11px] border border-slate-300 rounded-xs px-1.5 focus:border-indigo-500 focus:outline-none w-full text-slate-800"
+              disabled={isReadOnly ? false : false}
+              className={`h-6 text-[11px] border border-slate-300 rounded-xs px-1.5 focus:border-indigo-500 focus:outline-none w-full text-slate-800 bg-white ${isReadOnly ? "pointer-events-none cursor-default" : "disabled:bg-slate-100 disabled:text-slate-500 disabled:cursor-not-allowed"}`}
             />
           </div>
 
@@ -98,7 +102,8 @@ export default function SalesContextHeader({
               type="text"
               value={freight}
               onChange={(e) => handleFreightChange(e.target.value)}
-              className="h-6 text-[11px] border border-slate-300 rounded-xs px-1.5 focus:border-indigo-500 focus:outline-none w-full text-slate-800"
+              disabled={isReadOnly ? false : false}
+              className={`h-6 text-[11px] border border-slate-300 rounded-xs px-1.5 focus:border-indigo-500 focus:outline-none w-full text-slate-800 bg-white ${isReadOnly ? "pointer-events-none cursor-default" : "disabled:bg-slate-100 disabled:text-slate-500 disabled:cursor-not-allowed"}`}
             />
           </div>
 
@@ -109,7 +114,8 @@ export default function SalesContextHeader({
               type="number"
               value={salesLValue}
               onChange={(e) => setSalesLValue(Number(e.target.value) || 0)}
-              className="h-6 text-[11px] border border-indigo-200 bg-indigo-50/50 rounded-xs px-1.5 focus:border-indigo-500 focus:outline-none font-bold font-mono text-indigo-700 w-full"
+              disabled={isReadOnly ? false : false}
+              className={`h-6 text-[11px] border border-slate-300 rounded-xs px-1.5 focus:border-indigo-500 focus:outline-none w-full text-slate-800 bg-white ${isReadOnly ? "pointer-events-none cursor-default" : "disabled:bg-slate-100 disabled:text-slate-500 disabled:cursor-not-allowed"}`}
             />
           </div>
         </div>
@@ -141,7 +147,8 @@ export default function SalesContextHeader({
               rows={2}
               value={billTo}
               onChange={(e) => handleBillToChange(e.target.value)}
-              className="resize-y min-h-[40px] max-h-[100px] text-xs p-1 outline-none border border-slate-300 focus:border-indigo-500 rounded-sm bg-white text-slate-800"
+              disabled={isReadOnly ? false : false}
+              className={`resize-y min-h-[40px] max-h-[100px] text-xs p-1 outline-none border border-slate-300 focus:border-indigo-500 rounded-sm bg-white text-slate-800 ${isReadOnly ? "pointer-events-none cursor-default" : "disabled:bg-slate-100 disabled:text-slate-500 disabled:cursor-not-allowed"}`}
             />
           </div>
 
@@ -149,12 +156,13 @@ export default function SalesContextHeader({
           <div className="flex flex-col">
             <div className="flex items-center justify-between mb-0.5">
               <label className="text-[9px] uppercase font-bold text-slate-500">Ship To</label>
-              <label className="flex items-center gap-1.5 text-[9px] font-bold text-slate-500 cursor-pointer select-none">
+              <label className={`flex items-center gap-1.5 text-[9px] font-bold text-slate-500 select-none ${isReadOnly ? "pointer-events-none" : "cursor-pointer"}`}>
                 <input
                   type="checkbox"
                   checked={isSameAsBillTo}
                   onChange={(e) => setIsSameAsBillTo(e.target.checked)}
-                  className="rounded-xs border-slate-300 text-indigo-600 focus:ring-indigo-500 h-3.5 w-3.5 cursor-pointer"
+                  disabled={isReadOnly ? false : false}
+                  className={`rounded-xs border-slate-300 text-indigo-600 focus:ring-indigo-500 h-3.5 w-3.5 ${isReadOnly ? "pointer-events-none" : "cursor-pointer disabled:opacity-50"}`}
                 />
                 Same as Bill to
               </label>
@@ -163,8 +171,8 @@ export default function SalesContextHeader({
               rows={2}
               value={shipTo}
               onChange={(e) => handleShipToChange(e.target.value)}
-              disabled={isSameAsBillTo}
-              className="resize-y min-h-[40px] max-h-[100px] text-xs p-1 outline-none border border-slate-300 focus:border-indigo-500 rounded-sm bg-white text-slate-800 disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed"
+              disabled={isReadOnly ? false : isSameAsBillTo}
+              className={`resize-y min-h-[40px] max-h-[100px] text-xs p-1 outline-none border border-slate-300 focus:border-indigo-500 rounded-sm bg-white text-slate-800 ${isReadOnly ? "pointer-events-none cursor-default" : "disabled:bg-slate-105 disabled:text-slate-500 disabled:cursor-not-allowed"}`}
             />
           </div>
         </div>

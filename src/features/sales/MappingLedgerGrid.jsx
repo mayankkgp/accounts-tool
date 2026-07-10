@@ -30,7 +30,8 @@ export default function MappingLedgerGrid({
   setPaymentTerms,
   salesLValue,
   setSalesLValue,
-  isFinanceFinalizing
+  isFinanceFinalizing,
+  isReadOnly = false
 }) {
   
   // Handler helper to dynamically modify selected parent row properties
@@ -181,6 +182,7 @@ export default function MappingLedgerGrid({
         handleFreightChange={handleFreightChange}
         handleBillToChange={handleBillToChange}
         handleShipToChange={handleShipToChange}
+        isReadOnly={isReadOnly}
       />
 
       {/* 2. Mapped Sales List Component */}
@@ -192,12 +194,14 @@ export default function MappingLedgerGrid({
         handleUpdateChildBucket={handleUpdateChildBucket}
         onTriggerLink={onTriggerLink}
         isFinanceFinalizing={isFinanceFinalizing}
+        isReadOnly={isReadOnly}
       />
 
       {/* 3. Unlinked Purchases List Component */}
       <UnlinkedPurchasesList
         unlinkedPurchases={unlinkedPurchases}
         handleUpdateUnlinkedBucket={handleUpdateUnlinkedBucket}
+        isReadOnly={isReadOnly}
       />
     </div>
   );

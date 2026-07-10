@@ -15,7 +15,8 @@ export default function ConditionBDrafting({
   discount = 0,
   setDiscount,
   isLocked,
-  vendor = ""
+  vendor = "",
+  isReadOnly = false
 }) {
   // Helper to determine Vendor GSTIN and region
   const getGstin = (vendorName) => {
@@ -106,7 +107,7 @@ export default function ConditionBDrafting({
             <thead className="bg-slate-100 text-[10px] uppercase tracking-wider text-slate-500 font-bold h-6 sticky top-0 border-b border-slate-250 select-none z-10 font-sans">
               <tr>
                 <th className="py-0.5 px-2 text-center w-[4%] whitespace-normal break-words">#</th>
-                <th className="py-0.5 px-1 text-left w-[36%] whitespace-normal break-words">Item Description *</th>
+                <th className="py-0.5 px-1 text-left w-[36%] whitespace-normal break-words">Item Description{isReadOnly ? "" : " *"}</th>
                 <th className="py-0.5 px-1 text-center w-[10%] whitespace-normal break-words">HSN</th>
                 <th className="py-0.5 px-1 text-center w-[80px] whitespace-normal break-words">Qty</th>
                 <th className="py-0.5 px-1 text-center w-[8%] whitespace-normal break-words">Rate (₹)</th>
@@ -121,7 +122,7 @@ export default function ConditionBDrafting({
                 <th className="py-0.5 px-1 text-right w-[10%] whitespace-normal break-words">Subtotal</th>
                 <th className="py-0.5 px-1 text-right w-[12%] whitespace-normal break-words">Adj Total</th>
                 {/* Strict Directive: Remove Del text label but keep empty cell */}
-                <th className="py-0.5 px-1 text-right w-[6%] pr-3"></th>
+                {!isReadOnly && <th className="py-0.5 px-1 text-right w-[6%] pr-3"></th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-150 font-mono text-xs bg-white">
@@ -153,8 +154,8 @@ export default function ConditionBDrafting({
                         rows={1}
                         value={it.itemName}
                         onChange={(e) => handleRowChange(it.id, "itemName", e.target.value)}
-                        disabled={isLocked}
-                        className="w-full bg-transparent border border-transparent hover:border-slate-300 focus:border-indigo-500 rounded-sm text-xs py-0.5 px-1 font-sans font-semibold text-slate-800 resize-none whitespace-normal break-words leading-tight outline-none"
+                        disabled={isReadOnly ? false : isLocked}
+                        className={`w-full bg-transparent border border-transparent hover:border-slate-300 focus:border-indigo-500 rounded-sm text-xs py-0.5 px-1 font-sans font-semibold text-slate-800 resize-none whitespace-normal break-words leading-tight outline-none ${isReadOnly ? "pointer-events-none" : ""}`}
                         style={{ height: "auto", minHeight: "22px" }}
                       />
                     </td>
@@ -164,14 +165,14 @@ export default function ConditionBDrafting({
                         rows={1}
                         value={it.hsnCode}
                         onChange={(e) => handleRowChange(it.id, "hsnCode", e.target.value)}
-                        disabled={isLocked}
-                        className="w-full text-center bg-transparent border border-transparent hover:border-slate-300 focus:border-indigo-500 rounded-sm text-xs py-0.5 px-1 font-mono resize-none whitespace-normal break-words leading-tight outline-none"
+                        disabled={isReadOnly ? false : isLocked}
+                        className={`w-full text-center bg-transparent border border-transparent hover:border-slate-300 focus:border-indigo-500 rounded-sm text-xs py-0.5 px-1 font-mono resize-none whitespace-normal break-words leading-tight outline-none ${isReadOnly ? "pointer-events-none" : ""}`}
                         style={{ height: "auto", minHeight: "22px" }}
                       />
                     </td>
 
                     <td className="py-0.5 px-1 text-center">
-                      <div className="w-[80px] min-w-[80px] max-w-[80px] mx-auto p-0 flex flex-wrap items-center border border-slate-200 rounded-sm bg-white overflow-hidden focus-within:border-indigo-500 focus-within:ring-1 focus-within:ring-indigo-500 transition-shadow h-auto min-h-5">
+                      <div className={`w-[80px] min-w-[80px] max-w-[80px] mx-auto p-0 flex flex-wrap items-center border border-slate-200 rounded-sm bg-white overflow-hidden focus-within:border-indigo-500 focus-within:ring-1 focus-within:ring-indigo-500 transition-shadow h-auto min-h-5 ${isReadOnly ? "pointer-events-none" : ""}`}>
                         <textarea
                           rows={1}
                           value={it.quantity}
@@ -187,15 +188,15 @@ export default function ConditionBDrafting({
                               el.style.height = `${el.scrollHeight}px`;
                             }
                           }}
-                          disabled={isLocked}
-                          className="flex-1 bg-transparent p-0 text-right font-mono text-xs font-bold outline-none resize-none whitespace-normal break-all leading-tight min-w-0"
+                          disabled={isReadOnly ? false : isLocked}
+                          className={`flex-1 bg-transparent p-0 text-right font-mono text-xs font-bold outline-none resize-none whitespace-normal break-all leading-tight min-w-0 ${isReadOnly ? "pointer-events-none" : ""}`}
                           style={{ minHeight: "18px" }}
                         />
                         <select
                           value={it.uom || "m"}
                           onChange={(e) => handleRowChange(it.id, "uom", e.target.value)}
-                          disabled={isLocked}
-                          className="h-full text-[10px] p-0 font-sans font-medium focus:bg-slate-50/80 hover:bg-slate-50 border-l border-slate-200 outline-none bg-transparent text-slate-600 disabled:opacity-60 disabled:cursor-not-allowed appearance-none text-center [-moz-appearance:none] [-webkit-appearance:none] shrink-0"
+                          disabled={isReadOnly ? false : isLocked}
+                          className={`h-full text-[10px] p-0 font-sans font-medium focus:bg-slate-50/80 hover:bg-slate-50 border-l border-slate-200 outline-none bg-transparent text-slate-600 disabled:opacity-60 disabled:cursor-not-allowed text-center shrink-0 ${isReadOnly ? "pointer-events-none appearance-none border-l-0" : "[-moz-appearance:none] [-webkit-appearance:none]"}`}
                         >
                           <option value="m">m</option>
                           <option value="kg">kg</option>
@@ -212,8 +213,8 @@ export default function ConditionBDrafting({
                           const val = e.target.value.replace(/[^0-9.]/g, '');
                           handleRowChange(it.id, "rate", val);
                         }}
-                        disabled={isLocked}
-                        className="w-full text-center bg-transparent border border-transparent hover:border-slate-300 focus:border-indigo-500 rounded-sm text-xs py-0.5 px-1 font-mono resize-none whitespace-normal break-all leading-tight outline-none"
+                        disabled={isReadOnly ? false : isLocked}
+                        className={`w-full text-center bg-transparent border border-transparent hover:border-slate-300 focus:border-indigo-500 rounded-sm text-xs py-0.5 px-1 font-mono resize-none whitespace-normal break-all leading-tight outline-none ${isReadOnly ? "pointer-events-none" : ""}`}
                         style={{ height: "auto", minHeight: "22px" }}
                       />
                     </td>
@@ -228,6 +229,7 @@ export default function ConditionBDrafting({
                           rowBasic={rowBasic}
                           onChange={(newVal) => handleRowChange(it.id, "igst", newVal)}
                           disabled={isLocked}
+                          isReadOnly={isReadOnly}
                         />
                       </td>
                     ) : (
@@ -238,6 +240,7 @@ export default function ConditionBDrafting({
                             rowBasic={rowBasic}
                             onChange={(newVal) => handleRowChange(it.id, "cgst", newVal)}
                             disabled={isLocked}
+                            isReadOnly={isReadOnly}
                           />
                         </td>
                         <td className="p-0 h-7 text-center">
@@ -246,6 +249,7 @@ export default function ConditionBDrafting({
                             rowBasic={rowBasic}
                             onChange={(newVal) => handleRowChange(it.id, "sgst", newVal)}
                             disabled={isLocked}
+                            isReadOnly={isReadOnly}
                           />
                         </td>
                       </>
@@ -254,25 +258,27 @@ export default function ConditionBDrafting({
                     <td className="py-0.5 px-1 text-right text-slate-800 pr-1 select-none font-bold whitespace-normal break-all">₹{rowSubtotal.toFixed(1)}</td>
                     <td className="py-0.5 px-1 text-right text-indigo-700 pr-1 select-none font-bold bg-indigo-50/10 whitespace-normal break-all">₹{rowAdjustedTotal.toFixed(1)}</td>
 
-                    <td className="py-0.5 px-1 text-right pr-3">
-                      <div className="flex justify-end">
-                        <button
-                          type="button"
-                          onClick={() => handleDeleteRow(it.id)}
-                          disabled={isLocked}
-                          className="w-5 h-5 flex items-center justify-center text-slate-400 hover:text-red-600 disabled:opacity-30 border-none bg-transparent cursor-pointer"
-                          title="Delete line"
-                        >
-                          <Trash2 size={11} />
-                        </button>
-                      </div>
-                    </td>
+                    {!isReadOnly && (
+                      <td className="py-0.5 px-1 text-right pr-3">
+                        <div className="flex justify-end">
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteRow(it.id)}
+                            disabled={isLocked}
+                            className="w-5 h-5 flex items-center justify-center text-slate-400 hover:text-red-600 disabled:opacity-30 border-none bg-transparent cursor-pointer"
+                            title="Delete line"
+                          >
+                            <Trash2 size={11} />
+                          </button>
+                        </div>
+                      </td>
+                    )}
                   </tr>
                 );
               })}
               {lineItems.length === 0 && (
                 <tr>
-                  <td colSpan={!isHaryana ? 9 : 10} className="py-7 text-center italic text-slate-400 font-sans">
+                  <td colSpan={!isHaryana ? (isReadOnly ? 8 : 9) : (isReadOnly ? 9 : 10)} className="py-7 text-center italic text-slate-400 font-sans">
                     No items defined. Click bottom button to insert.
                   </td>
                 </tr>
@@ -282,17 +288,19 @@ export default function ConditionBDrafting({
         </div>
 
         {/* Action button toolbar */}
-        <div className="h-8 shrink-0 bg-slate-50 border-t border-slate-200 px-3 flex items-center justify-between" id="condition-b-actions-bar">
-          <button
-            type="button"
-            onClick={handleAddLineRow}
-            disabled={isLocked}
-            className="h-5 bg-white border border-slate-300 hover:bg-slate-50 hover:border-slate-400 disabled:opacity-40 text-indigo-700 rounded-sm px-2 text-[10px] uppercase font-bold tracking-wider cursor-pointer flex items-center justify-center gap-1 shrink-0"
-          >
-            <Plus size={10} className="stroke-[2.5]" />
-            <span>Add Row Entry</span>
-          </button>
-        </div>
+        {!isReadOnly && (
+          <div className="h-8 shrink-0 bg-slate-50 border-t border-slate-200 px-3 flex items-center justify-between" id="condition-b-actions-bar">
+            <button
+              type="button"
+              onClick={handleAddLineRow}
+              disabled={isLocked}
+              className="h-5 bg-white border border-slate-300 hover:bg-slate-50 hover:border-slate-400 disabled:opacity-40 text-indigo-700 rounded-sm px-2 text-[10px] uppercase font-bold tracking-wider cursor-pointer flex items-center justify-center gap-1 shrink-0"
+            >
+              <Plus size={10} className="stroke-[2.5]" />
+              <span>Add Row Entry</span>
+            </button>
+          </div>
+        )}
       </div>
 
       {/* 
@@ -309,8 +317,8 @@ export default function ConditionBDrafting({
             type="number"
             value={freight}
             onChange={(e) => setFreight(e.target.value)}
-            disabled={isLocked}
-            className={`h-6 bg-white border border-slate-300 rounded-[1px] px-1.5 text-xs text-right font-mono font-bold hover:border-slate-400 focus:border-indigo-500 outline-none ${numericInputClass}`}
+            disabled={isReadOnly ? false : isLocked}
+            className={`h-6 bg-white border border-slate-300 rounded-[1px] px-1.5 text-xs text-right font-mono font-bold hover:border-slate-400 focus:border-indigo-500 outline-none ${numericInputClass} ${isReadOnly ? "pointer-events-none" : ""}`}
             placeholder="Freight amount"
           />
         </div>
@@ -322,8 +330,8 @@ export default function ConditionBDrafting({
             type="number"
             value={discount}
             onChange={(e) => setDiscount(e.target.value)}
-            disabled={isLocked}
-            className={`h-6 bg-white border border-slate-300 rounded-[1px] px-1.5 text-xs text-right font-mono font-bold hover:border-slate-400 focus:border-indigo-500 outline-none ${numericInputClass}`}
+            disabled={isReadOnly ? false : isLocked}
+            className={`h-6 bg-white border border-slate-300 rounded-[1px] px-1.5 text-xs text-right font-mono font-bold hover:border-slate-400 focus:border-indigo-500 outline-none ${numericInputClass} ${isReadOnly ? "pointer-events-none" : ""}`}
             placeholder="Discount amount"
           />
         </div>

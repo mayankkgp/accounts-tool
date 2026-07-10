@@ -10,7 +10,8 @@ export default function UnlinkedPurchasesList({
   handleUpdateUnlinkedBucket,
   hideHeader = false,
   hideBorder = false,
-  isStep2 = false
+  isStep2 = false,
+  isReadOnly = false
 }) {
   if (unlinkedPurchases.length === 0) return null;
 
@@ -64,9 +65,10 @@ export default function UnlinkedPurchasesList({
                       type="number"
                       value={u.toInventory || ""}
                       onChange={e => handleUpdateUnlinkedBucket(u.id, "toInventory", e.target.value)}
-                      className="h-6 w-[84px] border border-slate-200 text-left px-1.5 font-mono rounded-xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                      disabled={isReadOnly ? false : false}
+                      className={`h-6 w-[84px] border border-slate-200 text-left px-1.5 font-mono rounded-xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${isReadOnly ? "pointer-events-none bg-white text-slate-800 cursor-default" : "disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed"}`}
                     />
-                    {uError && <AlertTriangle size={11} className="absolute right-1.5 top-5 text-rose-500 pointer-events-none animate-pulse" />}
+                    {uError && <AlertTriangle size={11} className="absolute right-1.5 top-5 text-rose-500 pointer-events-none" />}
                   </div>
 
                   {isStep2 ? (
@@ -76,7 +78,8 @@ export default function UnlinkedPurchasesList({
                         type="number"
                         value={u.debitPending || ""}
                         onChange={e => handleUpdateUnlinkedBucket(u.id, "debitPending", e.target.value)}
-                        className="h-6 w-[84px] border border-slate-200 text-left px-1.5 font-mono rounded-xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                        disabled={isReadOnly ? false : false}
+                        className={`h-6 w-[84px] border border-slate-200 text-left px-1.5 font-mono rounded-xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${isReadOnly ? "pointer-events-none bg-white text-slate-800 cursor-default" : "disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed"}`}
                       />
                     </div>
                   ) : (
@@ -86,7 +89,8 @@ export default function UnlinkedPurchasesList({
                         type="number"
                         value={u.toDebit || ""}
                         onChange={e => handleUpdateUnlinkedBucket(u.id, "toDebit", e.target.value)}
-                        className="h-6 w-[84px] border border-slate-200 text-left px-1.5 font-mono rounded-xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                        disabled={isReadOnly ? false : false}
+                        className={`h-6 w-[84px] border border-slate-200 text-left px-1.5 font-mono rounded-xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${isReadOnly ? "pointer-events-none bg-white text-slate-800 cursor-default" : "disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed"}`}
                       />
                     </div>
                   )}
@@ -97,7 +101,8 @@ export default function UnlinkedPurchasesList({
                       type="number"
                       value={u.wasteage || ""}
                       onChange={e => handleUpdateUnlinkedBucket(u.id, "wasteage", e.target.value)}
-                      className="h-6 w-[84px] border border-slate-200 text-left px-1.5 font-mono rounded-xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                      disabled={isReadOnly ? false : false}
+                      className={`h-6 w-[84px] border border-slate-200 text-left px-1.5 font-mono rounded-xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${isReadOnly ? "pointer-events-none bg-white text-slate-800 cursor-default" : "disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed"}`}
                     />
                   </div>
                 </div>

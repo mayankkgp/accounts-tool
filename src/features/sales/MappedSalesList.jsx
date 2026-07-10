@@ -1,5 +1,5 @@
 import React from "react";
-import { Link2, Trash2, AlertTriangle, Copy, Plus } from "lucide-react";
+import { Link2, Trash2, AlertTriangle, Copy, Plus, Download } from "lucide-react";
 
 /**
  * MappedSalesList Component
@@ -12,8 +12,11 @@ export default function MappedSalesList({
   handleRemoveChild,
   handleUpdateChildBucket,
   onTriggerLink,
-  isFinanceFinalizing
+  isFinanceFinalizing,
+  isReadOnly = false
 }) {
+  const isDisabled = isFinanceFinalizing || isReadOnly;
+
   return (
     <div className="flex flex-col gap-0 min-h-0" id="main-ledger-nested-loop">
       {salesItems.map((parent, index) => {
@@ -23,7 +26,7 @@ export default function MappedSalesList({
             className={`bg-white border-t border-b border-r border-slate-200 border-l-[4px] ${index % 2 === 0 ? 'border-l-indigo-500 hover:border-l-indigo-500' : 'border-l-slate-300 hover:border-l-slate-300'} p-2 relative group/parent shadow-xs hover:border-slate-300 transition-colors`}
           >
             {/* Parent Delete Action */}
-            {!isFinanceFinalizing && (
+            {!isFinanceFinalizing && !isReadOnly && (
               <button
                 type="button"
                 onClick={() => setSalesItems(prev => prev.filter(item => item.id !== parent.id))}
@@ -39,14 +42,14 @@ export default function MappedSalesList({
               <div className="col-span-8 flex flex-col gap-0.5">
                 <div className="flex items-center">
                   <label className="text-[10px] uppercase font-extrabold text-slate-900 mb-0.5">Sales Item #{index + 1} Description</label>
-                  {!parent.isFoc && parent.linkedCosts.length === 0 && <AlertTriangle size={11} className="text-rose-500 ml-1 mb-0.5 animate-bounce" title="Requires mapping" />}
+                  {!parent.isFoc && parent.linkedCosts.length === 0 && <AlertTriangle size={11} className="text-rose-500 ml-1 mb-0.5" title="Requires mapping" />}
                 </div>
                 <input
                   type="text"
                   value={parent.itemName}
                   onChange={e => updateParentItem(parent.id, { itemName: e.target.value })}
-                  disabled={isFinanceFinalizing}
-                  className="h-6 w-full border border-slate-300 px-1.5 text-slate-850 font-semibold focus:border-indigo-500 rounded-xs bg-white text-[11px] disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed"
+                  disabled={isReadOnly ? false : isFinanceFinalizing}
+                  className={`h-6 w-full border border-slate-300 px-1.5 text-slate-850 font-semibold focus:border-indigo-500 rounded-xs bg-white text-[11px] ${isReadOnly ? "pointer-events-none" : "disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed"}`}
                 />
               </div>
               <div className="col-span-4 flex flex-col gap-0.5">
@@ -55,8 +58,8 @@ export default function MappedSalesList({
                   type="text"
                   value={parent.hsnCode}
                   onChange={e => updateParentItem(parent.id, { hsnCode: e.target.value })}
-                  disabled={isFinanceFinalizing}
-                  className="h-6 w-full border border-slate-300 px-1.5 focus:border-indigo-500 rounded-xs font-mono text-[10px] disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed"
+                  disabled={isReadOnly ? false : isFinanceFinalizing}
+                  className={`h-6 w-full border border-slate-300 px-1.5 focus:border-indigo-500 rounded-xs font-mono text-[10px] ${isReadOnly ? "pointer-events-none" : "disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed"}`}
                   placeholder="Enter HSN"
                 />
               </div>
@@ -65,20 +68,20 @@ export default function MappedSalesList({
             {/* Row 2: Metrics Inputs */}
             <div className="grid grid-cols-5 gap-1.5 mb-2">
               <div className="flex flex-col gap-0.5">
-                <span className="text-[9px] uppercase font-bold text-slate-500 mb-0.5">Sales Qty *</span>
+                <span className="text-[9px] uppercase font-bold text-slate-500 mb-0.5">Sales Qty{isReadOnly ? "" : " *"}</span>
                 <div className="flex h-6 border border-slate-300 rounded-xs overflow-hidden focus-within:border-indigo-500 focus-within:ring-1 focus-within:ring-indigo-500/50 bg-white">
                   <input
                     type="number"
                     value={parent.quantity}
                     onChange={e => updateParentItem(parent.id, { quantity: Math.max(1, Number(e.target.value) || 0) })}
-                    disabled={isFinanceFinalizing}
-                    className="w-full h-full border-none focus:ring-0 font-mono text-left pl-1.5 bg-transparent px-1 m-0 appearance-none focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed"
+                    disabled={isReadOnly ? false : isFinanceFinalizing}
+                    className={`w-full h-full border-none focus:ring-0 font-mono text-left pl-1.5 bg-transparent px-1 m-0 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${isReadOnly ? "pointer-events-none bg-white text-slate-800" : "disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed"}`}
                   />
                   <select
                     value={parent.uom || "m"}
                     onChange={e => updateParentItem(parent.id, { uom: e.target.value })}
-                    disabled={isFinanceFinalizing}
-                    className="w-[42px] shrink-0 h-full bg-slate-100 border-none border-l border-slate-300 text-[10px] font-bold text-slate-600 focus:ring-0 cursor-pointer outline-none text-center appearance-none disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed"
+                    disabled={isReadOnly ? false : isFinanceFinalizing}
+                    className={`w-[42px] shrink-0 h-full bg-slate-100 border-none border-l border-slate-300 text-[10px] font-bold text-slate-600 focus:ring-0 outline-none text-center ${isReadOnly ? "pointer-events-none appearance-none border-l-0 bg-white text-slate-800 cursor-default" : "cursor-pointer disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed"}`}
                   >
                     <option value="m">m</option>
                     <option value="kg">kg</option>
@@ -87,13 +90,13 @@ export default function MappedSalesList({
                 </div>
               </div>
               <div className="flex flex-col gap-0.5">
-                <span className="text-[9px] uppercase font-bold text-slate-500 mb-0.5">Price (₹) *</span>
+                <span className="text-[9px] uppercase font-bold text-slate-500 mb-0.5">Price (₹){isReadOnly ? "" : " *"}</span>
                 <input
                   type="number"
                   value={parent.rate}
                   onChange={e => updateParentItem(parent.id, { rate: Math.max(0, Number(e.target.value) || 0) })}
-                  disabled={isFinanceFinalizing}
-                  className="h-6 border border-slate-300 font-mono text-left px-1.5 rounded-xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed"
+                  disabled={isReadOnly ? false : isFinanceFinalizing}
+                  className={`h-6 border border-slate-300 font-mono text-left px-1.5 rounded-xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${isReadOnly ? "pointer-events-none bg-white text-slate-800 cursor-default" : "disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed"}`}
                 />
               </div>
               <div className="flex flex-col gap-0.5">
@@ -102,8 +105,8 @@ export default function MappedSalesList({
                   type="number"
                   value={parent.igst}
                   onChange={e => updateParentItem(parent.id, { igst: Number(e.target.value) || 0 })}
-                  disabled={isFinanceFinalizing}
-                  className="h-6 border border-slate-300 font-mono text-left px-1.5 rounded-xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed"
+                  disabled={isReadOnly ? false : isFinanceFinalizing}
+                  className={`h-6 border border-slate-300 font-mono text-left px-1.5 rounded-xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${isReadOnly ? "pointer-events-none bg-white text-slate-800 cursor-default" : "disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed"}`}
                 />
               </div>
               <div className="flex flex-col gap-0.5">
@@ -113,12 +116,13 @@ export default function MappedSalesList({
                 </span>
               </div>
               <div className="flex flex-col gap-0.5 justify-end">
-                <label className="flex items-center gap-1.5 h-6 cursor-pointer select-none">
+                <label className={`flex items-center gap-1.5 h-6 select-none ${isReadOnly ? "pointer-events-none" : "cursor-pointer"}`}>
                   <input
                     type="checkbox"
                     checked={parent.isFoc}
                     onChange={e => updateParentItem(parent.id, { isFoc: e.target.checked })}
-                    className="cursor-pointer"
+                    disabled={isReadOnly ? false : isFinanceFinalizing}
+                    className={`cursor-pointer ${isReadOnly ? "pointer-events-none" : "disabled:opacity-50"}`}
                   />
                   <span className="text-[10px] font-bold uppercase tracking-wide text-slate-600">FOC Toggle</span>
                 </label>
@@ -133,21 +137,41 @@ export default function MappedSalesList({
                   {parent.linkedCosts.map((child) => {
                     const totalBuckets = (Number(child.consumed) || 0) + (Number(child.toInventory) || 0) + (Number(child.toDebit) || 0) + (Number(child.wasteage) || 0);
                     const hasError = child.isPurchase ? totalBuckets !== child.availableQty : (Number(child.consumed) || 0) > child.availableQty;
+                    const rawItemName = child.itemName || "";
+                    const cleanItemName = rawItemName.replace(/\s*\([^)]*\.pdf\)/gi, "");
                     return (
                       <div key={child.id} className="flex flex-col gap-1.5 relative group hover:bg-slate-50 -mx-2 px-2 py-1 rounded-xs transition-colors border-b border-slate-200 pb-2 mb-2 last:border-b-0 last:pb-0 last:mb-0">
                         {/* Title Row with Explicit Tags and Data Columns (Rate, HSN) */}
                         <div className="flex items-center justify-between flex-wrap gap-1">
                           <div className="flex items-center gap-1.5 flex-wrap">
                             <Link2 size={11} className="text-indigo-500 shrink-0" />
-                            <span className="font-extrabold text-slate-800 text-[11px]">{child.itemName}</span>
+                            <span className="font-extrabold text-slate-800 text-[11px]">{cleanItemName}</span>
                             <button
                               type="button"
-                              onClick={() => navigator.clipboard.writeText(child.itemName || "")}
+                              onClick={() => navigator.clipboard.writeText(cleanItemName)}
                               className="text-slate-400 hover:text-indigo-600 cursor-pointer border-none bg-transparent ml-1 p-0 flex items-center"
                               title="Copy Item Name"
                             >
                               <Copy size={10} />
                             </button>
+                            {child.isPurchase && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const element = document.createElement("a");
+                                  const file = new Blob(["Mock PDF purchase invoice content"], { type: 'text/plain' });
+                                  element.href = URL.createObjectURL(file);
+                                  element.download = "Attached_Bill_PI_761.pdf";
+                                  document.body.appendChild(element);
+                                  element.click();
+                                  document.body.removeChild(element);
+                                }}
+                                className="text-slate-400 hover:text-indigo-600 cursor-pointer border-none bg-transparent ml-1.5 p-0 flex items-center"
+                                title="Download Invoice"
+                              >
+                                <Download size={10} />
+                              </button>
+                            )}
                             <span className="font-mono text-[10px] text-slate-500 ml-2">HSN: {child.itemId || "N/A"}</span>
                             <button
                               type="button"
@@ -157,7 +181,6 @@ export default function MappedSalesList({
                             >
                               <Copy size={10} />
                             </button>
-                            
                             <span className={`px-1.5 py-0.2 rounded-xs text-[8px] font-extrabold tracking-wide uppercase font-sans ${
                               child.isPurchase
                                 ? "bg-indigo-100 text-indigo-700"
@@ -178,14 +201,16 @@ export default function MappedSalesList({
                             )}
                           </div>
                           
-                          <button
-                            type="button"
-                            onClick={() => handleRemoveChild(parent.id, child.id)}
-                            className="text-slate-500 hover:text-rose-600 border-none bg-transparent cursor-pointer ml-auto p-0 flex items-center"
-                            title="Remove cost link node"
-                          >
-                            <Trash2 size={11} />
-                          </button>
+                          {!isReadOnly && (
+                            <button
+                              type="button"
+                              onClick={() => handleRemoveChild(parent.id, child.id)}
+                              className="text-slate-500 hover:text-rose-600 border-none bg-transparent cursor-pointer ml-auto p-0 flex items-center"
+                              title="Remove cost link node"
+                            >
+                              <Trash2 size={11} />
+                            </button>
+                          )}
                         </div>
 
                         {/* Quantity labels inline before buckets */}
@@ -206,9 +231,10 @@ export default function MappedSalesList({
                                 type="number"
                                 value={child.consumed || ""}
                                 onChange={e => handleUpdateChildBucket(parent.id, child.id, "consumed", e.target.value)}
-                                className="h-6 w-[84px] border border-slate-200 text-left px-1.5 font-mono font-bold rounded-xs bg-indigo-50/20 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                                disabled={isReadOnly ? false : isFinanceFinalizing}
+                                className={`h-6 w-[84px] border border-slate-200 text-left px-1.5 font-mono font-bold rounded-xs bg-indigo-50/20 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${isReadOnly ? "pointer-events-none bg-white text-indigo-700 cursor-default" : "disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed"}`}
                               />
-                              {hasError && <AlertTriangle size={11} className="absolute right-1.5 top-5 text-rose-500 pointer-events-none animate-pulse" />}
+                              {hasError && <AlertTriangle size={11} className="absolute right-1.5 top-5 text-rose-500 pointer-events-none" />}
                             </div>
 
                             {child.isPurchase ? (
@@ -221,7 +247,8 @@ export default function MappedSalesList({
                                     type="number"
                                     value={child.toInventory || ""}
                                     onChange={e => handleUpdateChildBucket(parent.id, child.id, "toInventory", e.target.value)}
-                                    className="h-6 w-[84px] border border-slate-200 text-left px-1.5 font-mono rounded-xs bg-slate-50 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                                    disabled={isReadOnly ? false : isFinanceFinalizing}
+                                    className={`h-6 w-[84px] border border-slate-200 text-left px-1.5 font-mono rounded-xs bg-slate-50 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${isReadOnly ? "pointer-events-none bg-white text-slate-800 cursor-default" : "disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed"}`}
                                   />
                                 </div>
                                 <div className="flex flex-col gap-0.5">
@@ -230,7 +257,8 @@ export default function MappedSalesList({
                                     type="number"
                                     value={child.toDebit || ""}
                                     onChange={e => handleUpdateChildBucket(parent.id, child.id, "toDebit", e.target.value)}
-                                    className="h-6 w-[84px] border border-slate-200 text-left px-1.5 font-mono rounded-xs bg-slate-50 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                                    disabled={isReadOnly ? false : isFinanceFinalizing}
+                                    className={`h-6 w-[84px] border border-slate-200 text-left px-1.5 font-mono rounded-xs bg-slate-50 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${isReadOnly ? "pointer-events-none bg-white text-slate-800 cursor-default" : "disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed"}`}
                                   />
                                 </div>
                                 <div className="flex flex-col gap-0.5">
@@ -239,7 +267,8 @@ export default function MappedSalesList({
                                     type="number"
                                     value={child.wasteage || ""}
                                     onChange={e => handleUpdateChildBucket(parent.id, child.id, "wasteage", e.target.value)}
-                                    className="h-6 w-[84px] border border-slate-200 text-left px-1.5 font-mono rounded-xs bg-slate-50 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                                    disabled={isReadOnly ? false : isFinanceFinalizing}
+                                    className={`h-6 w-[84px] border border-slate-200 text-left px-1.5 font-mono rounded-xs bg-slate-50 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${isReadOnly ? "pointer-events-none bg-white text-slate-800 cursor-default" : "disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed"}`}
                                   />
                                 </div>
                               </>
@@ -259,7 +288,7 @@ export default function MappedSalesList({
                 {parent.isFoc ? "Exempt due to FOC status." : `${parent.linkedCosts.length} cost link nodes aligned`}
               </span>
               
-              {!parent.isFoc && (
+              {!parent.isFoc && !isReadOnly && (
                 <div className="flex gap-1">
                   <button
                     type="button"
@@ -282,7 +311,7 @@ export default function MappedSalesList({
         );
       })}
       {/* Full-width Add Sales Item Button */}
-      {!isFinanceFinalizing && (
+      {!isFinanceFinalizing && !isReadOnly && (
         <button
           type="button"
           onClick={() => {

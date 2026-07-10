@@ -11,6 +11,7 @@ export default function EditableTaxCell({
   rowBasic = 0,
   onChange,
   disabled = false,
+  isReadOnly = false
 }) {
   const [isEditing, setIsEditing] = useState(false);
   const [tempValue, setTempValue] = useState(String(value));
@@ -24,7 +25,7 @@ export default function EditableTaxCell({
   }, [value, isEditing]);
 
   const handleStartEdit = () => {
-    if (disabled) return;
+    if (disabled || isReadOnly) return;
     setIsEditing(true);
   };
 
@@ -72,11 +73,13 @@ export default function EditableTaxCell({
   return (
     <div
       onClick={handleStartEdit}
-      className={`w-full h-7 flex flex-col items-center justify-center font-mono text-[10px] text-slate-700 cursor-pointer select-none transition-colors ${
-        disabled ? "bg-slate-50 text-slate-500 cursor-not-allowed" : "hover:bg-slate-100/80 active:bg-slate-200/50"
+      className={`w-full h-7 flex flex-col items-center justify-center font-mono text-[10px] text-slate-700 select-none transition-colors ${
+        isReadOnly
+          ? "bg-white text-slate-700 pointer-events-none"
+          : (disabled ? "bg-slate-50 text-slate-500 cursor-not-allowed" : "hover:bg-slate-100/80 active:bg-slate-200/50 cursor-pointer")
       }`}
       id="tax-cell-read-container"
-      title={disabled ? "Locked" : "Click to edit tax percentage"}
+      title={isReadOnly ? "" : (disabled ? "Locked" : "Click to edit tax percentage")}
     >
       <span className="font-semibold leading-tight">{value}%</span>
       <span className="text-[9px] text-slate-400 font-normal leading-tight">

@@ -112,18 +112,18 @@ export default function MappingSlideOutDrawer({
           { itemId: "SKU-DENIM-12OZ", itemName: "Indigo Denim fabric 12oz", availableQty: 420, rate: 185, invoiceNo: "PI-602", vendorName: "Arvind Denim Mills", label: "Finished", location: "Ahmedabad Composite Unit" },
           { itemId: "SKU-SILK-ORGAN", itemName: "Pure Organza Weaved Silk", availableQty: 110, rate: 750, invoiceNo: "PI-603", vendorName: "Varanasi Silk Weavers", label: "Finished", location: "Varanasi Weaver Hub" },
           { itemId: "SKU-LINEN-SLUB", itemName: "100% Linen Slub RFD", availableQty: 150, rate: 310, invoiceNo: "PI-604", vendorName: "Loyal Textiles", label: "RFD", location: "Coimbatore Spinning Hub" },
-          { itemId: "SKU-JOB-BLEACH", itemName: "Bleaching Processed Twill", availableQty: 500, rate: 45, invoiceNo: "PI-605", vendorName: "Surat Dyeing Unit", label: "Jobwork", location: "Surat Processing Zone" },
+          { itemId: "SKU-JOB-BLEACH", itemName: "Bleaching Processed Twill", availableQty: 500, rate: 45, invoiceNo: "PI-605", vendorName: "Surat Dyeing Unit", label: "Finished", location: "Surat Processing Zone" },
           { itemId: "SKU-KNIT-LYCRA", itemName: "Cotton Lycra Single Jersey", availableQty: 600, rate: 160, invoiceNo: "PI-606", vendorName: "Tirupur Knitwear hub", label: "Finished", location: "Tirupur Finishing Unit" },
           { itemId: "SKU-YARN-CD20S", itemName: "Carded Cotton Yarn 20s Ring", availableQty: 400, rate: 125, invoiceNo: "PI-607", vendorName: "RSWM Spinners", label: "Yarn", location: "Bhilwara Mills Shed" },
           { itemId: "SKU-RFD-POPLIN", itemName: "Structured RFD Poplin 40x40", availableQty: 270, rate: 115, invoiceNo: "PI-608", vendorName: "Ichalkaranji Textiles", label: "RFD", location: "Ichalkaranji Powerloom Unit" },
           { itemId: "SKU-GREIGE-TW", itemName: "Twill Greige Heavy Drill", availableQty: 310, rate: 95, invoiceNo: "PI-609", vendorName: "Nallur Handloom Corp", label: "Greige", location: "Karur Handloom Hub" },
-          { itemId: "SKU-JOB-PRINT", itemName: "Screen Printing Jobwork Rayon", availableQty: 800, rate: 35, invoiceNo: "PI-610", vendorName: "Sanganer Handprinters", label: "Jobwork", location: "Sanganer Jaipur Cluster" },
+          { itemId: "SKU-JOB-PRINT", itemName: "Screen Printing Jobwork Rayon", availableQty: 800, rate: 35, invoiceNo: "PI-610", vendorName: "Sanganer Handprinters", label: "Finished", location: "Sanganer Jaipur Cluster" },
           { itemId: "SKU-KHADI-RAW", itemName: "Handspun Raw Khadi Cotton", availableQty: 130, rate: 210, invoiceNo: "PI-611", vendorName: "KVIC Central Store", label: "Greige", location: "Wardha Village Unit" },
           { itemId: "SKU-WOOL-GREY", itemName: "Grey Blanket Woolen Yarn", availableQty: 220, rate: 190, invoiceNo: "PI-612", vendorName: "Amritsar Woolens", label: "Yarn", location: "Ludhiana Wool House" },
           { itemId: "SKU-POLY-GEO", itemName: "Georgette RFD Polyester 60g", availableQty: 450, rate: 75, invoiceNo: "PI-613", vendorName: "Sachin Silk Mills", label: "RFD", location: "Surat GIDC Cluster" },
           { itemId: "SKU-FLEECE-BR", itemName: "Brushed Fleece Heavy Knit", availableQty: 280, rate: 245, invoiceNo: "PI-614", vendorName: "Ludhiana Hosiery Unit", label: "Finished", location: "Ludhiana Fabric Hub" },
           { itemId: "SKU-JUTE-NAT", itemName: "Natural Fine Weave Jute Roll", availableQty: 330, rate: 110, invoiceNo: "PI-615", vendorName: "Hooghly Jute Processing", label: "Greige", location: "Kolkata River GIDC" },
-          { itemId: "SKU-JOB-EMB", itemName: "Embroidery Jobwork Pashmina", availableQty: 90, rate: 450, invoiceNo: "PI-616", vendorName: "Kashmir Arts Association", label: "Jobwork", location: "Srinagar Craft Center" },
+          { itemId: "SKU-JOB-EMB", itemName: "Embroidery Jobwork Pashmina", availableQty: 90, rate: 450, invoiceNo: "PI-616", vendorName: "Kashmir Arts Association", label: "Finished", location: "Srinagar Craft Center" },
           { itemId: "SKU-COT-VOILE", itemName: "Cotton Voile RFD Mulmul", availableQty: 390, rate: 98, invoiceNo: "PI-617", vendorName: "Anokhi Prints Unit", label: "RFD", location: "Jaipur Printing Fields" }
         ];
         

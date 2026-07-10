@@ -14,8 +14,10 @@ export default function SalesManagerDashboard() {
   const [editingTarget, setEditingTarget] = useState(null);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [selectedCustomers, setSelectedCustomers] = useState([]);
-  const [isCustomerAccordionOpen, setIsCustomerAccordionOpen] = useState(true);
+  const [expandedAccordion, setExpandedAccordion] = useState("Customer");
   const [customerSearch, setCustomerSearch] = useState("");
+  const [minGM, setMinGM] = useState("");
+  const [maxGM, setMaxGM] = useState("");
 
   const filterContainerRef = useRef(null);
 
@@ -31,11 +33,56 @@ export default function SalesManagerDashboard() {
     };
   }, []);
 
-  const filteredRequests = requests.filter((r) => {
-    if (selectedCustomers.length > 0) {
-      return selectedCustomers.includes(r.customer);
+  const getGrossMarginPercentage = (req) => {
+    if (req?.status !== "Fulfilled") return null;
+    if (req.mappedSalesItems && req.mappedSalesItems.length > 0) {
+      let totalRevenue = 0;
+      let totalCost = 0;
+      req.mappedSalesItems.forEach(item => {
+        const qty = Number(item.quantity) || 0;
+        const rate = Number(item.rate) || 0;
+        totalRevenue += qty * rate;
+
+        if (item.linkedCosts) {
+          item.linkedCosts.forEach(cost => {
+            const consumed = Number(cost.consumed) || 0;
+            const costRate = Number(cost.rate) || 0;
+            totalCost += consumed * costRate;
+          });
+        }
+      });
+
+      if (totalRevenue > 0) {
+        return ((totalRevenue - totalCost) / totalRevenue) * 100;
+      }
+      return 0;
+    } else {
+      const seededMargins = {
+        "REQ-1016": 24.5,
+        "REQ-1017": 31.2,
+        "REQ-1018": 18.6,
+        "REQ-1019": 22.8,
+        "REQ-1020": 16.4
+      };
+      return seededMargins[req.id] !== undefined ? seededMargins[req.id] : 0;
     }
-    return true;
+  };
+
+  const filteredRequests = requests.filter((r) => {
+    const matchesCustomer = selectedCustomers.length === 0 || selectedCustomers.includes(r.customer);
+
+    let matchesGM = true;
+    if (activeFilter === "Fulfilled") {
+      const gm = getGrossMarginPercentage(r);
+      if (gm !== null) {
+        if (minGM && gm < Number(minGM)) matchesGM = false;
+        if (maxGM && gm > Number(maxGM)) matchesGM = false;
+      } else {
+        if (minGM || maxGM) matchesGM = false;
+      }
+    }
+
+    return matchesCustomer && matchesGM;
   });
 
   const uniqueCustomers = Array.from(
@@ -138,17 +185,17 @@ export default function SalesManagerDashboard() {
                 type="button"
                 onClick={() => setIsFilterOpen(!isFilterOpen)}
                 className={`h-6 border rounded-sm px-2 text-[11px] outline-none cursor-pointer font-sans flex items-center justify-center gap-1 transition-all shrink-0 ${
-                  selectedCustomers.length > 0
+                  (selectedCustomers.length + (minGM || maxGM ? 1 : 0)) > 0
                     ? "bg-indigo-50 border-indigo-300 text-indigo-700 font-semibold"
                     : "bg-white border-slate-300 text-slate-700 hover:bg-slate-50"
                 }`}
                 id="sm-filter-btn"
               >
-                <SlidersHorizontal size={10} className={`${selectedCustomers.length > 0 ? "text-indigo-600" : "text-slate-500"} shrink-0`} />
+                <SlidersHorizontal size={10} className={`${(selectedCustomers.length + (minGM || maxGM ? 1 : 0)) > 0 ? "text-indigo-600" : "text-slate-500"} shrink-0`} />
                 <span>Filter</span>
-                {selectedCustomers.length > 0 && (
+                {(selectedCustomers.length + (minGM || maxGM ? 1 : 0)) > 0 && (
                   <span className="ml-1 bg-indigo-600 text-white text-[9px] rounded-full px-1.5 py-0.5 font-bold leading-none">
-                    {selectedCustomers.length}
+                    {selectedCustomers.length + (minGM || maxGM ? 1 : 0)}
                   </span>
                 )}
               </button>
@@ -159,11 +206,13 @@ export default function SalesManagerDashboard() {
                     {/* Header */}
                     <div className="flex items-center justify-between border-b border-slate-100 pb-1.5">
                       <span className="text-[10px] uppercase font-bold text-slate-700 tracking-wider">Filters</span>
-                      {selectedCustomers.length > 0 && (
+                      {(selectedCustomers.length + (minGM || maxGM ? 1 : 0)) > 0 && (
                         <button
                           type="button"
                           onClick={() => {
                             setSelectedCustomers([]);
+                            setMinGM("");
+                            setMaxGM("");
                             setIsFilterOpen(false);
                           }}
                           className="text-[9px] text-indigo-600 hover:underline cursor-pointer border-none bg-transparent font-semibold"
@@ -177,14 +226,14 @@ export default function SalesManagerDashboard() {
                     <div className="flex flex-col border border-slate-100 rounded-sm">
                       <button
                         type="button"
-                        onClick={() => setIsCustomerAccordionOpen(!isCustomerAccordionOpen)}
+                        onClick={() => setExpandedAccordion(expandedAccordion === "Customer" ? null : "Customer")}
                         className="w-full flex items-center justify-between px-2 py-1.5 bg-slate-50 hover:bg-slate-100 transition-colors text-[10px] font-bold text-slate-600 uppercase tracking-wide cursor-pointer border-none outline-none"
                       >
                         <span>Customer</span>
-                        {isCustomerAccordionOpen ? <ChevronUp size={11} /> : <ChevronDown size={11} />}
+                        {expandedAccordion === "Customer" ? <ChevronUp size={11} /> : <ChevronDown size={11} />}
                       </button>
 
-                      {isCustomerAccordionOpen && (
+                      {expandedAccordion === "Customer" && (
                         <div className="p-1.5 flex flex-col gap-1.5 bg-white">
                           {/* Sticky Search bar */}
                           <div className="relative">
@@ -236,6 +285,45 @@ export default function SalesManagerDashboard() {
                         </div>
                       )}
                     </div>
+
+                    {/* Gross Margin Accordion (only for Fulfilled tab) */}
+                    {activeFilter === "Fulfilled" && (
+                      <div className="flex flex-col border border-slate-100 rounded-sm">
+                        <button
+                          type="button"
+                          onClick={() => setExpandedAccordion(expandedAccordion === "Gross Margin" ? null : "Gross Margin")}
+                          className="w-full flex items-center justify-between px-2 py-1.5 bg-slate-50 hover:bg-slate-100 transition-colors text-[10px] font-bold text-slate-600 uppercase tracking-wide cursor-pointer border-none outline-none"
+                        >
+                          <span>Gross Margin</span>
+                          {expandedAccordion === "Gross Margin" ? <ChevronUp size={11} /> : <ChevronDown size={11} />}
+                        </button>
+
+                        {expandedAccordion === "Gross Margin" && (
+                          <div className="p-1.5 grid grid-cols-2 gap-1.5 bg-white text-[9px]">
+                            <div className="flex flex-col gap-0.5">
+                              <span className="text-slate-400 font-medium">Min (%)</span>
+                              <input
+                                type="text"
+                                placeholder="Min"
+                                value={minGM}
+                                onChange={(e) => setMinGM(e.target.value.replace(/[^0-9.]/g, ""))}
+                                className="h-6 bg-slate-50 border border-slate-200 rounded-xs px-1.5 text-[10px] font-mono outline-none focus:border-indigo-500 w-full text-slate-800 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                              />
+                            </div>
+                            <div className="flex flex-col gap-0.5">
+                              <span className="text-slate-400 font-medium">Max (%)</span>
+                              <input
+                                type="text"
+                                placeholder="Max"
+                                value={maxGM}
+                                onChange={(e) => setMaxGM(e.target.value.replace(/[^0-9.]/g, ""))}
+                                className="h-6 bg-slate-50 border border-slate-200 rounded-xs px-1.5 text-[10px] font-mono outline-none focus:border-indigo-500 w-full text-slate-800 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                              />
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
               )}
@@ -256,7 +344,7 @@ export default function SalesManagerDashboard() {
       </div>
 
       {/* Active Filter Pills Row */}
-      {selectedCustomers.length > 0 && (
+      {(selectedCustomers.length > 0 || (activeFilter === "Fulfilled" && (minGM || maxGM))) && (
         <div className="bg-slate-100 border-b border-slate-200 px-3 py-1 flex flex-wrap gap-1.5 items-center select-none font-sans shrink-0" id="sm-active-pills-row">
           <span className="text-[9px] uppercase font-bold text-slate-500 tracking-wider mr-1">Active Filters:</span>
           {selectedCustomers.map((cust) => (
@@ -274,9 +362,30 @@ export default function SalesManagerDashboard() {
               </button>
             </div>
           ))}
+          {activeFilter === "Fulfilled" && (minGM || maxGM) && (
+            <div
+              className="inline-flex items-center gap-1 bg-white border border-slate-200 text-slate-700 px-1.5 py-0.5 rounded-sm text-[10px] font-medium animate-fade-in"
+            >
+              <span>GM %: {minGM || "0"}% - {maxGM || "100"}%</span>
+              <button
+                type="button"
+                onClick={() => {
+                  setMinGM("");
+                  setMaxGM("");
+                }}
+                className="text-slate-400 hover:text-slate-600 focus:outline-none cursor-pointer border-none bg-transparent flex items-center justify-center"
+              >
+                <X size={10} className="stroke-[2.5]" />
+              </button>
+            </div>
+          )}
           <button
             type="button"
-            onClick={() => setSelectedCustomers([])}
+            onClick={() => {
+              setSelectedCustomers([]);
+              setMinGM("");
+              setMaxGM("");
+            }}
             className="text-[9px] text-rose-600 hover:text-rose-700 font-bold uppercase tracking-wider ml-auto cursor-pointer border-none bg-transparent"
           >
             Reset All
@@ -316,12 +425,14 @@ export default function SalesManagerDashboard() {
                 Category: "{activeFilter}" • Query: "{searchQuery || "N/A"}" {selectedCustomers.length > 0 ? `• Customer: "${selectedCustomers.join(", ")}"` : ""}
               </p>
             </div>
-            {(searchQuery || selectedCustomers.length > 0) && (
+            {(searchQuery || selectedCustomers.length > 0 || minGM || maxGM) && (
               <button
                 type="button"
                 onClick={() => {
                   setSearchQuery("");
                   setSelectedCustomers([]);
+                  setMinGM("");
+                  setMaxGM("");
                 }}
                 className="text-[10px] font-mono text-indigo-600 hover:underline mt-1 bg-transparent border-none cursor-pointer font-bold"
               >

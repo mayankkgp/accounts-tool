@@ -16,7 +16,8 @@ export default function DocumentViewerToolbar({
   resolvedUrl,
   onUpload,
   onUploadFile,
-  onCollapse
+  onCollapse,
+  isReadOnly = false
 }) {
   return (
     <div className="h-8 bg-slate-50 border-b border-slate-200 flex items-center justify-between px-2 gap-2 select-none shrink-0 font-sans text-xs">
@@ -46,23 +47,25 @@ export default function DocumentViewerToolbar({
                   );
                 })}
                 
-                <label 
-                  className="w-5.5 h-5.5 flex items-center justify-center bg-white border border-slate-350 hover:bg-slate-100 text-slate-600 rounded-sm cursor-pointer transition-colors shadow-xs shrink-0"
-                  title="Upload New Document"
-                  id="tab-upload-btn-inward"
-                >
-                  <Plus size={11} className="stroke-[2.5]" strokeWidth={2.5} />
-                  <input 
-                    type="file" 
-                    className="hidden" 
-                    accept=".pdf,image/*" 
-                    onChange={(e) => { 
-                      if (e.target.files && e.target.files[0]) {
-                        onUploadFile(e.target.files[0]);
-                      }
-                    }} 
-                  />
-                </label>
+                {!isReadOnly && (
+                  <label 
+                    className="w-5.5 h-5.5 flex items-center justify-center bg-white border border-slate-350 hover:bg-slate-100 text-slate-600 rounded-sm cursor-pointer transition-colors shadow-xs shrink-0"
+                    title="Upload New Document"
+                    id="tab-upload-btn-inward"
+                  >
+                    <Plus size={11} className="stroke-[2.5]" strokeWidth={2.5} />
+                    <input 
+                      type="file" 
+                      className="hidden" 
+                      accept=".pdf,image/*" 
+                      onChange={(e) => { 
+                        if (e.target.files && e.target.files[0]) {
+                          onUploadFile(e.target.files[0]);
+                        }
+                      }} 
+                    />
+                  </label>
+                )}
               </div>
             ) : (
               <select
@@ -82,7 +85,7 @@ export default function DocumentViewerToolbar({
               </select>
             )}
 
-            {onUpload && onUploadFile && (
+            {!isReadOnly && onUpload && onUploadFile && (
               <label className="h-full px-3 flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 border-r border-slate-200 cursor-pointer transition-colors text-slate-500 hover:text-slate-700" title="Upload Missing Invoice">
                 <Plus size={14} className="stroke-[2.5]" />
                 <input 

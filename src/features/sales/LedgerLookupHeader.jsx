@@ -34,7 +34,8 @@ export default function LedgerLookupHeader({
   isSearching,
   companies = [],
   isLeftPaneOpen = true,
-  onToggleLeftPane
+  onToggleLeftPane,
+  isReadOnly = false
 }) {
   const currentVendors = companies.length > 0 ? companies : defaultVendors;
 
@@ -117,12 +118,12 @@ export default function LedgerLookupHeader({
         )}
         {/* 1. Vendor Entity Dropdown Selector */}
         <div className="flex-1 min-w-[140px] flex flex-col gap-1 w-full sm:w-auto">
-          <label className="text-[9px] uppercase tracking-wide text-slate-500 font-bold">Vendor Entity *</label>
+          <label className="text-[9px] uppercase tracking-wide text-slate-500 font-bold">Vendor Entity{isReadOnly ? "" : " *"}</label>
           <select
             value={vendor}
             onChange={(e) => setVendor(e.target.value)}
-            disabled={isLocked || isSearching}
-            className="w-full h-6 bg-white border border-slate-300 rounded-[1px] px-1 text-xs font-semibold hover:border-slate-400 focus:border-indigo-500 outline-none select-none"
+            disabled={isReadOnly ? false : (isLocked || isSearching)}
+            className={`w-full h-6 bg-white border border-slate-300 rounded-[1px] px-1 text-xs font-semibold hover:border-slate-400 focus:border-indigo-500 outline-none select-none ${isReadOnly ? "pointer-events-none appearance-none" : ""}`}
             id="lookup-select-vendor"
           >
             <option value="">-- Choose Vendor --</option>
@@ -134,38 +135,40 @@ export default function LedgerLookupHeader({
 
         {/* 2. Invoice Number Input */}
         <div className="flex-1 min-w-[140px] flex flex-col gap-1 w-full sm:w-auto">
-          <label className="text-[9px] uppercase tracking-wide text-slate-500 font-bold">Invoice No *</label>
+          <label className="text-[9px] uppercase tracking-wide text-slate-500 font-bold">Invoice No{isReadOnly ? "" : " *"}</label>
           <div className="relative">
             <input
               type="text"
               value={invoiceNo}
               onChange={(e) => setInvoiceNo(e.target.value)}
               onKeyDown={handleKeyDown}
-              disabled={isLocked || isSearching}
-              className="w-full h-6 bg-white border border-slate-300 rounded-[1px] pl-1 pr-6 text-xs text-slate-800 leading-tight outline-none focus:border-indigo-500 font-semibold"
+              disabled={isReadOnly ? false : (isLocked || isSearching)}
+              className={`w-full h-6 bg-white border border-slate-300 rounded-[1px] pl-1 pr-6 text-xs text-slate-800 leading-tight outline-none focus:border-indigo-500 font-semibold ${isReadOnly ? "pointer-events-none" : ""}`}
               placeholder="e.g. PI_Trident_441.pdf"
               id="lookup-input-invoice"
             />
-            <button
-              type="button"
-              onClick={onSearch}
-              disabled={isSearching}
-              className="absolute right-0 top-0 h-6 w-6 bg-slate-100 hover:bg-slate-205 border-l border-slate-300 flex items-center justify-center cursor-pointer disabled:opacity-50"
-              title="Click to search ledger"
-            >
-              <Search size={11} className="text-slate-550 shrink-0" />
-            </button>
+            {!isReadOnly && (
+              <button
+                type="button"
+                onClick={onSearch}
+                disabled={isSearching}
+                className="absolute right-0 top-0 h-6 w-6 bg-slate-100 hover:bg-slate-205 border-l border-slate-300 flex items-center justify-center cursor-pointer disabled:opacity-50"
+                title="Click to search ledger"
+              >
+                <Search size={11} className="text-slate-550 shrink-0" />
+              </button>
+            )}
           </div>
         </div>
 
         {/* 3. Invoice Label (Dropdown selector sits inline) */}
         <div className="w-[92px] flex flex-col gap-1 shrink-0">
-          <label className="text-[9px] uppercase tracking-wide text-slate-500 font-bold truncate" title="Label *">Label *</label>
+          <label className="text-[9px] uppercase tracking-wide text-slate-500 font-bold truncate" title={isReadOnly ? "Label" : "Label *"}>Label{isReadOnly ? "" : " *"}</label>
           <select
             value={label}
             onChange={(e) => setLabel(e.target.value)}
-            disabled={isLocked || isSearching}
-            className="w-full h-6 bg-white border border-slate-300 rounded-[1px] px-1 text-xs font-semibold outline-none focus:border-indigo-500"
+            disabled={isReadOnly ? false : (isLocked || isSearching)}
+            className={`w-full h-6 bg-white border border-slate-300 rounded-[1px] px-1 text-xs font-semibold outline-none focus:border-indigo-500 ${isReadOnly ? "pointer-events-none appearance-none" : ""}`}
           >
             {labelsList.map((lbl, idx) => (
               <option key={idx} value={lbl}>{lbl}</option>
@@ -175,10 +178,10 @@ export default function LedgerLookupHeader({
 
         {/* 3.5. Purchase Date (Segmented DD/MM/YY input with persistent stable slashes) */}
         <div className="w-[82px] flex flex-col gap-1 shrink-0">
-          <label className="text-[9px] uppercase tracking-wide text-slate-500 font-bold whitespace-nowrap">Purchase Date *</label>
+          <label className="text-[9px] uppercase tracking-wide text-slate-500 font-bold whitespace-nowrap">Purchase Date{isReadOnly ? "" : " *"}</label>
           <div
             className={`w-full h-6 px-1 flex items-center justify-center gap-0 border border-slate-300 rounded-[1px] hover:border-slate-400 focus-within:border-indigo-500 ${
-              isLocked ? "bg-slate-100 text-slate-500 cursor-not-allowed" : "bg-white"
+              isReadOnly ? "bg-white pointer-events-none" : (isLocked ? "bg-slate-100 text-slate-500 cursor-not-allowed" : "bg-white")
             }`}
           >
             <input
@@ -189,8 +192,8 @@ export default function LedgerLookupHeader({
               value={dd}
               onChange={(e) => handleDatePartChange(0, e.target.value)}
               onKeyDown={(e) => handleDateKeyDown(0, e)}
-              disabled={isLocked || isSearching}
-              className="w-[18px] text-center bg-transparent outline-none p-0 text-xs font-semibold text-slate-800 placeholder:text-[9px] placeholder:font-normal placeholder:text-slate-400 focus:text-indigo-600 disabled:text-slate-500"
+              disabled={isReadOnly ? false : (isLocked || isSearching)}
+              className={`w-[18px] text-center bg-transparent outline-none p-0 text-xs font-semibold text-slate-800 placeholder:text-[9px] placeholder:font-normal placeholder:text-slate-400 focus:text-indigo-600 ${isReadOnly ? "pointer-events-none" : "disabled:text-slate-500"}`}
             />
             <span className="text-slate-400 font-semibold select-none text-[10px] mx-[2px] scale-90">/</span>
             <input
@@ -201,8 +204,8 @@ export default function LedgerLookupHeader({
               value={mm}
               onChange={(e) => handleDatePartChange(1, e.target.value)}
               onKeyDown={(e) => handleDateKeyDown(1, e)}
-              disabled={isLocked || isSearching}
-              className="w-[18px] text-center bg-transparent outline-none p-0 text-xs font-semibold text-slate-800 placeholder:text-[9px] placeholder:font-normal placeholder:text-slate-400 focus:text-indigo-600 disabled:text-slate-500"
+              disabled={isReadOnly ? false : (isLocked || isSearching)}
+              className={`w-[18px] text-center bg-transparent outline-none p-0 text-xs font-semibold text-slate-800 placeholder:text-[9px] placeholder:font-normal placeholder:text-slate-400 focus:text-indigo-600 ${isReadOnly ? "pointer-events-none" : "disabled:text-slate-500"}`}
             />
             <span className="text-slate-400 font-semibold select-none text-[10px] mx-[2px] scale-90">/</span>
             <input
@@ -213,24 +216,24 @@ export default function LedgerLookupHeader({
               value={yy}
               onChange={(e) => handleDatePartChange(2, e.target.value)}
               onKeyDown={(e) => handleDateKeyDown(2, e)}
-              disabled={isLocked || isSearching}
-              className="w-[18px] text-center bg-transparent outline-none p-0 text-xs font-semibold text-slate-800 placeholder:text-[9px] placeholder:font-normal placeholder:text-slate-400 focus:text-indigo-600 disabled:text-slate-500"
+              disabled={isReadOnly ? false : (isLocked || isSearching)}
+              className={`w-[18px] text-center bg-transparent outline-none p-0 text-xs font-semibold text-slate-800 placeholder:text-[9px] placeholder:font-normal placeholder:text-slate-400 focus:text-indigo-600 ${isReadOnly ? "pointer-events-none" : "disabled:text-slate-500"}`}
             />
           </div>
         </div>
 
         {/* 4. L-Value Input (Strictly constrained width to match single-line label) */}
         <div className="w-14 flex flex-col gap-1 shrink-0">
-          <label className="text-[9px] uppercase tracking-wide text-slate-500 font-bold whitespace-nowrap">L-Value *</label>
+          <label className="text-[9px] uppercase tracking-wide text-slate-500 font-bold whitespace-nowrap">L-Value{isReadOnly ? "" : " *"}</label>
           <input
             type="number"
             min={0}
             max={500}
             value={lValue}
             onChange={(e) => setLValue(e.target.value)}
-            disabled={isLocked || isSearching}
+            disabled={isReadOnly ? false : (isLocked || isSearching)}
             className={`w-full h-6 px-1 border border-slate-300 rounded-[1px] outline-none text-right font-mono font-bold hover:border-slate-400 focus:border-indigo-500 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none [-moz-appearance:textfield] ${
-              isLocked ? "bg-slate-100 text-slate-500 cursor-not-allowed" : "bg-white"
+              isReadOnly ? "bg-white pointer-events-none" : (isLocked ? "bg-slate-100 text-slate-500 cursor-not-allowed" : "bg-white")
             }`}
           />
         </div>
