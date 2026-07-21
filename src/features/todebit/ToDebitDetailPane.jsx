@@ -3,6 +3,7 @@ import { X } from "lucide-react";
 import TabsComponent from "../../components/ui/Tabs";
 import ToDebitOverviewTab from "./ToDebitOverviewTab";
 import ToDebitHistoryTab from "./ToDebitHistoryTab";
+import BucketLedgerTab from "../../components/ui/BucketLedgerTab";
 import { calculateAge } from "./toDebitUtils";
 
 /**
@@ -84,6 +85,13 @@ export default function ToDebitDetailPane({
             >
               History
             </TabsComponent.Trigger>
+            <TabsComponent.Trigger
+              value="bucket"
+              className="h-6 px-2.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500 hover:text-slate-800 data-[state=active]:text-indigo-600 data-[state=active]:border-b-2 data-[state=active]:border-indigo-600 border-b border-transparent transition-all cursor-pointer flex items-center"
+              id="tab-bucket-trigger"
+            >
+              Bucket
+            </TabsComponent.Trigger>
           </TabsComponent.List>
 
           {/* Close Details Button */}
@@ -106,6 +114,10 @@ export default function ToDebitDetailPane({
 
           <TabsComponent.Content value="history" className="p-3 focus-visible:outline-none h-full" id="tab-history-content">
             <ToDebitHistoryTab item={item} />
+          </TabsComponent.Content>
+
+          <TabsComponent.Content value="bucket" className="p-3 focus-visible:outline-none h-full" id="tab-bucket-content">
+            <BucketLedgerTab item={item} />
           </TabsComponent.Content>
         </div>
       </TabsComponent.Root>
