@@ -22,7 +22,8 @@ export default function MappingExecutionFooter({
   paymentTerms,
   salesLValue,
   isFinanceFinalizing,
-  onSaveProgress
+  onSaveProgress,
+  isReadOnly = false
 }) {
   const [isBooking, setIsBooking] = useState(false);
   const [bookingMessage, setBookingMessage] = useState("");
@@ -40,6 +41,22 @@ export default function MappingExecutionFooter({
       }, 2500);
     }, 1500);
   };
+
+  // Math totals for Order Subtotal and Order Total
+  const orderSubtotal = (salesItems || []).reduce((acc, item) => {
+    const qty = Number(item.quantity) || 0;
+    const rate = Number(item.rate) || 0;
+    return acc + (qty * rate);
+  }, 0);
+
+  const orderTotal = (salesItems || []).reduce((acc, item) => {
+    const qty = Number(item.quantity) || 0;
+    const rate = Number(item.rate) || 0;
+    const igst = Number(item.igst) || 0;
+    const subtotal = qty * rate;
+    const tax = subtotal * (igst / 100);
+    return acc + (subtotal + tax);
+  }, 0);
 
   // Determination of Settlement state
   // Fully mapped: every parent sales item has at least one cost link or is marked FOC
@@ -150,18 +167,27 @@ export default function MappingExecutionFooter({
         className="border-t border-slate-150 pt-2.5 flex items-center justify-between shrink-0 select-none gap-2 bg-white text-slate-800 font-sans px-2 pb-2"
         id="mapping-sticky-footer"
       >
-        {/* Left indicators: Settlement state */}
-        <div className="flex items-center gap-2">
-          <span className="text-slate-500 text-[10px] uppercase font-bold tracking-wider">
-            Settlement State:
-          </span>
-          <span className={`px-2 py-0.5 rounded-xs text-[10px] font-bold uppercase tracking-wider ${
-            isFullyMapped
-              ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-              : "bg-amber-50 text-amber-700 border border-amber-250"
-          }`}>
-            {isFullyMapped ? "Fully Mapped" : "Settlement Pending"}
-          </span>
+        {/* Left indicators: Subtotal and Total */}
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5">
+            <span className="text-slate-500 text-[10px] uppercase font-bold tracking-wider">
+              Subtotal:
+            </span>
+            <span className="text-[11px] font-mono font-bold text-slate-700">
+              ₹{Number(orderSubtotal.toFixed(2)).toLocaleString()}
+            </span>
+          </div>
+
+          <span className="text-slate-200 select-none">|</span>
+
+          <div className="flex items-center gap-1.5">
+            <span className="text-slate-500 text-[10px] uppercase font-bold tracking-wider">
+              Total:
+            </span>
+            <span className="text-[11px] font-mono font-bold text-slate-900">
+              ₹{Number(orderTotal.toFixed(2)).toLocaleString()}
+            </span>
+          </div>
         </div>
 
         {/* Right CTA layout: Always show Book Sale execution button */}
@@ -169,13 +195,15 @@ export default function MappingExecutionFooter({
           <button
             type="button"
             onClick={handleMockSave}
-            disabled={isSaving}
-            className={`h-6 px-4 font-bold rounded-sm text-[10px] uppercase tracking-wider cursor-pointer transition-all flex items-center justify-center gap-1 border ${
-              isSaving
+            disabled={isSaving || isReadOnly}
+            className={`h-6 px-4 font-bold rounded-sm text-[10px] uppercase tracking-wider transition-all flex items-center justify-center gap-1 border ${
+              isReadOnly
+                ? "bg-slate-100 border-slate-200 text-slate-400 opacity-60 cursor-not-allowed"
+                : isSaving
                 ? "bg-slate-50 border-slate-200 text-slate-400 opacity-70 cursor-not-allowed"
                 : showSavedFeedback
                 ? "bg-emerald-50 border-emerald-300 text-emerald-700"
-                : "bg-white hover:bg-slate-50 text-slate-700 border-slate-300"
+                : "bg-white hover:bg-slate-50 text-slate-700 border-slate-300 cursor-pointer"
             }`}
             id="btn-save-mapping-draft"
           >
@@ -196,14 +224,14 @@ export default function MappingExecutionFooter({
 
           <button
             type="button"
-            disabled={isBookSalesDisabled || (isFinanceFinalizing && hasWarnings)}
+            disabled={isReadOnly || isBookSalesDisabled || (isFinanceFinalizing && hasWarnings)}
             onClick={handleTriggerBookingClick}
-            className={`h-6 px-4 font-bold rounded-sm text-[10px] uppercase tracking-wider cursor-pointer border-none flex items-center gap-1 select-none pointer-events-auto transition-all ${
-              isBookSalesDisabled || (isFinanceFinalizing && hasWarnings)
+            className={`h-6 px-4 font-bold rounded-sm text-[10px] uppercase tracking-wider border-none flex items-center gap-1 select-none transition-all ${
+              isReadOnly || isBookSalesDisabled || (isFinanceFinalizing && hasWarnings)
                 ? "bg-slate-300 text-slate-500 cursor-not-allowed opacity-50"
                 : hasWarnings 
-                ? "bg-rose-600 hover:bg-rose-700 text-white border border-rose-700" 
-                : "bg-slate-900 hover:bg-slate-800 text-white"
+                ? "bg-rose-600 hover:bg-rose-700 text-white border border-rose-700 cursor-pointer" 
+                : "bg-slate-900 hover:bg-slate-800 text-white cursor-pointer"
             }`}
             id="btn-execute-booking"
           >

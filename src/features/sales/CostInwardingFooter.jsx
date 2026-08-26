@@ -16,7 +16,8 @@ export default function CostInwardingFooter({
   activeInvoice,
   handleSkipInvoice,
   handleStageInvoice,
-  handleUnstageEdit
+  handleUnstageEdit,
+  isReadOnly = false
 }) {
   return (
     <div className="border-t border-slate-150 pt-2.5 flex items-center justify-between shrink-0 select-none gap-2 bg-white text-slate-800 font-sans px-2 pb-2" id="inwarding-sticky-footer">
@@ -39,16 +40,24 @@ export default function CostInwardingFooter({
             <button
               type="button"
               onClick={handleSkipInvoice}
-              disabled={activeInvoice.isStagingLoading}
-              className="h-6 px-3 bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 rounded-sm text-[10px] font-bold tracking-wider cursor-pointer transition-all uppercase"
+              disabled={activeInvoice.isStagingLoading || isReadOnly}
+              className={`h-6 px-3 border rounded-sm text-[10px] font-bold tracking-wider transition-all uppercase ${
+                isReadOnly
+                  ? "bg-slate-100 border-slate-200 text-slate-400 opacity-60 cursor-not-allowed"
+                  : "bg-white border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer"
+              }`}
             >
               Skip/Exempt from Costing
             </button>
             <button
               type="button"
               onClick={handleStageInvoice}
-              disabled={activeInvoice.isStagingLoading}
-              className="h-6 px-4 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white rounded-sm font-bold border-none text-[10px] uppercase tracking-wider cursor-pointer flex items-center gap-1 transition-all"
+              disabled={activeInvoice.isStagingLoading || isReadOnly}
+              className={`h-6 px-4 rounded-sm font-bold border-none text-[10px] uppercase tracking-wider flex items-center gap-1 transition-all ${
+                isReadOnly
+                  ? "bg-slate-300 text-slate-500 cursor-not-allowed opacity-50"
+                  : "bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white cursor-pointer"
+              }`}
               id="btn-stage-active-doc"
             >
               {/*
@@ -73,7 +82,12 @@ export default function CostInwardingFooter({
           <button
             type="button"
             onClick={handleUnstageEdit}
-            className="h-6 px-4 bg-amber-600 hover:bg-amber-500 text-white rounded-sm font-bold border-none text-[10px] uppercase tracking-wider cursor-pointer transition-all"
+            disabled={isReadOnly}
+            className={`h-6 px-4 rounded-sm font-bold border-none text-[10px] uppercase tracking-wider transition-all ${
+              isReadOnly
+                ? "bg-slate-300 text-slate-500 cursor-not-allowed opacity-50"
+                : "bg-amber-600 hover:bg-amber-500 text-white cursor-pointer"
+            }`}
             id="btn-unstage-edit"
           >
             {activeInvoice.stageStatus === "Skipped" ? "Unskip Purchase" : "Unstage / Edit Items"}

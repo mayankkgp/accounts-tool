@@ -26,6 +26,12 @@ export default function CostInwardingWorkspace({ req, onClose, onRefresh, onProc
   useEffect(() => {
     if (!req) return;
     
+    if (req.invoiceQueue && req.invoiceQueue.length > 0) {
+      setInvoiceQueue(req.invoiceQueue);
+      setActiveIdx(0);
+      return;
+    }
+
     // Fallback if no invoices attached
     const bills = req.proofs?.purchaseInvoices && req.proofs.purchaseInvoices.length > 0
       ? req.proofs.purchaseInvoices
@@ -61,13 +67,13 @@ export default function CostInwardingWorkspace({ req, onClose, onRefresh, onProc
         discount: 400,
         label: "Greige",
         purchaseDate: "",
-        stageStatus: "Pending", // "Pending" | "Staged" | "Skipped"
+        stageStatus: req.status === "Fulfilled" || isReadOnly ? "Staged" : "Pending", // "Pending" | "Staged" | "Skipped"
         isStagingLoading: false
       };
     });
     setInvoiceQueue(prepared);
     setActiveIdx(0);
-  }, [req]);
+  }, [req, isReadOnly]);
 
   // Active Context shortcut
   const activeInvoice = invoiceQueue[activeIdx];
@@ -316,14 +322,13 @@ export default function CostInwardingWorkspace({ req, onClose, onRefresh, onProc
           </div>
 
           {/* Sticky Footer */}
-          {!isReadOnly && (
-            <CostInwardingFooter
-              activeInvoice={activeInvoice}
-              handleSkipInvoice={handleSkipInvoice}
-              handleStageInvoice={handleStageInvoice}
-              handleUnstageEdit={handleUnstageEdit}
-            />
-          )}
+          <CostInwardingFooter
+            activeInvoice={activeInvoice}
+            handleSkipInvoice={handleSkipInvoice}
+            handleStageInvoice={handleStageInvoice}
+            handleUnstageEdit={handleUnstageEdit}
+            isReadOnly={isReadOnly}
+          />
         </div>
       </div>
     </div>

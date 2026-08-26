@@ -66,68 +66,85 @@ export default function MappedSalesList({
             </div>
 
             {/* Row 2: Metrics Inputs */}
-            <div className="grid grid-cols-5 gap-1.5 mb-2">
-              <div className="flex flex-col gap-0.5">
-                <span className="text-[9px] uppercase font-bold text-slate-500 mb-0.5">Sales Qty{isReadOnly ? "" : " *"}</span>
-                <div className="flex h-6 border border-slate-300 rounded-xs overflow-hidden focus-within:border-indigo-500 focus-within:ring-1 focus-within:ring-indigo-500/50 bg-white">
-                  <input
-                    type="number"
-                    value={parent.quantity}
-                    onChange={e => updateParentItem(parent.id, { quantity: Math.max(1, Number(e.target.value) || 0) })}
-                    disabled={isReadOnly ? false : isFinanceFinalizing}
-                    className={`w-full h-full border-none focus:ring-0 font-mono text-left pl-1.5 bg-transparent px-1 m-0 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${isReadOnly ? "pointer-events-none bg-white text-slate-800" : "disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed"}`}
-                  />
-                  <select
-                    value={parent.uom || "m"}
-                    onChange={e => updateParentItem(parent.id, { uom: e.target.value })}
-                    disabled={isReadOnly ? false : isFinanceFinalizing}
-                    className={`w-[42px] shrink-0 h-full bg-slate-100 border-none border-l border-slate-300 text-[10px] font-bold text-slate-600 focus:ring-0 outline-none text-center ${isReadOnly ? "pointer-events-none appearance-none border-l-0 bg-white text-slate-800 cursor-default" : "cursor-pointer disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed"}`}
-                  >
-                    <option value="m">m</option>
-                    <option value="kg">kg</option>
-                    <option value="pcs">pcs</option>
-                  </select>
+            {(() => {
+              const qty = Number(parent.quantity) || 0;
+              const rate = Number(parent.rate) || 0;
+              const igst = Number(parent.igst) || 0;
+              const subtotal = qty * rate;
+              const tax = subtotal * (igst / 100);
+              const total = subtotal + tax;
+
+              return (
+                <div className="grid grid-cols-6 gap-1.5 mb-2">
+                  <div className="flex flex-col gap-0.5">
+                    <span className="text-[9px] uppercase font-bold text-slate-500 mb-0.5">Sales Qty{isReadOnly ? "" : " *"}</span>
+                    <div className="flex h-6 border border-slate-300 rounded-xs overflow-hidden focus-within:border-indigo-500 focus-within:ring-1 focus-within:ring-indigo-500/50 bg-white">
+                      <input
+                        type="number"
+                        value={parent.quantity}
+                        onChange={e => updateParentItem(parent.id, { quantity: Math.max(1, Number(e.target.value) || 0) })}
+                        disabled={isReadOnly ? false : isFinanceFinalizing}
+                        className={`w-full h-full border-none focus:ring-0 font-mono text-left pl-1.5 bg-transparent px-1 m-0 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${isReadOnly ? "pointer-events-none bg-white text-slate-800" : "disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed"}`}
+                      />
+                      <select
+                        value={parent.uom || "m"}
+                        onChange={e => updateParentItem(parent.id, { uom: e.target.value })}
+                        disabled={isReadOnly ? false : isFinanceFinalizing}
+                        className={`w-[42px] shrink-0 h-full bg-slate-100 border-none border-l border-slate-300 text-[10px] font-bold text-slate-600 focus:ring-0 outline-none text-center ${isReadOnly ? "pointer-events-none appearance-none border-l-0 bg-white text-slate-800 cursor-default" : "cursor-pointer disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed"}`}
+                      >
+                        <option value="m">m</option>
+                        <option value="kg">kg</option>
+                        <option value="pcs">pcs</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div className="flex flex-col gap-0.5">
+                    <span className="text-[9px] uppercase font-bold text-slate-500 mb-0.5">Price (₹){isReadOnly ? "" : " *"}</span>
+                    <input
+                      type="number"
+                      value={parent.rate}
+                      onChange={e => updateParentItem(parent.id, { rate: Math.max(0, Number(e.target.value) || 0) })}
+                      disabled={isReadOnly ? false : isFinanceFinalizing}
+                      className={`h-6 border border-slate-300 font-mono text-left px-1.5 rounded-xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${isReadOnly ? "pointer-events-none bg-white text-slate-800 cursor-default" : "disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed"}`}
+                    />
+                  </div>
+                  <div className="flex flex-col gap-0.5">
+                    <span className="text-[9px] uppercase font-bold text-slate-500 mb-0.5">IGST (%)</span>
+                    <input
+                      type="number"
+                      value={parent.igst}
+                      onChange={e => updateParentItem(parent.id, { igst: Number(e.target.value) || 0 })}
+                      disabled={isReadOnly ? false : isFinanceFinalizing}
+                      className={`h-6 border border-slate-300 font-mono text-left px-1.5 rounded-xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${isReadOnly ? "pointer-events-none bg-white text-slate-800 cursor-default" : "disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed"}`}
+                    />
+                  </div>
+                  <div className="flex flex-col gap-0.5">
+                    <span className="text-[9px] uppercase font-bold text-slate-500 mb-0.5">Subtotal</span>
+                    <span className="h-6 bg-slate-50 border border-slate-200 flex items-center justify-start px-2 font-mono font-bold text-slate-650 rounded-xs text-[11px] truncate select-text" title={`₹${Number(subtotal.toFixed(2)).toLocaleString()}`}>
+                      ₹{Number(subtotal.toFixed(2)).toLocaleString()}
+                    </span>
+                  </div>
+                  <div className="flex flex-col gap-0.5">
+                    <span className="text-[9px] uppercase font-bold text-slate-500 mb-0.5">Total</span>
+                    <span className="h-6 bg-slate-50 border border-slate-200 flex items-center justify-start px-2 font-mono font-bold text-slate-800 rounded-xs text-[11px] truncate select-text" title={`₹${Number(total.toFixed(2)).toLocaleString()}`}>
+                      ₹{Number(total.toFixed(2)).toLocaleString()}
+                    </span>
+                  </div>
+                  <div className="flex flex-col gap-0.5 justify-end">
+                    <label className={`flex items-center gap-1.5 h-6 select-none ${isReadOnly ? "pointer-events-none" : "cursor-pointer"}`}>
+                      <input
+                        type="checkbox"
+                        checked={parent.isFoc}
+                        onChange={e => updateParentItem(parent.id, { isFoc: e.target.checked })}
+                        disabled={isReadOnly ? false : isFinanceFinalizing}
+                        className={`cursor-pointer ${isReadOnly ? "pointer-events-none" : "disabled:opacity-50"}`}
+                      />
+                      <span className="text-[10px] font-bold uppercase tracking-wide text-slate-600">FOC Toggle</span>
+                    </label>
+                  </div>
                 </div>
-              </div>
-              <div className="flex flex-col gap-0.5">
-                <span className="text-[9px] uppercase font-bold text-slate-500 mb-0.5">Price (₹){isReadOnly ? "" : " *"}</span>
-                <input
-                  type="number"
-                  value={parent.rate}
-                  onChange={e => updateParentItem(parent.id, { rate: Math.max(0, Number(e.target.value) || 0) })}
-                  disabled={isReadOnly ? false : isFinanceFinalizing}
-                  className={`h-6 border border-slate-300 font-mono text-left px-1.5 rounded-xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${isReadOnly ? "pointer-events-none bg-white text-slate-800 cursor-default" : "disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed"}`}
-                />
-              </div>
-              <div className="flex flex-col gap-0.5">
-                <span className="text-[9px] uppercase font-bold text-slate-500 mb-0.5">IGST (%)</span>
-                <input
-                  type="number"
-                  value={parent.igst}
-                  onChange={e => updateParentItem(parent.id, { igst: Number(e.target.value) || 0 })}
-                  disabled={isReadOnly ? false : isFinanceFinalizing}
-                  className={`h-6 border border-slate-300 font-mono text-left px-1.5 rounded-xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${isReadOnly ? "pointer-events-none bg-white text-slate-800 cursor-default" : "disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed"}`}
-                />
-              </div>
-              <div className="flex flex-col gap-0.5">
-                <span className="text-[9px] uppercase font-bold text-slate-500 mb-0.5">Row total</span>
-                <span className="h-6 bg-slate-50 border border-slate-200 flex items-center justify-start px-2 font-mono font-bold text-slate-650 rounded-xs">
-                  ₹{(parent.quantity * parent.rate).toLocaleString()}
-                </span>
-              </div>
-              <div className="flex flex-col gap-0.5 justify-end">
-                <label className={`flex items-center gap-1.5 h-6 select-none ${isReadOnly ? "pointer-events-none" : "cursor-pointer"}`}>
-                  <input
-                    type="checkbox"
-                    checked={parent.isFoc}
-                    onChange={e => updateParentItem(parent.id, { isFoc: e.target.checked })}
-                    disabled={isReadOnly ? false : isFinanceFinalizing}
-                    className={`cursor-pointer ${isReadOnly ? "pointer-events-none" : "disabled:opacity-50"}`}
-                  />
-                  <span className="text-[10px] font-bold uppercase tracking-wide text-slate-600">FOC Toggle</span>
-                </label>
-              </div>
-            </div>
+              );
+            })()}
 
             {/* Row 3: Linked cost Child list (THREADED HIERARCHY STYLE) */}
             {!parent.isFoc && parent.linkedCosts.length > 0 && (

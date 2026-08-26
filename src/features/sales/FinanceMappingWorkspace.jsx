@@ -466,22 +466,21 @@ export default function FinanceMappingWorkspace({ req, onClose, onRefresh, onBac
           </div>
 
           {/* Sticky Execution Footer */}
-          {!isReadOnly && (
-            <MappingExecutionFooter
-              salesItems={salesItems}
-              unlinkedPurchases={unlinkedPurchases}
-              onBookSale={handleBookSaleFinal}
-              customer={customer}
-              billTo={billTo}
-              shipTo={shipTo}
-              transporter={transporter}
-              freight={freight}
-              paymentTerms={paymentTerms}
-              salesLValue={salesLValue}
-              isFinanceFinalizing={isFinanceFinalizing}
-              onSaveProgress={handleSaveProgress}
-            />
-          )}
+          <MappingExecutionFooter
+            salesItems={salesItems}
+            unlinkedPurchases={unlinkedPurchases}
+            onBookSale={handleBookSaleFinal}
+            customer={customer}
+            billTo={billTo}
+            shipTo={shipTo}
+            transporter={transporter}
+            freight={freight}
+            paymentTerms={paymentTerms}
+            salesLValue={salesLValue}
+            isFinanceFinalizing={isFinanceFinalizing}
+            onSaveProgress={handleSaveProgress}
+            isReadOnly={isReadOnly}
+          />
         </div>
 
         {/* Side slide-out drawer */}
