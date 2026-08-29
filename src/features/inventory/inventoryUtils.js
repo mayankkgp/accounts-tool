@@ -17,6 +17,14 @@ export function parseDateDDMMYYYY(dateStr) {
 }
 
 /**
+ * 3-Color Gradient Fabric Image Swatch (Indigo -> Hot Pink -> Amber Gold) with textile weave texture
+ */
+export const THREE_COLOR_GRADIENT_FABRIC_IMAGE =
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><defs><linearGradient id='swatchGrad3' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%234f46e5'/><stop offset='50%' stop-color='%23ec4899'/><stop offset='100%' stop-color='%23f59e0b'/></linearGradient><pattern id='weave' width='10' height='10' patternUnits='userSpaceOnUse'><path d='M0 10 L10 0 M0 0 L10 10' fill='none' stroke='rgba(255,255,255,0.18)' stroke-width='1.2'/></pattern></defs><rect width='400' height='300' fill='url(%23swatchGrad3)'/><rect width='400' height='300' fill='url(%23weave)'/><rect width='398' height='298' x='1' y='1' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2'/></svg>";
+
+export const DEFAULT_FABRIC_QUALITY = "30s";
+
+/**
  * Dynamic Age calculation (Current Date June 24, 2026 - Inward Date)
  */
 export function calculateAge(inwardDateStr) {

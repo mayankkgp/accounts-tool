@@ -1,5 +1,6 @@
 import { simulateNetwork } from "../utils/simulateNetwork";
 import mockInventory from "../data/mockInventory.json";
+import { THREE_COLOR_GRADIENT_FABRIC_IMAGE, DEFAULT_FABRIC_QUALITY } from "../features/inventory/inventoryUtils";
 
 const STORAGE_KEY = "fabrito_inventory";
 
@@ -27,6 +28,7 @@ function getRawStorage() {
     let needsRevisedQtyUpdate = false;
     let needsInwardInvoiceUpdate = false;
     let needsUomUpdate = false;
+    let needsFabricUpdate = false;
     if (parsed && parsed.reviewedInventory) {
       const invR001 = parsed.reviewedInventory.find(item => item.id === "INV-R-001");
       if (invR001 && invR001.history) {
@@ -39,6 +41,9 @@ function getRawStorage() {
           needsInwardInvoiceUpdate = true;
         }
       }
+      if (invR001 && !invR001.fabricQuality) {
+        needsFabricUpdate = true;
+      }
     }
     if (parsed && parsed.pendingInventory) {
       const invP001 = parsed.pendingInventory.find(item => item.id === "INV-P-001");
@@ -47,7 +52,7 @@ function getRawStorage() {
       }
     }
 
-    if (isOldArray || isEmptyNewSchema || needsRevisedQtyUpdate || needsInwardInvoiceUpdate || needsUomUpdate) {
+    if (isOldArray || isEmptyNewSchema || needsRevisedQtyUpdate || needsInwardInvoiceUpdate || needsUomUpdate || needsFabricUpdate) {
       console.log("Stale or old inventory structure detected. Migrating to Phase 2 mock inventory...");
       localStorage.setItem(STORAGE_KEY, JSON.stringify(mockInventory));
       return mockInventory;
@@ -88,8 +93,11 @@ function getRawStorage() {
     if (parsed.reviewedInventory) {
       parsed.reviewedInventory = parsed.reviewedInventory.map(item => {
         const newId = makeUniqueId(item, "INV-R");
-        if (newId !== item.id) {
-          return { ...item, id: newId };
+        const fabricQuality = item.fabricQuality !== undefined ? item.fabricQuality : (item.fabricName || DEFAULT_FABRIC_QUALITY);
+        const fabricImage = item.fabricImage !== undefined ? item.fabricImage : THREE_COLOR_GRADIENT_FABRIC_IMAGE;
+        if (newId !== item.id || item.fabricQuality === undefined || item.fabricImage === undefined) {
+          changed = true;
+          return { ...item, id: newId, fabricQuality, fabricName: fabricQuality, fabricImage };
         }
         return item;
       });
@@ -130,7 +138,7 @@ export async function fetchInventory() {
  * @param {object} reviewData - Object containing { location, hsnCode, buckets, remarks, user }
  * @returns {Promise<object>} The newly updated/reviewed item.
  */
-export async function transitionItemToReviewed(itemId, { location, hsnCode, buckets, remarks, user = "Amit Patel" }) {
+export async function transitionItemToReviewed(itemId, { location, hsnCode, buckets, remarks, user = "Amit Patel", fabricName, fabricImage }) {
   await simulateNetwork("large"); // large preset (1200ms) for write mutations
   
   const raw = getRawStorage();
@@ -167,7 +175,8 @@ export async function transitionItemToReviewed(itemId, { location, hsnCode, buck
       previousStatus: "Pending",
       newStatus: "Reviewed",
       assignedLocation: location,
-      remarks: remarks || ""
+      remarks: remarks || "",
+      ...(fabricName ? { fabricName } : {})
     }
   ];
 
@@ -192,6 +201,9 @@ export async function transitionItemToReviewed(itemId, { location, hsnCode, buck
     hsnCode: hsnCode || pendingItem.hsnCode,
     buckets: buckets || { toDebit: 0, wasteage: 0 },
     remarks: remarks || "",
+    fabricQuality: fabricName || DEFAULT_FABRIC_QUALITY,
+    fabricName: fabricName || DEFAULT_FABRIC_QUALITY,
+    fabricImage: fabricImage || THREE_COLOR_GRADIENT_FABRIC_IMAGE,
     history: newHistory
   };
 
@@ -201,6 +213,91 @@ export async function transitionItemToReviewed(itemId, { location, hsnCode, buck
 
   saveRawStorage(raw);
   return reviewedItem;
+}
+
+/**
+ * Updates fabric quality for an already reviewed inventory item.
+ * @param {string} itemId - The ID of the reviewed inventory item.
+ * @param {object} data - Object containing { fabricQuality, user }
+ * @returns {Promise<object>} The updated reviewed item.
+ */
+export async function updateReviewedItemFabricQuality(itemId, { fabricQuality, user = "Amit Patel" }) {
+  await simulateNetwork("large");
+  
+  const raw = getRawStorage();
+  const idx = raw.reviewedInventory.findIndex(item => item.id === itemId);
+  
+  if (idx === -1) {
+    throw new Error(`Reviewed inventory item with ID ${itemId} not found.`);
+  }
+
+  const item = raw.reviewedInventory[idx];
+  const now = new Date();
+  const dateStr = now.toLocaleDateString("en-GB");
+
+  const newHistory = [
+    ...item.history,
+    {
+      eventId: `EVT-R-${Date.now()}`,
+      date: dateStr,
+      user: user,
+      eventType: "Fabric Quality Update",
+      previousFabricQuality: item.fabricQuality || item.fabricName || "",
+      newFabricQuality: fabricQuality || ""
+    }
+  ];
+
+  const updatedItem = {
+    ...item,
+    fabricQuality: fabricQuality || "",
+    fabricName: fabricQuality || "",
+    history: newHistory
+  };
+
+  raw.reviewedInventory[idx] = updatedItem;
+  saveRawStorage(raw);
+  return updatedItem;
+}
+
+/**
+ * Updates fabric image for an already reviewed inventory item.
+ * @param {string} itemId - The ID of the reviewed inventory item.
+ * @param {object} data - Object containing { fabricImage, user }
+ * @returns {Promise<object>} The updated reviewed item.
+ */
+export async function updateReviewedItemFabricImage(itemId, { fabricImage, user = "Amit Patel" }) {
+  await simulateNetwork("large");
+  
+  const raw = getRawStorage();
+  const idx = raw.reviewedInventory.findIndex(item => item.id === itemId);
+  
+  if (idx === -1) {
+    throw new Error(`Reviewed inventory item with ID ${itemId} not found.`);
+  }
+
+  const item = raw.reviewedInventory[idx];
+  const now = new Date();
+  const dateStr = now.toLocaleDateString("en-GB");
+
+  const newHistory = [
+    ...item.history,
+    {
+      eventId: `EVT-R-${Date.now()}`,
+      date: dateStr,
+      user: user,
+      eventType: "Fabric Image Update"
+    }
+  ];
+
+  const updatedItem = {
+    ...item,
+    fabricImage: fabricImage || null,
+    history: newHistory
+  };
+
+  raw.reviewedInventory[idx] = updatedItem;
+  saveRawStorage(raw);
+  return updatedItem;
 }
 
 /**
