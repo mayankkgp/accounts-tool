@@ -211,11 +211,17 @@ export default function MappedSalesList({
                               Rate: ₹{child.rate}/m
                             </span>
 
-                            {child.isPurchase && child.lValue !== 100 && (
-                              <span className="text-[9px] font-mono font-bold text-slate-500 bg-slate-100 px-1 py-0.2 rounded-xs">
-                                L-{child.lValue}
-                              </span>
-                            )}
+                            {(() => {
+                              const lVal = child.lValue !== undefined && child.lValue !== null && child.lValue !== ""
+                                ? child.lValue
+                                : (!child.isPurchase ? (95 + (((child.id || child.itemId || child.itemName || "").split("").reduce((acc, c) => acc + c.charCodeAt(0), 0)) % 6)) : null);
+                              if (!lVal || Number(lVal) === 100) return null;
+                              return (
+                                <span className="text-[9px] font-mono font-bold text-slate-500 bg-slate-100 px-1 py-0.2 rounded-xs">
+                                  L-{lVal}
+                                </span>
+                              );
+                            })()}
                           </div>
                           
                           {!isReadOnly && (

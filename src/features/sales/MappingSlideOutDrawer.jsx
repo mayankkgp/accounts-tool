@@ -105,44 +105,50 @@ export default function MappingSlideOutDrawer({
       } else {
         // Fetch from stock inventory. Fill in default SKU items.
         const defaultInv = [
-          { itemId: "SKU-YARN-40S", itemName: "Premium Cotton Yarn 40s", availableQty: 300, rate: 140, invoiceNo: "PI-402", vendorName: "Auro Textiles", label: "Yarn", location: "Surat Dyeing Unit" },
-          { itemId: "SKU-POLY-30S", itemName: "Poly Blend Fabric 30s", availableQty: 250, rate: 110, invoiceNo: "PI-419", vendorName: "Sutlej Weaves", label: "Finished", location: "Surat Dyeing Unit" },
-          { itemId: "SKU-GREIGE-ST", itemName: "Greige Standard Loom", availableQty: 180, rate: 90, invoiceNo: "PI-502", vendorName: "Birla Century", label: "Greige", location: "Bhiwandi Loom Shed" },
-          { itemId: "SKU-RFD-SATIN", itemName: "RFD Heavy Satin Silk", availableQty: 350, rate: 220, invoiceNo: "PI-601", vendorName: "Panipat Processors", label: "RFD", location: "Panipat Processing Plant" },
-          { itemId: "SKU-DENIM-12OZ", itemName: "Indigo Denim fabric 12oz", availableQty: 420, rate: 185, invoiceNo: "PI-602", vendorName: "Arvind Denim Mills", label: "Finished", location: "Ahmedabad Composite Unit" },
-          { itemId: "SKU-SILK-ORGAN", itemName: "Pure Organza Weaved Silk", availableQty: 110, rate: 750, invoiceNo: "PI-603", vendorName: "Varanasi Silk Weavers", label: "Finished", location: "Varanasi Weaver Hub" },
-          { itemId: "SKU-LINEN-SLUB", itemName: "100% Linen Slub RFD", availableQty: 150, rate: 310, invoiceNo: "PI-604", vendorName: "Loyal Textiles", label: "RFD", location: "Coimbatore Spinning Hub" },
-          { itemId: "SKU-JOB-BLEACH", itemName: "Bleaching Processed Twill", availableQty: 500, rate: 45, invoiceNo: "PI-605", vendorName: "Surat Dyeing Unit", label: "Finished", location: "Surat Processing Zone" },
-          { itemId: "SKU-KNIT-LYCRA", itemName: "Cotton Lycra Single Jersey", availableQty: 600, rate: 160, invoiceNo: "PI-606", vendorName: "Tirupur Knitwear hub", label: "Finished", location: "Tirupur Finishing Unit" },
-          { itemId: "SKU-YARN-CD20S", itemName: "Carded Cotton Yarn 20s Ring", availableQty: 400, rate: 125, invoiceNo: "PI-607", vendorName: "RSWM Spinners", label: "Yarn", location: "Bhilwara Mills Shed" },
-          { itemId: "SKU-RFD-POPLIN", itemName: "Structured RFD Poplin 40x40", availableQty: 270, rate: 115, invoiceNo: "PI-608", vendorName: "Ichalkaranji Textiles", label: "RFD", location: "Ichalkaranji Powerloom Unit" },
-          { itemId: "SKU-GREIGE-TW", itemName: "Twill Greige Heavy Drill", availableQty: 310, rate: 95, invoiceNo: "PI-609", vendorName: "Nallur Handloom Corp", label: "Greige", location: "Karur Handloom Hub" },
-          { itemId: "SKU-JOB-PRINT", itemName: "Screen Printing Jobwork Rayon", availableQty: 800, rate: 35, invoiceNo: "PI-610", vendorName: "Sanganer Handprinters", label: "Finished", location: "Sanganer Jaipur Cluster" },
-          { itemId: "SKU-KHADI-RAW", itemName: "Handspun Raw Khadi Cotton", availableQty: 130, rate: 210, invoiceNo: "PI-611", vendorName: "KVIC Central Store", label: "Greige", location: "Wardha Village Unit" },
-          { itemId: "SKU-WOOL-GREY", itemName: "Grey Blanket Woolen Yarn", availableQty: 220, rate: 190, invoiceNo: "PI-612", vendorName: "Amritsar Woolens", label: "Yarn", location: "Ludhiana Wool House" },
-          { itemId: "SKU-POLY-GEO", itemName: "Georgette RFD Polyester 60g", availableQty: 450, rate: 75, invoiceNo: "PI-613", vendorName: "Sachin Silk Mills", label: "RFD", location: "Surat GIDC Cluster" },
-          { itemId: "SKU-FLEECE-BR", itemName: "Brushed Fleece Heavy Knit", availableQty: 280, rate: 245, invoiceNo: "PI-614", vendorName: "Ludhiana Hosiery Unit", label: "Finished", location: "Ludhiana Fabric Hub" },
-          { itemId: "SKU-JUTE-NAT", itemName: "Natural Fine Weave Jute Roll", availableQty: 330, rate: 110, invoiceNo: "PI-615", vendorName: "Hooghly Jute Processing", label: "Greige", location: "Kolkata River GIDC" },
-          { itemId: "SKU-JOB-EMB", itemName: "Embroidery Jobwork Pashmina", availableQty: 90, rate: 450, invoiceNo: "PI-616", vendorName: "Kashmir Arts Association", label: "Finished", location: "Srinagar Craft Center" },
-          { itemId: "SKU-COT-VOILE", itemName: "Cotton Voile RFD Mulmul", availableQty: 390, rate: 98, invoiceNo: "PI-617", vendorName: "Anokhi Prints Unit", label: "RFD", location: "Jaipur Printing Fields" }
+          { itemId: "SKU-YARN-40S", itemName: "Premium Cotton Yarn 40s", availableQty: 300, rate: 140, invoiceNo: "PI-402", vendorName: "Auro Textiles", label: "Yarn", location: "Surat Dyeing Unit", lValue: 98 },
+          { itemId: "SKU-POLY-30S", itemName: "Poly Blend Fabric 30s", availableQty: 250, rate: 110, invoiceNo: "PI-419", vendorName: "Sutlej Weaves", label: "Finished", location: "Surat Dyeing Unit", lValue: 97 },
+          { itemId: "SKU-GREIGE-ST", itemName: "Greige Standard Loom", availableQty: 180, rate: 90, invoiceNo: "PI-502", vendorName: "Birla Century", label: "Greige", location: "Bhiwandi Loom Shed", lValue: 96 },
+          { itemId: "SKU-RFD-SATIN", itemName: "RFD Heavy Satin Silk", availableQty: 350, rate: 220, invoiceNo: "PI-601", vendorName: "Panipat Processors", label: "RFD", location: "Panipat Processing Plant", lValue: 95 },
+          { itemId: "SKU-DENIM-12OZ", itemName: "Indigo Denim fabric 12oz", availableQty: 420, rate: 185, invoiceNo: "PI-602", vendorName: "Arvind Denim Mills", label: "Finished", location: "Ahmedabad Composite Unit", lValue: 98 },
+          { itemId: "SKU-SILK-ORGAN", itemName: "Pure Organza Weaved Silk", availableQty: 110, rate: 750, invoiceNo: "PI-603", vendorName: "Varanasi Silk Weavers", label: "Finished", location: "Varanasi Weaver Hub", lValue: 99 },
+          { itemId: "SKU-LINEN-SLUB", itemName: "100% Linen Slub RFD", availableQty: 150, rate: 310, invoiceNo: "PI-604", vendorName: "Loyal Textiles", label: "RFD", location: "Coimbatore Spinning Hub", lValue: 97 },
+          { itemId: "SKU-JOB-BLEACH", itemName: "Bleaching Processed Twill", availableQty: 500, rate: 45, invoiceNo: "PI-605", vendorName: "Surat Dyeing Unit", label: "Finished", location: "Surat Processing Zone", lValue: 96 },
+          { itemId: "SKU-KNIT-LYCRA", itemName: "Cotton Lycra Single Jersey", availableQty: 600, rate: 160, invoiceNo: "PI-606", vendorName: "Tirupur Knitwear hub", label: "Finished", location: "Tirupur Finishing Unit", lValue: 98 },
+          { itemId: "SKU-YARN-CD20S", itemName: "Carded Cotton Yarn 20s Ring", availableQty: 400, rate: 125, invoiceNo: "PI-607", vendorName: "RSWM Spinners", label: "Yarn", location: "Bhilwara Mills Shed", lValue: 96 },
+          { itemId: "SKU-RFD-POPLIN", itemName: "Structured RFD Poplin 40x40", availableQty: 270, rate: 115, invoiceNo: "PI-608", vendorName: "Ichalkaranji Textiles", label: "RFD", location: "Ichalkaranji Powerloom Unit", lValue: 97 },
+          { itemId: "SKU-GREIGE-TW", itemName: "Twill Greige Heavy Drill", availableQty: 310, rate: 95, invoiceNo: "PI-609", vendorName: "Nallur Handloom Corp", label: "Greige", location: "Karur Handloom Hub", lValue: 99 },
+          { itemId: "SKU-JOB-PRINT", itemName: "Screen Printing Jobwork Rayon", availableQty: 800, rate: 35, invoiceNo: "PI-610", vendorName: "Sanganer Handprinters", label: "Finished", location: "Sanganer Jaipur Cluster", lValue: 95 },
+          { itemId: "SKU-KHADI-RAW", itemName: "Handspun Raw Khadi Cotton", availableQty: 130, rate: 210, invoiceNo: "PI-611", vendorName: "KVIC Central Store", label: "Greige", location: "Wardha Village Unit", lValue: 98 },
+          { itemId: "SKU-WOOL-GREY", itemName: "Grey Blanket Woolen Yarn", availableQty: 220, rate: 190, invoiceNo: "PI-612", vendorName: "Amritsar Woolens", label: "Yarn", location: "Ludhiana Wool House", lValue: 96 },
+          { itemId: "SKU-POLY-GEO", itemName: "Georgette RFD Polyester 60g", availableQty: 450, rate: 75, invoiceNo: "PI-613", vendorName: "Sachin Silk Mills", label: "RFD", location: "Surat GIDC Cluster", lValue: 97 },
+          { itemId: "SKU-FLEECE-BR", itemName: "Brushed Fleece Heavy Knit", availableQty: 280, rate: 245, invoiceNo: "PI-614", vendorName: "Ludhiana Hosiery Unit", label: "Finished", location: "Ludhiana Fabric Hub", lValue: 98 },
+          { itemId: "SKU-JUTE-NAT", itemName: "Natural Fine Weave Jute Roll", availableQty: 330, rate: 110, invoiceNo: "PI-615", vendorName: "Hooghly Jute Processing", label: "Greige", location: "Kolkata River GIDC", lValue: 99 },
+          { itemId: "SKU-JOB-EMB", itemName: "Embroidery Jobwork Pashmina", availableQty: 90, rate: 450, invoiceNo: "PI-616", vendorName: "Kashmir Arts Association", label: "Finished", location: "Srinagar Craft Center", lValue: 96 },
+          { itemId: "SKU-COT-VOILE", itemName: "Cotton Voile RFD Mulmul", availableQty: 390, rate: 98, invoiceNo: "PI-617", vendorName: "Anokhi Prints Unit", label: "RFD", location: "Jaipur Printing Fields", lValue: 97 }
         ];
         
         const trackingInv = dbInv.length > 0 ? dbInv : defaultInv;
 
-        source = trackingInv.map((item, idx) => ({
-          id: `SKU-${idx}-${item.itemName}`,
-          skuId: item.itemId ? item.itemId.replace("INV", "SKU") : `SKU-FAB-${100 + idx}`,
-          itemId: item.itemId || `SKU-FAB-${100 + idx}`,
-          itemName: item.itemName,
-          invoiceNo: item.invoiceNo || `PI-8${idx}1`,
-          supplier: item.vendorName || "General Mill Store",
-          location: item.location || (idx % 2 === 0 ? "Warehouse A" : "Warehouse B"),
-          availableQty: item.availableQty || 400,
-          rate: item.rate || 135,
-          lValue: 100,
-          label: item.label || "Finished",
-          isPurchase: false
-        }));
+        source = trackingInv.map((item, idx) => {
+          const lVal = item.lValue !== undefined && item.lValue !== null && item.lValue !== ""
+            ? Number(item.lValue)
+            : (95 + (((item.itemId || item.id || item.sku || item.itemName || `INV-${idx}`).split("").reduce((acc, c) => acc + c.charCodeAt(0), 0)) % 6));
+
+          return {
+            id: `SKU-${idx}-${item.itemName || item.item}`,
+            skuId: item.sku || (item.itemId ? item.itemId.replace("INV", "SKU") : `SKU-FAB-${100 + idx}`),
+            itemId: item.itemId || item.id || item.sku || `SKU-FAB-${100 + idx}`,
+            itemName: item.itemName || item.item,
+            invoiceNo: item.invoiceNo || item.invoice || `PI-8${idx}1`,
+            supplier: item.vendorName || item.supplier || "General Mill Store",
+            location: item.location || (idx % 2 === 0 ? "Warehouse A" : "Warehouse B"),
+            availableQty: item.availableQty || item.qty || 400,
+            rate: item.rate || 135,
+            lValue: lVal,
+            label: item.label || item.type || "Finished",
+            isPurchase: false
+          };
+        });
       }
 
       // Filter matches
