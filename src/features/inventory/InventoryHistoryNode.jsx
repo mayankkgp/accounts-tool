@@ -5,8 +5,20 @@ import { Copy, Download, Check } from "lucide-react";
  * InventoryHistoryNode Component
  * Represents a single chronological log event node in the high-density Audit Trail.
  */
-export default function InventoryHistoryNode({ event, isLast }) {
-  const [copied, setCopied] = useState(false);
+export default function InventoryHistoryNode({ event, uom = "m", isLast }) {
+  const [copiedKey, setCopiedKey] = useState(null);
+
+  const unit = event.uom || uom || "m";
+
+  // Distinguish Purchase-only, Sales + Purchase, and CSV Import inward sources
+  const isCsvImportInward =
+    event.eventType === "Inward" && event.inwardSource === "CSV Import";
+  const isSalesAndPurchaseInward =
+    event.eventType === "Inward" &&
+    !isCsvImportInward &&
+    (event.inwardSource === "Sales & Purchase" ||
+      (event.inwardSource !== "Purchase" &&
+        (Boolean(event.salesInvoiceReference) || Number(event.consumedQuantity) > 0)));
 
   // Determine color scheme based on eventType
   let badgeClasses = "bg-slate-50 text-slate-600 border border-slate-200";
@@ -43,7 +55,15 @@ export default function InventoryHistoryNode({ event, isLast }) {
 
   // Determine badge text
   let badgeText = (event.eventType || "").toUpperCase();
-  if (event.eventType === "Status Change") {
+  if (event.eventType === "Inward") {
+    if (isCsvImportInward) {
+      badgeText = "INWARD · CSV IMPORT";
+    } else if (isSalesAndPurchaseInward) {
+      badgeText = "INWARD · SALES + PURCHASE";
+    } else {
+      badgeText = "INWARD · PURCHASE";
+    }
+  } else if (event.eventType === "Status Change") {
     badgeText = `${event.previousStatus || "PENDING"} → ${event.newStatus || "REVIEWED"}`.toUpperCase();
   } else if (event.eventType === "Bucket Distribution") {
     badgeText = "QTY UPDATE";
@@ -55,11 +75,11 @@ export default function InventoryHistoryNode({ event, isLast }) {
     return new Intl.NumberFormat("en-IN").format(num);
   };
 
-  const handleCopy = (text) => {
+  const handleCopy = (text, key) => {
     if (navigator.clipboard) {
       navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
+      setCopiedKey(key);
+      setTimeout(() => setCopiedKey(null), 1500);
     }
   };
 
@@ -74,6 +94,44 @@ export default function InventoryHistoryNode({ event, isLast }) {
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
   };
+
+  const renderInvoiceActions = (invoiceRef, copyKey, downloadLabel, downloadDetails) => {
+    if (!invoiceRef) return null;
+    return (
+      <span className="inline-flex items-center gap-0.5 ml-1 select-none">
+        <button
+          type="button"
+          onClick={() => handleCopy(invoiceRef, copyKey)}
+          title={`Copy ${downloadLabel}`}
+          className="h-3.5 w-3.5 p-0.25 rounded-sm hover:bg-slate-200 text-slate-400 hover:text-slate-700 transition-colors flex items-center justify-center cursor-pointer"
+        >
+          {copiedKey === copyKey ? (
+            <Check size={8} className="text-emerald-500" />
+          ) : (
+            <Copy size={8} />
+          )}
+        </button>
+        <button
+          type="button"
+          onClick={() => handleDownload(invoiceRef, downloadDetails)}
+          title={`Download ${downloadLabel}`}
+          className="h-3.5 w-3.5 p-0.25 rounded-sm hover:bg-slate-200 text-slate-400 hover:text-slate-700 transition-colors flex items-center justify-center cursor-pointer"
+        >
+          <Download size={8} />
+        </button>
+      </span>
+    );
+  };
+
+  // Precompute inward quantities when eventType is Inward
+  const purchaseQty = Number(event.totalPurchaseQuantity ?? event.inwardedQuantity ?? 0);
+  const consumedQty = Number(event.consumedQuantity) || 0;
+  const toDebitQty = Number(event.toDebitQuantity) || 0;
+  const wasteageQty = Number(event.wasteageQuantity) || 0;
+  const inwardedQty =
+    event.inwardedQuantity !== undefined
+      ? Number(event.inwardedQuantity)
+      : Math.max(0, purchaseQty - consumedQty - toDebitQty - wasteageQty);
 
   return (
     <div className="flex gap-3 min-w-0" id={`history-node-${event.eventId}`}>
@@ -91,49 +149,203 @@ export default function InventoryHistoryNode({ event, isLast }) {
       <div className="flex-1 pb-4 text-left min-w-0">
         {/* Metadata Row */}
         <div className="flex items-center gap-1.5 flex-wrap mb-1 text-[9px]">
-          <span className={`px-1 py-0.25 rounded-sm uppercase tracking-wider font-bold font-sans ${badgeClasses}`} id={`node-badge-${event.eventId}`}>
+          <span
+            className={`px-1 py-0.25 rounded-sm uppercase tracking-wider font-bold font-sans ${badgeClasses}`}
+            id={`node-badge-${event.eventId}`}
+          >
             {badgeText}
           </span>
           <span className="text-slate-500 font-mono font-medium">{event.date}</span>
-          <span className="text-slate-400 font-mono">•</span>
-          <span className="font-semibold font-mono text-slate-600 truncate max-w-[120px]" title={event.user}>
-            {event.user}
-          </span>
+          {!isCsvImportInward && event.user && (
+            <>
+              <span className="text-slate-400 font-mono">•</span>
+              <span
+                className="font-semibold font-mono text-slate-600 truncate max-w-[120px]"
+                title={event.user}
+              >
+                {event.user}
+              </span>
+            </>
+          )}
         </div>
 
         {/* Event Details Content */}
         <div className="text-[10px] text-slate-700 font-sans mt-0.5 pl-0.5" id={`node-content-${event.eventId}`}>
-          {event.eventType === "Inward" && (
-            <div className="font-mono text-[10px] text-slate-700 flex flex-wrap items-center gap-x-2">
+          {event.eventType === "Inward" && isCsvImportInward && (
+            <div className="font-mono text-[10px] text-slate-700 flex flex-wrap items-center gap-x-2 gap-y-0.5">
               <span className="inline-flex items-center gap-1">
-                Purchase Invoice: 
+                Purchase Invoice:
                 <strong className="text-slate-900 font-bold inline-flex items-center gap-1">
                   {event.purchaseInvoice || "—"}
-                  {event.purchaseInvoice && (
-                    <span className="inline-flex items-center gap-0.5 ml-1 select-none">
-                      <button
-                        onClick={() => handleCopy(event.purchaseInvoice)}
-                        title="Copy Purchase Invoice"
-                        className="h-3.5 w-3.5 p-0.25 rounded-sm hover:bg-slate-200 text-slate-400 hover:text-slate-700 transition-colors flex items-center justify-center cursor-pointer"
-                      >
-                        {copied ? <Check size={8} className="text-emerald-500" /> : <Copy size={8} />}
-                      </button>
-                      <button
-                        onClick={() => handleDownload(
-                          event.purchaseInvoice,
-                          `PURCHASE INVOICE DETAILS\n========================\nPurchase Invoice: ${event.purchaseInvoice}\nTotal Purchase Quantity: ${event.totalPurchaseQuantity} m\nDate: ${event.date}`
-                        )}
-                        title="Download Purchase Invoice"
-                        className="h-3.5 w-3.5 p-0.25 rounded-sm hover:bg-slate-200 text-slate-400 hover:text-slate-700 transition-colors flex items-center justify-center cursor-pointer"
-                      >
-                        <Download size={8} />
-                      </button>
-                    </span>
+                  {renderInvoiceActions(
+                    event.purchaseInvoice,
+                    "csvPurchase",
+                    "Purchase Invoice",
+                    `PURCHASE INVOICE DETAILS\n========================\nSource: CSV Import\nPurchase Invoice: ${event.purchaseInvoice}\nInwarded Qty: ${inwardedQty} ${unit}\nDate: ${event.date}`
                   )}
                 </strong>
               </span>
               <span className="text-slate-300">|</span>
-              <span>Total Purchase Qty: <strong className="text-slate-900 font-bold">{formatNumber(event.totalPurchaseQuantity)}m</strong></span>
+              <span>
+                Inwarded:{" "}
+                <strong className="text-slate-900 font-bold">
+                  {formatNumber(inwardedQty)} {unit}
+                </strong>
+              </span>
+            </div>
+          )}
+
+          {event.eventType === "Inward" && !isCsvImportInward && !isSalesAndPurchaseInward && (
+            <div className="font-mono text-[10px] text-slate-700 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+              <span className="inline-flex items-center gap-1">
+                Purchase Invoice:
+                <strong className="text-slate-900 font-bold inline-flex items-center gap-1">
+                  {event.purchaseInvoice || "—"}
+                  {renderInvoiceActions(
+                    event.purchaseInvoice,
+                    "purchase",
+                    "Purchase Invoice",
+                    `PURCHASE INVOICE DETAILS\n========================\nPurchase Invoice: ${event.purchaseInvoice}\nPurchase Qty: ${purchaseQty} ${unit}\nInwarded Qty: ${inwardedQty} ${unit}\nDate: ${event.date}`
+                  )}
+                </strong>
+              </span>
+              <span className="text-slate-300">|</span>
+              <span>
+                Purchase Qty:{" "}
+                <strong className="text-slate-900 font-bold">
+                  {formatNumber(purchaseQty)} {unit}
+                </strong>
+              </span>
+              {toDebitQty > 0 && (
+                <>
+                  <span className="text-slate-300">|</span>
+                  <span>
+                    To Debit:{" "}
+                    <strong className="text-slate-900 font-bold">
+                      {formatNumber(toDebitQty)} {unit}
+                    </strong>
+                  </span>
+                </>
+              )}
+              {wasteageQty > 0 && (
+                <>
+                  <span className="text-slate-300">|</span>
+                  <span>
+                    Wastage:{" "}
+                    <strong className="text-slate-900 font-bold">
+                      {formatNumber(wasteageQty)} {unit}
+                    </strong>
+                  </span>
+                </>
+              )}
+              <span className="text-slate-300">|</span>
+              <span>
+                Inwarded:{" "}
+                <strong className="text-slate-900 font-bold">
+                  {formatNumber(inwardedQty)} {unit}
+                </strong>
+              </span>
+            </div>
+          )}
+
+          {event.eventType === "Inward" && isSalesAndPurchaseInward && (
+            <div className="font-mono text-[10px] text-slate-700 flex flex-col gap-0.5">
+              {/* Line 1: Document & party references */}
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <span className="inline-flex items-center gap-1">
+                  Purchase Invoice:
+                  <strong className="text-slate-900 font-bold inline-flex items-center gap-1">
+                    {event.purchaseInvoice || "—"}
+                    {renderInvoiceActions(
+                      event.purchaseInvoice,
+                      "purchase",
+                      "Purchase Invoice",
+                      `PURCHASE INVOICE DETAILS\n========================\nPurchase Invoice: ${event.purchaseInvoice}\nPurchase Qty: ${purchaseQty} ${unit}\nConsumed in Sales: ${consumedQty} ${unit}\nInwarded Qty: ${inwardedQty} ${unit}\nDate: ${event.date}`
+                    )}
+                  </strong>
+                </span>
+                <span className="text-slate-300">|</span>
+                <span className="inline-flex items-center gap-1">
+                  Sales Invoice:
+                  <strong className="text-slate-900 font-bold inline-flex items-center gap-1">
+                    {event.salesInvoiceReference || "—"}
+                    {renderInvoiceActions(
+                      event.salesInvoiceReference,
+                      "sales",
+                      "Sales Invoice",
+                      `SALES INVOICE DETAILS\n=====================\nSales Invoice: ${event.salesInvoiceReference}${event.salesRequestId ? `\nRequest ID: ${event.salesRequestId}` : ""}\nCustomer: ${event.customerName || "—"}\nConsumed Qty: ${consumedQty} ${unit}\nDate: ${event.date}`
+                    )}
+                  </strong>
+                </span>
+                {event.salesRequestId && (
+                  <>
+                    <span className="text-slate-300">|</span>
+                    <span>
+                      Req:{" "}
+                      <strong className="text-slate-900 font-bold">
+                        {event.salesRequestId}
+                      </strong>
+                    </span>
+                  </>
+                )}
+                {event.customerName && (
+                  <>
+                    <span className="text-slate-300">|</span>
+                    <span>
+                      Customer:{" "}
+                      <strong className="text-slate-900 font-bold">
+                        {event.customerName}
+                      </strong>
+                    </span>
+                  </>
+                )}
+              </div>
+
+              {/* Line 2: Quantity breakdown */}
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <span>
+                  Purchase Qty:{" "}
+                  <strong className="text-slate-900 font-bold">
+                    {formatNumber(purchaseQty)} {unit}
+                  </strong>
+                </span>
+                <span className="text-slate-300">|</span>
+                <span>
+                  Consumed:{" "}
+                  <strong className="text-slate-900 font-bold">
+                    {formatNumber(consumedQty)} {unit}
+                  </strong>
+                </span>
+                {toDebitQty > 0 && (
+                  <>
+                    <span className="text-slate-300">|</span>
+                    <span>
+                      To Debit:{" "}
+                      <strong className="text-slate-900 font-bold">
+                        {formatNumber(toDebitQty)} {unit}
+                      </strong>
+                    </span>
+                  </>
+                )}
+                {wasteageQty > 0 && (
+                  <>
+                    <span className="text-slate-300">|</span>
+                    <span>
+                      Wastage:{" "}
+                      <strong className="text-slate-900 font-bold">
+                        {formatNumber(wasteageQty)} {unit}
+                      </strong>
+                    </span>
+                  </>
+                )}
+                <span className="text-slate-300">|</span>
+                <span>
+                  Inwarded:{" "}
+                  <strong className="text-slate-900 font-bold">
+                    {formatNumber(inwardedQty)} {unit}
+                  </strong>
+                </span>
+              </div>
             </div>
           )}
 
@@ -166,49 +378,34 @@ export default function InventoryHistoryNode({ event, isLast }) {
 
           {event.eventType === "Sales Consumption" && (
             <div className="font-mono text-[10px] text-slate-700 flex flex-wrap items-center gap-x-2">
-              <span>Consumed: <strong className="text-slate-900 font-bold">{formatNumber(event.consumedQuantity)}m</strong></span>
+              <span>Consumed: <strong className="text-slate-900 font-bold">{formatNumber(event.consumedQuantity)} {unit}</strong></span>
               <span className="text-slate-300">|</span>
               <span>Customer: <strong className="text-slate-900 font-bold">{event.customerName || "—"}</strong></span>
               <span className="text-slate-300">|</span>
               <span className="inline-flex items-center gap-1">
-                Invoice: 
+                Invoice:
                 <strong className="text-slate-900 font-bold inline-flex items-center gap-1">
                   {event.salesInvoiceReference || "—"}
-                  {event.salesInvoiceReference && (
-                    <span className="inline-flex items-center gap-0.5 ml-1 select-none">
-                      <button
-                        onClick={() => handleCopy(event.salesInvoiceReference)}
-                        title="Copy Invoice"
-                        className="h-3.5 w-3.5 p-0.25 rounded-sm hover:bg-slate-200 text-slate-400 hover:text-slate-700 transition-colors flex items-center justify-center cursor-pointer"
-                      >
-                        {copied ? <Check size={8} className="text-emerald-500" /> : <Copy size={8} />}
-                      </button>
-                      <button
-                        onClick={() => handleDownload(
-                          event.salesInvoiceReference,
-                          `INVOICE DETAILS\n===============\nInvoice Reference: ${event.salesInvoiceReference}\nCustomer Name: ${event.customerName}\nConsumed Quantity: ${event.consumedQuantity} m\nDate: ${event.date}`
-                        )}
-                        title="Download Invoice"
-                        className="h-3.5 w-3.5 p-0.25 rounded-sm hover:bg-slate-200 text-slate-400 hover:text-slate-700 transition-colors flex items-center justify-center cursor-pointer"
-                      >
-                        <Download size={8} />
-                      </button>
-                    </span>
+                  {renderInvoiceActions(
+                    event.salesInvoiceReference,
+                    "salesConsumption",
+                    "Invoice",
+                    `INVOICE DETAILS\n===============\nInvoice Reference: ${event.salesInvoiceReference}\nCustomer Name: ${event.customerName}\nConsumed Quantity: ${event.consumedQuantity} ${unit}\nDate: ${event.date}`
                   )}
                 </strong>
               </span>
               <span className="text-slate-300">|</span>
-              <span>Available Qty: <strong className="text-slate-900 font-bold">{formatNumber(event.availableQty)}m</strong></span>
+              <span>Available Qty: <strong className="text-slate-900 font-bold">{formatNumber(event.availableQty)} {unit}</strong></span>
             </div>
           )}
 
           {event.eventType === "Bucket Distribution" && (
             <div className="font-mono text-[10px] text-slate-700 flex flex-wrap items-center gap-x-2">
-              <span>to debit: <strong className="text-slate-900 font-bold">{formatNumber(event.toDebitQuantity)}m</strong></span>
+              <span>to debit: <strong className="text-slate-900 font-bold">{formatNumber(event.toDebitQuantity)} {unit}</strong></span>
               <span className="text-slate-300">|</span>
-              <span>Wasteage: <strong className="text-slate-900 font-bold">{formatNumber(event.wasteageQuantity)}m</strong></span>
+              <span>Wasteage: <strong className="text-slate-900 font-bold">{formatNumber(event.wasteageQuantity)} {unit}</strong></span>
               <span className="text-slate-300">|</span>
-              <span>Revised Inv Qty: <strong className="text-slate-900 font-bold">{formatNumber(event.revisedQuantity || 0)}m</strong></span>
+              <span>Revised Inv Qty: <strong className="text-slate-900 font-bold">{formatNumber(event.revisedQuantity || 0)} {unit}</strong></span>
             </div>
           )}
         </div>

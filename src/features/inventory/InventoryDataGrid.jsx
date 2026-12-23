@@ -22,12 +22,12 @@ export default function InventoryDataGrid({
 }) {
   const isCompressed = !!activeInventoryId;
 
-  // Grid columns styling depending on active view mode (Pending 9 cols, Reviewed 10 cols)
+  // Grid columns styling depending on active view mode (Pending 10 cols, Reviewed 11 cols)
   const gridLayoutClass = isCompressed
     ? "grid-cols-[1.3fr_0.8fr_0.9fr]"
     : activeTab === "Reviewed"
-    ? "grid-cols-[1fr_1.5fr_0.8fr_1fr_0.7fr_0.7fr_0.9fr_1.2fr_0.6fr_1.1fr]"
-    : "grid-cols-[1.1fr_1.8fr_0.9fr_1.1fr_0.8fr_0.8fr_1fr_1.4fr_0.7fr]";
+    ? "grid-cols-[1fr_1.5fr_0.8fr_1fr_0.7fr_0.7fr_0.9fr_0.8fr_1.2fr_0.6fr_1.1fr]"
+    : "grid-cols-[1.1fr_1.8fr_0.9fr_1.1fr_0.8fr_0.8fr_1fr_0.8fr_1.4fr_0.7fr]";
 
   return (
     <div className="flex-1 flex flex-col overflow-hidden h-full mt-2" id="inventory-directory-container">

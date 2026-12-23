@@ -1,10 +1,11 @@
 import React from "react";
 import InventoryProfileHeader from "./InventoryProfileHeader";
 import InventoryActionModule from "./InventoryActionModule";
+import InventoryBlockedSection from "./InventoryBlockedSection";
 
 /**
  * InventoryOverviewTab Component
- * Coordinates Tab A structure (Profile Info display + Action mapping).
+ * Coordinates Tab A structure (Profile Info display + Action mapping + Blocked Inventory).
  */
 export default function InventoryOverviewTab({ item, onUpdateSuccess }) {
   return (
@@ -14,6 +15,9 @@ export default function InventoryOverviewTab({ item, onUpdateSuccess }) {
 
       {/* Action Module */}
       <InventoryActionModule item={item} onUpdateSuccess={onUpdateSuccess} />
+
+      {/* Blocked Inventory Section */}
+      <InventoryBlockedSection item={item} />
     </div>
   );
 }

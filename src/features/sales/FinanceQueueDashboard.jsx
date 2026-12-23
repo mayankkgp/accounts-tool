@@ -16,7 +16,10 @@ export default function FinanceQueueDashboard() {
   const [viewFulfilledRequest, setViewFulfilledRequest] = useState(null);
   const [loading, setLoading] = useState(false);
   const [activeTab, setActiveTab] = useState("Invoice Pending"); // Default tab
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    return params.get("requestId") || "";
+  });
   const [processingId, setProcessingId] = useState(null);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [selectedCustomers, setSelectedCustomers] = useState([]);
@@ -28,6 +31,21 @@ export default function FinanceQueueDashboard() {
   const [maxGM, setMaxGM] = useState("");
 
   const filterContainerRef = useRef(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const reqId = params.get("requestId");
+    if (!reqId) return;
+    let isMounted = true;
+    fetchSalesRequests({ query: reqId }).then((matches) => {
+      if (!isMounted) return;
+      const found = matches.find((r) => r.id?.toLowerCase() === reqId.toLowerCase());
+      if (found && found.status) {
+        setActiveTab(found.status);
+      }
+    }).catch(() => {});
+    return () => { isMounted = false; };
+  }, []);
 
   useEffect(() => {
     function handleClickOutside(event) {

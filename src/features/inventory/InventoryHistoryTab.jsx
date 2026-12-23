@@ -54,6 +54,7 @@ export default function InventoryHistoryTab({ item }) {
           <InventoryHistoryNode
             key={event.eventId || `evt-idx-${index}`}
             event={event}
+            uom={item?.uom || "m"}
             isLast={index === sortedHistory.length - 1}
           />
         ))}

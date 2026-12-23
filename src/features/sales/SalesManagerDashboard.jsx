@@ -9,7 +9,10 @@ export default function SalesManagerDashboard() {
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(false);
   const [activeFilter, setActiveFilter] = useState("Invoice Pending"); // Default
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    return params.get("requestId") || "";
+  });
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingTarget, setEditingTarget] = useState(null);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
@@ -20,6 +23,21 @@ export default function SalesManagerDashboard() {
   const [maxGM, setMaxGM] = useState("");
 
   const filterContainerRef = useRef(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const reqId = params.get("requestId");
+    if (!reqId) return;
+    let isMounted = true;
+    fetchSalesRequests({ query: reqId }).then((matches) => {
+      if (!isMounted) return;
+      const found = matches.find((r) => r.id?.toLowerCase() === reqId.toLowerCase());
+      if (found && found.status) {
+        setActiveFilter(found.status);
+      }
+    }).catch(() => {});
+    return () => { isMounted = false; };
+  }, []);
 
   useEffect(() => {
     function handleClickOutside(event) {

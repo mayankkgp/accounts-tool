@@ -20,7 +20,14 @@ export default function App() {
     }
     return "Entities";
   });
-  const [userRole, setUserRole] = useState("SM"); // "SM" or "Finance"
+  const [userRole, setUserRole] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    const role = params.get("role");
+    if (role === "Finance" || role === "SM") {
+      return role;
+    }
+    return "SM";
+  }); // "SM" or "Finance"
 
   // Render the appropriate layout for the active module
   const renderModuleContent = () => {

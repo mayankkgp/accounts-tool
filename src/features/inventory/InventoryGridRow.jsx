@@ -14,6 +14,9 @@ export default function InventoryGridRow({
   gridLayoutClass,
 }) {
   const dynamicAge = calculateAge(item.inwardDate);
+  const totalBlocked = Array.isArray(item.blockedInventory)
+    ? item.blockedInventory.reduce((sum, entry) => sum + (Number(entry.qty) || 0), 0)
+    : 0;
 
   // Indian standard currency formatting
   const formatCurrency = (num) => {
@@ -104,6 +107,11 @@ export default function InventoryGridRow({
           {/* Value Column */}
           <span className="font-mono font-bold text-slate-900 text-left text-[11px]">
             {formatCurrency(item.value || (item.qty * item.rate))}
+          </span>
+
+          {/* Blocked Column */}
+          <span className={`font-mono text-left text-[11px] truncate ${totalBlocked > 0 ? "text-slate-900" : "text-slate-400"}`}>
+            {formatNumber(totalBlocked)} {item.uom || 'm'}
           </span>
 
           {/* Supplier Column */}

@@ -80,11 +80,24 @@ function getRawStorage() {
       return newId;
     };
 
+    const mockPendingMap = new Map((mockInventory.pendingInventory || []).map(m => [m.id, m.blockedInventory || []]));
+    const mockReviewedMap = new Map((mockInventory.reviewedInventory || []).map(m => [m.id, m.blockedInventory || []]));
+
     if (parsed.pendingInventory) {
       parsed.pendingInventory = parsed.pendingInventory.map(item => {
         const newId = makeUniqueId(item, "INV-P");
-        if (newId !== item.id) {
-          return { ...item, id: newId };
+        const mockBlocked = mockPendingMap.get(newId) || [];
+        const needsBlocked =
+          !Array.isArray(item.blockedInventory) ||
+          (mockBlocked.length >= 4 && item.blockedInventory.length < 4) ||
+          item.blockedInventory.some(b => !b.type);
+        if (newId !== item.id || needsBlocked) {
+          changed = true;
+          return {
+            ...item,
+            id: newId,
+            ...(needsBlocked ? { blockedInventory: mockBlocked } : {})
+          };
         }
         return item;
       });
@@ -95,9 +108,36 @@ function getRawStorage() {
         const newId = makeUniqueId(item, "INV-R");
         const fabricQuality = item.fabricQuality !== undefined ? item.fabricQuality : (item.fabricName || DEFAULT_FABRIC_QUALITY);
         const fabricImage = item.fabricImage !== undefined ? item.fabricImage : THREE_COLOR_GRADIENT_FABRIC_IMAGE;
-        if (newId !== item.id || item.fabricQuality === undefined || item.fabricImage === undefined) {
+        const mockBlocked = mockReviewedMap.get(newId) || [];
+        const needsBlocked =
+          !Array.isArray(item.blockedInventory) ||
+          (mockBlocked.length >= 4 && item.blockedInventory.length < 4) ||
+          item.blockedInventory.some(b => !b.type);
+        let updatedHistory = item.history;
+        let needsHistoryPatch = false;
+        if (newId === "INV-R-001" && Array.isArray(item.history)) {
+          const mockInvR001 = (mockInventory.reviewedInventory || []).find(m => m.id === "INV-R-001");
+          const hasEvt002B = item.history.some(e => e.eventId === "EVT-002B");
+          const hasEvt002C = item.history.some(e => e.eventId === "EVT-002C");
+          const evt002 = item.history.find(e => e.eventId === "EVT-002");
+          if (!hasEvt002B || !hasEvt002C || (evt002 && !evt002.inwardSource)) {
+            const mockInwardEvents = (mockInvR001?.history || []).filter(e => e.eventType === "Inward");
+            const nonInwardEvents = item.history.filter(e => e.eventId !== "EVT-002" && e.eventId !== "EVT-002B" && e.eventId !== "EVT-002C");
+            updatedHistory = [...mockInwardEvents, ...nonInwardEvents];
+            needsHistoryPatch = true;
+          }
+        }
+        if (newId !== item.id || item.fabricQuality === undefined || item.fabricImage === undefined || needsBlocked || needsHistoryPatch) {
           changed = true;
-          return { ...item, id: newId, fabricQuality, fabricName: fabricQuality, fabricImage };
+          return {
+            ...item,
+            id: newId,
+            fabricQuality,
+            fabricName: fabricQuality,
+            fabricImage,
+            ...(needsBlocked ? { blockedInventory: mockBlocked } : {}),
+            ...(needsHistoryPatch ? { history: updatedHistory } : {})
+          };
         }
         return item;
       });

@@ -30,6 +30,32 @@
           "purchaseInvoice": "PUR-INV-0501",
           "totalPurchaseQuantity": 2000
         }
+      ],
+      "blockedInventory": [
+        {
+          "type": "To Debit",
+          "requestId": "REQ-1012",
+          "date": "24/06/2026",
+          "qty": 180
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1007",
+          "date": "23/06/2026",
+          "qty": 220
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1003",
+          "date": "22/06/2026",
+          "qty": 150
+        },
+        {
+          "type": "To Debit",
+          "requestId": null,
+          "date": "21/06/2026",
+          "qty": 300
+        }
       ]
     },
     {
@@ -60,6 +86,32 @@
           "systemStatus": "Pending",
           "purchaseInvoice": "PUR-INV-0502",
           "totalPurchaseQuantity": 4000
+        }
+      ],
+      "blockedInventory": [
+        {
+          "type": "To Debit",
+          "requestId": "REQ-1014",
+          "date": "24/06/2026",
+          "qty": 280
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1011",
+          "date": "23/06/2026",
+          "qty": 420
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1006",
+          "date": "22/06/2026",
+          "qty": 350
+        },
+        {
+          "type": "To Debit",
+          "requestId": null,
+          "date": "22/06/2026",
+          "qty": 500
         }
       ]
     },
@@ -92,6 +144,32 @@
           "purchaseInvoice": "PUR-INV-0503",
           "totalPurchaseQuantity": 1500
         }
+      ],
+      "blockedInventory": [
+        {
+          "type": "To Debit",
+          "requestId": "REQ-1015",
+          "date": "23/06/2026",
+          "qty": 125
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1011",
+          "date": "21/06/2026",
+          "qty": 200
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1008",
+          "date": "20/06/2026",
+          "qty": 175
+        },
+        {
+          "type": "To Debit",
+          "requestId": null,
+          "date": "19/06/2026",
+          "qty": 250
+        }
       ]
     },
     {
@@ -122,6 +200,32 @@
           "systemStatus": "Pending",
           "purchaseInvoice": "PUR-INV-0504",
           "totalPurchaseQuantity": 1100
+        }
+      ],
+      "blockedInventory": [
+        {
+          "type": "To Debit",
+          "requestId": "REQ-1013",
+          "date": "22/06/2026",
+          "qty": 110
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1012",
+          "date": "21/06/2026",
+          "qty": 160
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1009",
+          "date": "19/06/2026",
+          "qty": 140
+        },
+        {
+          "type": "To Debit",
+          "requestId": null,
+          "date": "18/06/2026",
+          "qty": 180
         }
       ]
     },
@@ -154,6 +258,32 @@
           "purchaseInvoice": "PUR-INV-0505",
           "totalPurchaseQuantity": 6000
         }
+      ],
+      "blockedInventory": [
+        {
+          "type": "To Debit",
+          "requestId": "REQ-1014",
+          "date": "24/06/2026",
+          "qty": 350
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1010",
+          "date": "23/06/2026",
+          "qty": 520
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1004",
+          "date": "23/06/2026",
+          "qty": 480
+        },
+        {
+          "type": "To Debit",
+          "requestId": null,
+          "date": "22/06/2026",
+          "qty": 650
+        }
       ]
     },
     {
@@ -184,6 +314,32 @@
           "systemStatus": "Pending",
           "purchaseInvoice": "PUR-INV-0506",
           "totalPurchaseQuantity": 800
+        }
+      ],
+      "blockedInventory": [
+        {
+          "type": "To Debit",
+          "requestId": "REQ-1015",
+          "date": "23/06/2026",
+          "qty": 85
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1012",
+          "date": "21/06/2026",
+          "qty": 110
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1007",
+          "date": "20/06/2026",
+          "qty": 95
+        },
+        {
+          "type": "To Debit",
+          "requestId": null,
+          "date": "19/06/2026",
+          "qty": 120
         }
       ]
     },
@@ -216,6 +372,32 @@
           "purchaseInvoice": "PUR-INV-0507",
           "totalPurchaseQuantity": 1250
         }
+      ],
+      "blockedInventory": [
+        {
+          "type": "To Debit",
+          "requestId": "REQ-1013",
+          "date": "23/06/2026",
+          "qty": 100
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1011",
+          "date": "22/06/2026",
+          "qty": 150
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1008",
+          "date": "22/06/2026",
+          "qty": 300
+        },
+        {
+          "type": "To Debit",
+          "requestId": null,
+          "date": "21/06/2026",
+          "qty": 200
+        }
       ]
     },
     {
@@ -246,6 +428,32 @@
           "systemStatus": "Pending",
           "purchaseInvoice": "PUR-INV-0508",
           "totalPurchaseQuantity": 1800
+        }
+      ],
+      "blockedInventory": [
+        {
+          "type": "To Debit",
+          "requestId": "REQ-1014",
+          "date": "22/06/2026",
+          "qty": 170
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1010",
+          "date": "19/06/2026",
+          "qty": 210
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1006",
+          "date": "17/06/2026",
+          "qty": 190
+        },
+        {
+          "type": "To Debit",
+          "requestId": null,
+          "date": "15/06/2026",
+          "qty": 260
         }
       ]
     },
@@ -278,6 +486,32 @@
           "purchaseInvoice": "PUR-INV-0509",
           "totalPurchaseQuantity": 3000
         }
+      ],
+      "blockedInventory": [
+        {
+          "type": "To Debit",
+          "requestId": "REQ-1014",
+          "date": "23/06/2026",
+          "qty": 240
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1009",
+          "date": "21/06/2026",
+          "qty": 280
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1005",
+          "date": "19/06/2026",
+          "qty": 320
+        },
+        {
+          "type": "To Debit",
+          "requestId": null,
+          "date": "18/06/2026",
+          "qty": 400
+        }
       ]
     },
     {
@@ -308,6 +542,32 @@
           "systemStatus": "Pending",
           "purchaseInvoice": "PUR-INV-0510",
           "totalPurchaseQuantity": 1400
+        }
+      ],
+      "blockedInventory": [
+        {
+          "type": "To Debit",
+          "requestId": "REQ-1015",
+          "date": "24/06/2026",
+          "qty": 140
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1011",
+          "date": "24/06/2026",
+          "qty": 160
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1007",
+          "date": "23/06/2026",
+          "qty": 180
+        },
+        {
+          "type": "To Debit",
+          "requestId": null,
+          "date": "23/06/2026",
+          "qty": 250
         }
       ]
     }
@@ -340,9 +600,35 @@
           "date": "15/05/2026",
           "user": "Amit Patel",
           "eventType": "Inward",
+          "inwardSource": "Purchase",
           "systemStatus": "Pending",
           "purchaseInvoice": "PUR-INV-0112",
-          "totalPurchaseQuantity": 1200
+          "totalPurchaseQuantity": 1200,
+          "inwardedQuantity": 1200
+        },
+        {
+          "eventId": "EVT-002B",
+          "date": "14/05/2026",
+          "user": "Amit Patel",
+          "eventType": "Inward",
+          "inwardSource": "Sales & Purchase",
+          "systemStatus": "Pending",
+          "purchaseInvoice": "PUR-INV-0109",
+          "salesInvoiceReference": "SLS-26-082",
+          "salesRequestId": "REQ-1003",
+          "customerName": "Vogue Fashions",
+          "totalPurchaseQuantity": 1200,
+          "consumedQuantity": 300,
+          "inwardedQuantity": 900
+        },
+        {
+          "eventId": "EVT-002C",
+          "date": "13/05/2026",
+          "user": "Amit Patel",
+          "eventType": "Inward",
+          "inwardSource": "CSV Import",
+          "systemStatus": "Pending",
+          "inwardedQuantity": 800
         },
         {
           "eventId": "EVT-003",
@@ -383,7 +669,33 @@
       ],
       "fabricQuality": "30s",
       "fabricName": "30s",
-      "fabricImage": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><defs><linearGradient id='swatchGrad3' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%234f46e5'/><stop offset='50%' stop-color='%23ec4899'/><stop offset='100%' stop-color='%23f59e0b'/></linearGradient><pattern id='weave' width='10' height='10' patternUnits='userSpaceOnUse'><path d='M0 10 L10 0 M0 0 L10 10' fill='none' stroke='rgba(255,255,255,0.18)' stroke-width='1.2'/></pattern></defs><rect width='400' height='300' fill='url(%23swatchGrad3)'/><rect width='400' height='300' fill='url(%23weave)'/><rect width='398' height='298' x='1' y='1' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2'/></svg>"
+      "fabricImage": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><defs><linearGradient id='swatchGrad3' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%234f46e5'/><stop offset='50%' stop-color='%23ec4899'/><stop offset='100%' stop-color='%23f59e0b'/></linearGradient><pattern id='weave' width='10' height='10' patternUnits='userSpaceOnUse'><path d='M0 10 L10 0 M0 0 L10 10' fill='none' stroke='rgba(255,255,255,0.18)' stroke-width='1.2'/></pattern></defs><rect width='400' height='300' fill='url(%23swatchGrad3)'/><rect width='400' height='300' fill='url(%23weave)'/><rect width='398' height='298' x='1' y='1' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2'/></svg>",
+      "blockedInventory": [
+        {
+          "type": "To Debit",
+          "requestId": "REQ-1012",
+          "date": "18/06/2026",
+          "qty": 150
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1011",
+          "date": "14/06/2026",
+          "qty": 200
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1008",
+          "date": "13/06/2026",
+          "qty": 140
+        },
+        {
+          "type": "To Debit",
+          "requestId": null,
+          "date": "11/06/2026",
+          "qty": 180
+        }
+      ]
     },
     {
       "id": "INV-R-002",
@@ -429,7 +741,33 @@
       ],
       "fabricQuality": "30s",
       "fabricName": "30s",
-      "fabricImage": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><defs><linearGradient id='swatchGrad3' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%234f46e5'/><stop offset='50%' stop-color='%23ec4899'/><stop offset='100%' stop-color='%23f59e0b'/></linearGradient><pattern id='weave' width='10' height='10' patternUnits='userSpaceOnUse'><path d='M0 10 L10 0 M0 0 L10 10' fill='none' stroke='rgba(255,255,255,0.18)' stroke-width='1.2'/></pattern></defs><rect width='400' height='300' fill='url(%23swatchGrad3)'/><rect width='400' height='300' fill='url(%23weave)'/><rect width='398' height='298' x='1' y='1' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2'/></svg>"
+      "fabricImage": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><defs><linearGradient id='swatchGrad3' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%234f46e5'/><stop offset='50%' stop-color='%23ec4899'/><stop offset='100%' stop-color='%23f59e0b'/></linearGradient><pattern id='weave' width='10' height='10' patternUnits='userSpaceOnUse'><path d='M0 10 L10 0 M0 0 L10 10' fill='none' stroke='rgba(255,255,255,0.18)' stroke-width='1.2'/></pattern></defs><rect width='400' height='300' fill='url(%23swatchGrad3)'/><rect width='400' height='300' fill='url(%23weave)'/><rect width='398' height='298' x='1' y='1' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2'/></svg>",
+      "blockedInventory": [
+        {
+          "type": "To Debit",
+          "requestId": "REQ-1013",
+          "date": "15/06/2026",
+          "qty": 400
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1009",
+          "date": "13/06/2026",
+          "qty": 500
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1005",
+          "date": "11/06/2026",
+          "qty": 450
+        },
+        {
+          "type": "To Debit",
+          "requestId": null,
+          "date": "08/06/2026",
+          "qty": 600
+        }
+      ]
     },
     {
       "id": "INV-R-003",
@@ -474,7 +812,33 @@
       ],
       "fabricQuality": "30s",
       "fabricName": "30s",
-      "fabricImage": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><defs><linearGradient id='swatchGrad3' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%234f46e5'/><stop offset='50%' stop-color='%23ec4899'/><stop offset='100%' stop-color='%23f59e0b'/></linearGradient><pattern id='weave' width='10' height='10' patternUnits='userSpaceOnUse'><path d='M0 10 L10 0 M0 0 L10 10' fill='none' stroke='rgba(255,255,255,0.18)' stroke-width='1.2'/></pattern></defs><rect width='400' height='300' fill='url(%23swatchGrad3)'/><rect width='400' height='300' fill='url(%23weave)'/><rect width='398' height='298' x='1' y='1' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2'/></svg>"
+      "fabricImage": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><defs><linearGradient id='swatchGrad3' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%234f46e5'/><stop offset='50%' stop-color='%23ec4899'/><stop offset='100%' stop-color='%23f59e0b'/></linearGradient><pattern id='weave' width='10' height='10' patternUnits='userSpaceOnUse'><path d='M0 10 L10 0 M0 0 L10 10' fill='none' stroke='rgba(255,255,255,0.18)' stroke-width='1.2'/></pattern></defs><rect width='400' height='300' fill='url(%23swatchGrad3)'/><rect width='400' height='300' fill='url(%23weave)'/><rect width='398' height='298' x='1' y='1' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2'/></svg>",
+      "blockedInventory": [
+        {
+          "type": "To Debit",
+          "requestId": "REQ-1015",
+          "date": "16/06/2026",
+          "qty": 90
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1010",
+          "date": "11/06/2026",
+          "qty": 150
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1006",
+          "date": "06/06/2026",
+          "qty": 120
+        },
+        {
+          "type": "To Debit",
+          "requestId": null,
+          "date": "02/06/2026",
+          "qty": 180
+        }
+      ]
     },
     {
       "id": "INV-R-004",
@@ -519,7 +883,33 @@
       ],
       "fabricQuality": "30s",
       "fabricName": "30s",
-      "fabricImage": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><defs><linearGradient id='swatchGrad3' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%234f46e5'/><stop offset='50%' stop-color='%23ec4899'/><stop offset='100%' stop-color='%23f59e0b'/></linearGradient><pattern id='weave' width='10' height='10' patternUnits='userSpaceOnUse'><path d='M0 10 L10 0 M0 0 L10 10' fill='none' stroke='rgba(255,255,255,0.18)' stroke-width='1.2'/></pattern></defs><rect width='400' height='300' fill='url(%23swatchGrad3)'/><rect width='400' height='300' fill='url(%23weave)'/><rect width='398' height='298' x='1' y='1' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2'/></svg>"
+      "fabricImage": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><defs><linearGradient id='swatchGrad3' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%234f46e5'/><stop offset='50%' stop-color='%23ec4899'/><stop offset='100%' stop-color='%23f59e0b'/></linearGradient><pattern id='weave' width='10' height='10' patternUnits='userSpaceOnUse'><path d='M0 10 L10 0 M0 0 L10 10' fill='none' stroke='rgba(255,255,255,0.18)' stroke-width='1.2'/></pattern></defs><rect width='400' height='300' fill='url(%23swatchGrad3)'/><rect width='400' height='300' fill='url(%23weave)'/><rect width='398' height='298' x='1' y='1' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2'/></svg>",
+      "blockedInventory": [
+        {
+          "type": "To Debit",
+          "requestId": "REQ-1014",
+          "date": "19/06/2026",
+          "qty": 75
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1011",
+          "date": "16/06/2026",
+          "qty": 120
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1007",
+          "date": "13/06/2026",
+          "qty": 80
+        },
+        {
+          "type": "To Debit",
+          "requestId": null,
+          "date": "11/06/2026",
+          "qty": 100
+        }
+      ]
     },
     {
       "id": "INV-R-005",
@@ -564,7 +954,33 @@
       ],
       "fabricQuality": "30s",
       "fabricName": "30s",
-      "fabricImage": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><defs><linearGradient id='swatchGrad3' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%234f46e5'/><stop offset='50%' stop-color='%23ec4899'/><stop offset='100%' stop-color='%23f59e0b'/></linearGradient><pattern id='weave' width='10' height='10' patternUnits='userSpaceOnUse'><path d='M0 10 L10 0 M0 0 L10 10' fill='none' stroke='rgba(255,255,255,0.18)' stroke-width='1.2'/></pattern></defs><rect width='400' height='300' fill='url(%23swatchGrad3)'/><rect width='400' height='300' fill='url(%23weave)'/><rect width='398' height='298' x='1' y='1' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2'/></svg>"
+      "fabricImage": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><defs><linearGradient id='swatchGrad3' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%234f46e5'/><stop offset='50%' stop-color='%23ec4899'/><stop offset='100%' stop-color='%23f59e0b'/></linearGradient><pattern id='weave' width='10' height='10' patternUnits='userSpaceOnUse'><path d='M0 10 L10 0 M0 0 L10 10' fill='none' stroke='rgba(255,255,255,0.18)' stroke-width='1.2'/></pattern></defs><rect width='400' height='300' fill='url(%23swatchGrad3)'/><rect width='400' height='300' fill='url(%23weave)'/><rect width='398' height='298' x='1' y='1' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2'/></svg>",
+      "blockedInventory": [
+        {
+          "type": "To Debit",
+          "requestId": "REQ-1014",
+          "date": "17/06/2026",
+          "qty": 280
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1012",
+          "date": "14/06/2026",
+          "qty": 240
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1006",
+          "date": "10/06/2026",
+          "qty": 320
+        },
+        {
+          "type": "To Debit",
+          "requestId": null,
+          "date": "08/06/2026",
+          "qty": 260
+        }
+      ]
     },
     {
       "id": "INV-R-006",
@@ -609,7 +1025,33 @@
       ],
       "fabricQuality": "30s",
       "fabricName": "30s",
-      "fabricImage": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><defs><linearGradient id='swatchGrad3' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%234f46e5'/><stop offset='50%' stop-color='%23ec4899'/><stop offset='100%' stop-color='%23f59e0b'/></linearGradient><pattern id='weave' width='10' height='10' patternUnits='userSpaceOnUse'><path d='M0 10 L10 0 M0 0 L10 10' fill='none' stroke='rgba(255,255,255,0.18)' stroke-width='1.2'/></pattern></defs><rect width='400' height='300' fill='url(%23swatchGrad3)'/><rect width='400' height='300' fill='url(%23weave)'/><rect width='398' height='298' x='1' y='1' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2'/></svg>"
+      "fabricImage": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><defs><linearGradient id='swatchGrad3' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%234f46e5'/><stop offset='50%' stop-color='%23ec4899'/><stop offset='100%' stop-color='%23f59e0b'/></linearGradient><pattern id='weave' width='10' height='10' patternUnits='userSpaceOnUse'><path d='M0 10 L10 0 M0 0 L10 10' fill='none' stroke='rgba(255,255,255,0.18)' stroke-width='1.2'/></pattern></defs><rect width='400' height='300' fill='url(%23swatchGrad3)'/><rect width='400' height='300' fill='url(%23weave)'/><rect width='398' height='298' x='1' y='1' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2'/></svg>",
+      "blockedInventory": [
+        {
+          "type": "To Debit",
+          "requestId": "REQ-1015",
+          "date": "08/06/2026",
+          "qty": 310
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1010",
+          "date": "29/05/2026",
+          "qty": 380
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1007",
+          "date": "20/05/2026",
+          "qty": 500
+        },
+        {
+          "type": "To Debit",
+          "requestId": null,
+          "date": "15/05/2026",
+          "qty": 420
+        }
+      ]
     },
     {
       "id": "INV-R-007",
@@ -654,7 +1096,33 @@
       ],
       "fabricQuality": "30s",
       "fabricName": "30s",
-      "fabricImage": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><defs><linearGradient id='swatchGrad3' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%234f46e5'/><stop offset='50%' stop-color='%23ec4899'/><stop offset='100%' stop-color='%23f59e0b'/></linearGradient><pattern id='weave' width='10' height='10' patternUnits='userSpaceOnUse'><path d='M0 10 L10 0 M0 0 L10 10' fill='none' stroke='rgba(255,255,255,0.18)' stroke-width='1.2'/></pattern></defs><rect width='400' height='300' fill='url(%23swatchGrad3)'/><rect width='400' height='300' fill='url(%23weave)'/><rect width='398' height='298' x='1' y='1' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2'/></svg>"
+      "fabricImage": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><defs><linearGradient id='swatchGrad3' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%234f46e5'/><stop offset='50%' stop-color='%23ec4899'/><stop offset='100%' stop-color='%23f59e0b'/></linearGradient><pattern id='weave' width='10' height='10' patternUnits='userSpaceOnUse'><path d='M0 10 L10 0 M0 0 L10 10' fill='none' stroke='rgba(255,255,255,0.18)' stroke-width='1.2'/></pattern></defs><rect width='400' height='300' fill='url(%23swatchGrad3)'/><rect width='400' height='300' fill='url(%23weave)'/><rect width='398' height='298' x='1' y='1' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2'/></svg>",
+      "blockedInventory": [
+        {
+          "type": "To Debit",
+          "requestId": "REQ-1013",
+          "date": "20/06/2026",
+          "qty": 160
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1009",
+          "date": "16/06/2026",
+          "qty": 220
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1005",
+          "date": "15/06/2026",
+          "qty": 180
+        },
+        {
+          "type": "To Debit",
+          "requestId": null,
+          "date": "14/06/2026",
+          "qty": 210
+        }
+      ]
     },
     {
       "id": "INV-R-008",
@@ -699,7 +1167,33 @@
       ],
       "fabricQuality": "30s",
       "fabricName": "30s",
-      "fabricImage": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><defs><linearGradient id='swatchGrad3' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%234f46e5'/><stop offset='50%' stop-color='%23ec4899'/><stop offset='100%' stop-color='%23f59e0b'/></linearGradient><pattern id='weave' width='10' height='10' patternUnits='userSpaceOnUse'><path d='M0 10 L10 0 M0 0 L10 10' fill='none' stroke='rgba(255,255,255,0.18)' stroke-width='1.2'/></pattern></defs><rect width='400' height='300' fill='url(%23swatchGrad3)'/><rect width='400' height='300' fill='url(%23weave)'/><rect width='398' height='298' x='1' y='1' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2'/></svg>"
+      "fabricImage": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><defs><linearGradient id='swatchGrad3' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%234f46e5'/><stop offset='50%' stop-color='%23ec4899'/><stop offset='100%' stop-color='%23f59e0b'/></linearGradient><pattern id='weave' width='10' height='10' patternUnits='userSpaceOnUse'><path d='M0 10 L10 0 M0 0 L10 10' fill='none' stroke='rgba(255,255,255,0.18)' stroke-width='1.2'/></pattern></defs><rect width='400' height='300' fill='url(%23swatchGrad3)'/><rect width='400' height='300' fill='url(%23weave)'/><rect width='398' height='298' x='1' y='1' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2'/></svg>",
+      "blockedInventory": [
+        {
+          "type": "To Debit",
+          "requestId": "REQ-1014",
+          "date": "18/06/2026",
+          "qty": 45
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1011",
+          "date": "12/06/2026",
+          "qty": 55
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1006",
+          "date": "05/06/2026",
+          "qty": 80
+        },
+        {
+          "type": "To Debit",
+          "requestId": null,
+          "date": "01/06/2026",
+          "qty": 65
+        }
+      ]
     },
     {
       "id": "INV-R-009",
@@ -744,7 +1238,33 @@
       ],
       "fabricQuality": "30s",
       "fabricName": "30s",
-      "fabricImage": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><defs><linearGradient id='swatchGrad3' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%234f46e5'/><stop offset='50%' stop-color='%23ec4899'/><stop offset='100%' stop-color='%23f59e0b'/></linearGradient><pattern id='weave' width='10' height='10' patternUnits='userSpaceOnUse'><path d='M0 10 L10 0 M0 0 L10 10' fill='none' stroke='rgba(255,255,255,0.18)' stroke-width='1.2'/></pattern></defs><rect width='400' height='300' fill='url(%23swatchGrad3)'/><rect width='400' height='300' fill='url(%23weave)'/><rect width='398' height='298' x='1' y='1' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2'/></svg>"
+      "fabricImage": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><defs><linearGradient id='swatchGrad3' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%234f46e5'/><stop offset='50%' stop-color='%23ec4899'/><stop offset='100%' stop-color='%23f59e0b'/></linearGradient><pattern id='weave' width='10' height='10' patternUnits='userSpaceOnUse'><path d='M0 10 L10 0 M0 0 L10 10' fill='none' stroke='rgba(255,255,255,0.18)' stroke-width='1.2'/></pattern></defs><rect width='400' height='300' fill='url(%23swatchGrad3)'/><rect width='400' height='300' fill='url(%23weave)'/><rect width='398' height='298' x='1' y='1' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2'/></svg>",
+      "blockedInventory": [
+        {
+          "type": "To Debit",
+          "requestId": "REQ-1012",
+          "date": "22/06/2026",
+          "qty": 95
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1010",
+          "date": "19/06/2026",
+          "qty": 150
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1004",
+          "date": "17/06/2026",
+          "qty": 110
+        },
+        {
+          "type": "To Debit",
+          "requestId": null,
+          "date": "16/06/2026",
+          "qty": 140
+        }
+      ]
     },
     {
       "id": "INV-R-010",
@@ -789,7 +1309,33 @@
       ],
       "fabricQuality": "30s",
       "fabricName": "30s",
-      "fabricImage": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><defs><linearGradient id='swatchGrad3' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%234f46e5'/><stop offset='50%' stop-color='%23ec4899'/><stop offset='100%' stop-color='%23f59e0b'/></linearGradient><pattern id='weave' width='10' height='10' patternUnits='userSpaceOnUse'><path d='M0 10 L10 0 M0 0 L10 10' fill='none' stroke='rgba(255,255,255,0.18)' stroke-width='1.2'/></pattern></defs><rect width='400' height='300' fill='url(%23swatchGrad3)'/><rect width='400' height='300' fill='url(%23weave)'/><rect width='398' height='298' x='1' y='1' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2'/></svg>"
+      "fabricImage": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><defs><linearGradient id='swatchGrad3' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%234f46e5'/><stop offset='50%' stop-color='%23ec4899'/><stop offset='100%' stop-color='%23f59e0b'/></linearGradient><pattern id='weave' width='10' height='10' patternUnits='userSpaceOnUse'><path d='M0 10 L10 0 M0 0 L10 10' fill='none' stroke='rgba(255,255,255,0.18)' stroke-width='1.2'/></pattern></defs><rect width='400' height='300' fill='url(%23swatchGrad3)'/><rect width='400' height='300' fill='url(%23weave)'/><rect width='398' height='298' x='1' y='1' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2'/></svg>",
+      "blockedInventory": [
+        {
+          "type": "To Debit",
+          "requestId": "REQ-1013",
+          "date": "12/05/2026",
+          "qty": 50
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1015",
+          "date": "05/05/2026",
+          "qty": 80
+        },
+        {
+          "type": "Sales",
+          "requestId": "REQ-1008",
+          "date": "03/05/2026",
+          "qty": 45
+        },
+        {
+          "type": "To Debit",
+          "requestId": null,
+          "date": "01/05/2026",
+          "qty": 60
+        }
+      ]
     }
   ]
 }

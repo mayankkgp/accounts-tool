@@ -134,6 +134,17 @@ export default function InventoryGridHeader({
             {renderSortIndicator("value")}
           </button>
 
+          {/* Blocked Column Header */}
+          <button
+            type="button"
+            onClick={() => handleHeaderClick("blocked")}
+            className="flex items-center gap-0.5 hover:text-slate-800 transition-colors cursor-pointer text-slate-500 text-left font-semibold outline-none border-none p-0 bg-transparent self-center text-[9px] uppercase tracking-wider font-sans"
+            id="blocked-header-sort-btn"
+          >
+            <span>Blocked</span>
+            {renderSortIndicator("blocked")}
+          </button>
+
           {/* Supplier Column Header */}
           <button
             type="button"

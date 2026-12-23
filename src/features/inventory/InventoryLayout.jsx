@@ -117,6 +117,9 @@ export default function InventoryLayout() {
     } else if (sortConfig.column === "value") {
       valA = (Number(a.qty) || 0) * (Number(a.rate) || 0);
       valB = (Number(b.qty) || 0) * (Number(b.rate) || 0);
+    } else if (sortConfig.column === "blocked") {
+      valA = Array.isArray(a.blockedInventory) ? a.blockedInventory.reduce((sum, e) => sum + (Number(e.qty) || 0), 0) : 0;
+      valB = Array.isArray(b.blockedInventory) ? b.blockedInventory.reduce((sum, e) => sum + (Number(e.qty) || 0), 0) : 0;
     } else {
       valA = a[sortConfig.column] || "";
       valB = b[sortConfig.column] || "";

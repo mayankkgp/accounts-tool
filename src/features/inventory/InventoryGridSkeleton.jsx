@@ -38,6 +38,7 @@ export default function InventoryGridSkeleton({
                 <div className="h-2 bg-slate-200 rounded-xs w-1/2 text-left" />
                 <div className="h-2 bg-slate-200 rounded-xs w-1/2 text-left" />
                 <div className="h-2 bg-slate-200 rounded-xs w-1/2 text-left" />
+                <div className="h-2 bg-slate-200 rounded-xs w-1/2 text-left" />
                 <div className="h-2 bg-slate-200 rounded-xs w-2/3" />
                 <div className="h-2 bg-slate-200 rounded-xs w-1/3 text-left" />
                 {activeTab === "Reviewed" && <div className="h-2 bg-slate-200 rounded-xs w-2/3" />}
