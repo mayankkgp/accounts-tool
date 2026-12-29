@@ -126,6 +126,16 @@ function getRawStorage() {
             updatedHistory = [...mockInwardEvents, ...nonInwardEvents];
             needsHistoryPatch = true;
           }
+          const evt003 = updatedHistory.find(e => e.eventId === "EVT-003");
+          if (evt003 && !evt003.fabricQuality && !evt003.fabricName) {
+            const mockEvt003 = (mockInvR001?.history || []).find(e => e.eventId === "EVT-003");
+            updatedHistory = updatedHistory.map(e =>
+              e.eventId === "EVT-003"
+                ? { ...e, fabricQuality: mockEvt003?.fabricQuality || DEFAULT_FABRIC_QUALITY }
+                : e
+            );
+            needsHistoryPatch = true;
+          }
         }
         if (newId !== item.id || item.fabricQuality === undefined || item.fabricImage === undefined || needsBlocked || needsHistoryPatch) {
           changed = true;
@@ -178,7 +188,7 @@ export async function fetchInventory() {
  * @param {object} reviewData - Object containing { location, hsnCode, buckets, remarks, user }
  * @returns {Promise<object>} The newly updated/reviewed item.
  */
-export async function transitionItemToReviewed(itemId, { location, hsnCode, buckets, remarks, user = "Amit Patel", fabricName, fabricImage }) {
+export async function transitionItemToReviewed(itemId, { location, hsnCode, buckets, remarks, user = "Amit Patel", fabricName, fabricQuality, fabricImage }) {
   await simulateNetwork("large"); // large preset (1200ms) for write mutations
   
   const raw = getRawStorage();
@@ -204,6 +214,7 @@ export async function transitionItemToReviewed(itemId, { location, hsnCode, buck
 
   const now = new Date();
   const dateStr = now.toLocaleDateString("en-GB"); // dd/mm/yyyy
+  const resolvedFabricQuality = (fabricQuality ?? fabricName ?? "").trim();
 
   const newHistory = [
     ...pendingItem.history,
@@ -215,8 +226,8 @@ export async function transitionItemToReviewed(itemId, { location, hsnCode, buck
       previousStatus: "Pending",
       newStatus: "Reviewed",
       assignedLocation: location,
-      remarks: remarks || "",
-      ...(fabricName ? { fabricName } : {})
+      ...(resolvedFabricQuality ? { fabricQuality: resolvedFabricQuality, fabricName: resolvedFabricQuality } : {}),
+      remarks: remarks || ""
     }
   ];
 

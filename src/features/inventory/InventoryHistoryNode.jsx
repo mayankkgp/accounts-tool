@@ -349,16 +349,44 @@ export default function InventoryHistoryNode({ event, uom = "m", isLast }) {
             </div>
           )}
 
-          {event.eventType === "Status Change" && (event.assignedLocation || event.remarks) && (
-            <div className="font-mono text-[10px] text-slate-800 font-semibold flex flex-col gap-0.5">
-              {event.assignedLocation && <span>{event.assignedLocation}</span>}
-              {event.remarks && (
-                <span className="text-slate-500 font-normal font-sans text-[10px]">
-                  Remarks: <span className="font-semibold text-slate-700 font-mono">{event.remarks}</span>
-                </span>
-              )}
-            </div>
-          )}
+          {event.eventType === "Status Change" && (() => {
+            const quality = event.fabricQuality || event.fabricName;
+            if (!event.assignedLocation && !quality && !event.remarks) return null;
+            return (
+              <div className="font-mono text-[10px] text-slate-700 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                {event.assignedLocation && (
+                  <span>
+                    Location:{" "}
+                    <strong className="text-slate-900 font-bold">
+                      {event.assignedLocation}
+                    </strong>
+                  </span>
+                )}
+                {quality && (
+                  <>
+                    {event.assignedLocation && <span className="text-slate-300">|</span>}
+                    <span>
+                      Fabric Quality:{" "}
+                      <strong className="text-slate-900 font-bold">
+                        {quality}
+                      </strong>
+                    </span>
+                  </>
+                )}
+                {event.remarks && (
+                  <>
+                    {(event.assignedLocation || quality) && <span className="text-slate-300">|</span>}
+                    <span>
+                      Remarks:{" "}
+                      <strong className="text-slate-900 font-bold">
+                        {event.remarks}
+                      </strong>
+                    </span>
+                  </>
+                )}
+              </div>
+            );
+          })()}
 
           {event.eventType === "Remarks Update" && (
             <div className="flex items-center gap-1.5 font-mono text-[10px] text-slate-700 font-medium">

@@ -637,7 +637,8 @@
           "eventType": "Status Change",
           "previousStatus": "Pending",
           "newStatus": "Reviewed",
-          "assignedLocation": "Fabrito Central Warehouse, Ahmedabad"
+          "assignedLocation": "Fabrito Central Warehouse, Ahmedabad",
+          "fabricQuality": "30s"
         },
         {
           "eventId": "EVT-004",
